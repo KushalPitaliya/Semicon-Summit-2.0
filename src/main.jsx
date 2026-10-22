@@ -6,8 +6,20 @@ import PageLoader from './components/PageLoader.jsx'
 import './index.css'
 import './styles/semiconductor-theme.css'
 
+// Show the intro loader once per browser session, not on every refresh
+const shouldShowLoader = () => {
+  try {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
+    if (sessionStorage.getItem('ss-intro-seen')) return false;
+    sessionStorage.setItem('ss-intro-seen', '1');
+  } catch {
+    // Storage can be blocked; fall through and show the loader
+  }
+  return true;
+};
+
 function Root() {
-  const [isLoading, setIsLoading] = useState(true);
+  const [isLoading, setIsLoading] = useState(shouldShowLoader);
 
   return (
     <StrictMode>

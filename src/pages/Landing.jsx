@@ -1,10 +1,9 @@
-import React, { useState, useEffect } from 'react'
+import React from 'react'
 import { Link } from 'react-router-dom'
 import {
     Cpu, Calendar, MapPin, Users, Zap, Award,
     ArrowRight, Sparkles, CircuitBoard, ChevronRight,
-    CheckCircle2, Target, Building2, GraduationCap, Globe,
-    Linkedin, BookOpen, Mic2, Trophy, Handshake, Eye, AlertCircle, ExternalLink
+    Target, BookOpen, Mic2, Trophy, Handshake, Eye, ExternalLink, Images
 } from 'lucide-react'
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
@@ -13,53 +12,28 @@ import useScrollReveal from '../hooks/useScrollReveal'
 
 import './Landing.css'
 
-// Event Date - March 17, 2026
-const EVENT_DATE = new Date('2026-03-17T09:00:00')
-
 const Landing = () => {
-    const [countdown, setCountdown] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 })
-
     useScrollReveal()
 
-    useEffect(() => {
-        const calculateTimeLeft = () => {
-            const now = new Date()
-            const difference = EVENT_DATE - now
-            if (difference > 0) {
-                setCountdown({
-                    days: Math.floor(difference / (1000 * 60 * 60 * 24)),
-                    hours: Math.floor((difference / (1000 * 60 * 60)) % 24),
-                    minutes: Math.floor((difference / 1000 / 60) % 60),
-                    seconds: Math.floor((difference / 1000) % 60)
-                })
-            }
-        }
-        calculateTimeLeft()
-        const timer = setInterval(calculateTimeLeft, 1000)
-        return () => clearInterval(timer)
-    }, [])
-
     const stats = [
-        { value: '100+', label: 'Expected Attendees' },
+        { value: '3', label: 'Days' },
+        { value: '10', label: 'Events' },
         { value: '15+', label: 'Industry Experts' },
-        { value: '10', label: 'Curated Events' },
-        { value: '3', label: 'Days of Learning' },
-        { value: '10+', label: 'Internship Opportunities' },
-        { value: '₹299', label: 'Registration Fee', subtitle: 'Included all events' }
+        { value: '10+', label: 'Internship Opportunities' }
     ]
 
     const features = [
         { icon: BookOpen, title: 'Industry-Led Workshops', description: 'Hands-on RTL & Self-Checking Testbench and FPGA sessions under expert guidance.' },
-        { icon: Mic2, title: 'Panel Discussions', description: 'Insightful conversations with leaders from the semiconductor ecosystem.' },
-        { icon: Trophy, title: 'Technical Competitions', description: 'Silicon Shark Tank, treasure hunts, and innovation challenges.' },
-        { icon: Handshake, title: 'Executive Networking', description: 'Connect with industry experts, peers, and potential employers.' }
+        { icon: Mic2, title: 'Panel Discussions', description: 'Conversations with leaders from the semiconductor ecosystem.' },
+        { icon: Trophy, title: 'Technical Competitions', description: 'Silicon Shark Tank, The Silicon Jackpot treasure hunt and Silicon PlayZone.' },
+        { icon: Handshake, title: 'Networking', description: 'Time with industry experts, peers and potential employers.' }
     ]
 
     const whyAttend = [
-        { icon: Zap, title: 'Structured Industry Exposure', description: 'Gain insights from panel discussions and expert sessions with industry leaders.' },
-        { icon: Sparkles, title: 'Practical Learning', description: 'Hands-on workshops covering Industry-Ready RTL & Testbench and FPGA design.' },
-        { icon: Target, title: 'Career Clarity', description: 'Guidance on choosing between Embedded Systems and VLSI domains.' },
-        { icon: Users, title: 'Networking Opportunities', description: 'Connect with peers, mentors, and potential employers.' }
+        { icon: Zap, title: 'Industry Exposure', description: 'A panel discussion and expert sessions with people working in the industry.' },
+        { icon: Sparkles, title: 'Practical Learning', description: 'Hands-on workshops on industry-ready RTL, testbenches and FPGA design.' },
+        { icon: Target, title: 'Career Clarity', description: 'Guidance on choosing between Embedded Systems and VLSI.' },
+        { icon: Users, title: 'Networking', description: 'Meeting peers, mentors and potential employers.' }
     ]
 
     const venue = {
@@ -121,13 +95,13 @@ const Landing = () => {
                         </div>
                     </div>
 
-                    {/* Hero CTA — visible above the fold */}
+                    {/* Hero CTA: visible above the fold */}
                     <div className="hero-cta-inline hero-animate hero-animate-delay-4">
-                        <Link to="/login" className="btn btn-primary btn-lg hero-register-btn">
-                            Login to Dashboard <ArrowRight size={20} />
+                        <Link to="/gallery" className="btn btn-primary btn-lg hero-register-btn">
+                            <Images size={20} /> View Gallery
                         </Link>
                         <Link to="/events" className="btn btn-secondary hero-events-btn">
-                            <Eye size={18} /> View Events
+                            <Eye size={18} /> Explore Events
                         </Link>
                     </div>
                 </div>
@@ -150,45 +124,29 @@ const Landing = () => {
                         <div key={i} className="landing-stat-item">
                             <span className="landing-stat-num text-gradient">{stat.value}</span>
                             <span className="landing-stat-text">{stat.label}</span>
-                            {stat.subtitle && <span className="landing-stat-subtitle">{stat.subtitle}</span>}
                         </div>
                     ))}
                 </div>
             </section>
 
-            {/* ====== REGISTRATION CTA CARD ====== */}
-            <section className="registration-cta-section reveal">                <div className="section-bg">
-                <div className="section-grid" />
-                <div className="section-glow section-glow-left" />
-            </div>                <div className="container">
+            {/* ====== SUMMIT RECAP CARD ====== */}
+            <section className="registration-cta-section reveal">
+                <div className="section-bg">
+                    <div className="section-grid" />
+                    <div className="section-glow section-glow-left" />
+                </div>
+                <div className="container">
                     <div className="hero-cta-card" style={{ maxWidth: '900px', margin: '0 auto' }}>
                         <div className="cta-card-inner">
-                            <h3>Ready to Join the <span className="text-gradient">Future of Tech?</span></h3>
-                            <p>Secure your spot at Semiconductor Summit 2.0 for just ₹299.</p>
-
-                            <div className="cta-steps">
-                                <div className="cta-step">
-                                    <div className="cta-step-num">1</div>
-                                    <span>Pay ₹299</span>
-                                </div>
-                                <div className="cta-step-connector" />
-                                <div className="cta-step">
-                                    <div className="cta-step-num">2</div>
-                                    <span>Fill form & upload receipt</span>
-                                </div>
-                                <div className="cta-step-connector" />
-                                <div className="cta-step">
-                                    <div className="cta-step-num">3</div>
-                                    <span>Get verified</span>
-                                </div>
-                            </div>
+                            <h3>That&apos;s a <span className="text-gradient">Wrap</span></h3>
+                            <p>Semiconductor Summit 2.0 took place on March 17-19, 2026 at CHARUSAT. Browse photos from all three days, or log in to your dashboard.</p>
 
                             <div className="cta-buttons">
-                                <div style={{ background: 'rgba(249,115,22,0.1)', border: '1px solid rgba(249,115,22,0.35)', borderRadius: '12px', padding: '1rem 1.5rem', color: '#f97316', fontWeight: 600, fontSize: '1rem', textAlign: 'center', width: '100%' }}>
-                                    🔒 Registration is now closed
-                                </div>
+                                <Link to="/gallery" className="btn btn-primary cta-events-btn">
+                                    <Images size={18} /> View Gallery
+                                </Link>
                                 <Link to="/login" className="btn btn-secondary cta-events-btn">
-                                    <Eye size={18} /> Login to Dashboard
+                                    Login to Dashboard <ArrowRight size={18} />
                                 </Link>
                             </div>
                         </div>
@@ -204,9 +162,9 @@ const Landing = () => {
                 </div>
                 <div className="container">
                     <div className="section-header section-header-center">
-                        <span className="section-tag">Open for Registration</span>
+                        <span className="section-tag">Student Showcases</span>
                         <h2>Featured <span className="text-gradient">Events</span></h2>
-                        <p>Submit your ideas before the deadline — limited spots available.</p>
+                        <p>The two events where students presented their own ideas.</p>
                     </div>
 
                     <div className="featured-events-grid">
@@ -220,8 +178,8 @@ const Landing = () => {
                             </div>
 
                             <p className="fec-desc">
-                                Pitch your innovative electronics and semiconductor ideas to industry experts.
-                                Winners receive a <strong>FREE Internship Opportunity!</strong>
+                                Students pitched electronics and semiconductor ideas to industry experts.
+                                Winners received a <strong>free industry internship</strong>.
                             </p>
 
                             <div className="fec-rounds">
@@ -232,11 +190,6 @@ const Landing = () => {
                                 </ul>
                             </div>
 
-                            <div className="fec-deadline">
-                                <AlertCircle size={14} />
-                                <span><strong>Deadline:</strong> 12 March 2026, 7:00 PM</span>
-                            </div>
-
                             <div className="fec-actions">
                                 <a href="https://docs.google.com/document/d/1Qwy0ZiI6oU-lF8O0KOidfNbjzZkAr67SQLmASJxO2u8/edit?usp=sharing" target="_blank" rel="noopener noreferrer" className="fec-btn-outline">
                                     <ExternalLink size={15} /> Event Details
@@ -244,7 +197,7 @@ const Landing = () => {
                             </div>
                         </div>
 
-                        {/* ── Silicon Silent Gallery ── */}}
+                        {/* ── Silicon Silent Gallery ── */}
                         <div className="featured-event-card featured-event-card--gallery">
                             <div className="fec-header">
                                 <div className="fec-badge fec-badge--gallery">Exhibition</div>
@@ -253,21 +206,17 @@ const Landing = () => {
                             </div>
 
                             <p className="fec-desc">
-                                Present interdisciplinary ideas connecting your domain with VLSI through an engaging
-                                poster presentation. Open to <strong>individuals or teams from any department.</strong>
+                                Interdisciplinary ideas connecting each domain with VLSI, presented as posters.
+                                Open to <strong>individuals or teams from any department.</strong>
                             </p>
 
                             <div className="fec-rounds">
-                                <span className="fec-section-label"><AlertCircle size={13} style={{ color: '#f97316' }} /> Deadlines</span>
+                                <span className="fec-section-label"><BookOpen size={13} /> Format</span>
                                 <ul>
-                                    <li><ChevronRight size={12} />Topic Selection: Within 1 day of registration</li>
-                                    <li><ChevronRight size={12} />Poster Submission for Review: 12 March 2026</li>
-                                    <li><ChevronRight size={12} />Final Poster: 15 March 2026</li>
+                                    <li><ChevronRight size={12} />Technical poster presentation</li>
+                                    <li><ChevronRight size={12} />Live project demonstration</li>
+                                    <li><ChevronRight size={12} />Written feedback from visitors</li>
                                 </ul>
-                            </div>
-
-                            <div className="fec-note">
-                                📌 Poster printing arranged by organizers — just submit your design file.
                             </div>
 
                             <div className="fec-actions">
@@ -296,13 +245,10 @@ const Landing = () => {
                     <div className="about-summit-content">
                         <div className="about-summit-text" style={{ textAlign: 'justify' }}>
                             <p className="about-lead" style={{ textAlign: 'justify' }}>
-                                Semiconductor Summit 2.0 is a premier technology convergence platform curated to bridge academia and the semiconductor industry.
+                                Semiconductor Summit 2.0 brought academia and the semiconductor industry together at CHARUSAT.
                             </p>
                             <p style={{ textAlign: 'justify' }}>
-                                Over three focused days, the summit brings together industry leaders, technical experts, researchers, and aspiring engineers to explore the future of chip design, manufacturing, verification, and emerging semiconductor technologies.
-                            </p>
-                            <p className="about-closing" style={{ textAlign: 'justify' }}>
-                                <em>Semiconductor Summit 2.0 is not just an event — it is a platform for collaboration, innovation, and impact.</em>
+                                Over three days, industry leaders, technical experts, researchers and students explored chip design, manufacturing, verification and emerging semiconductor technologies.
                             </p>
                         </div>
 
@@ -331,9 +277,9 @@ const Landing = () => {
                 </div>
                 <div className="container">
                     <div className="section-header section-header-center">
-                        <span className="section-tag">Benefits</span>
-                        <h2>Why <span className="text-gradient">Attend?</span></h2>
-                        <p>Unlock your potential in the semiconductor industry.</p>
+                        <span className="section-tag">Highlights</span>
+                        <h2>What the Summit <span className="text-gradient">Covered</span></h2>
+                        <p>Four things the three days were built around.</p>
                     </div>
 
                     <div className="vision-grid">
@@ -358,7 +304,7 @@ const Landing = () => {
                     <div className="section-header section-header-center">
                         <span className="section-tag">Our Partners</span>
                         <h2>Industry <span className="text-gradient">Partners</span></h2>
-                        <p>Proud to collaborate with leading organizations in the semiconductor ecosystem.</p>
+                        <p>Companies that took part in Semiconductor Summit 2.0.</p>
                     </div>
 
                     <div className="partners-grid">
@@ -372,13 +318,13 @@ const Landing = () => {
                             <div className="partner-logo">
                                 <img src="/images/Logo/companys/eInfochips-Logo-white.png" alt="eInfochips" />
                             </div>
-                            <h3 className="partner-name">E infochips</h3>
+                            <h3 className="partner-name">eInfochips</h3>
                         </div>
                         <div className="partner-card">
                             <div className="partner-logo">
-                                <img src="/images/Logo/companys/Monk-white.png" alt="Monk" />
+                                <img src="/images/Logo/companys/Monk-white.png" alt="Monk9" />
                             </div>
-                            <h3 className="partner-name">Monk 9</h3>
+                            <h3 className="partner-name">Monk9</h3>
                         </div>
                     </div>
                 </div>
@@ -393,8 +339,8 @@ const Landing = () => {
                 <div className="container">
                     <div className="section-header section-header-center">
                         <span className="section-tag">Event Venue</span>
-                        <h2>Find Us <span className="text-gradient">Here</span></h2>
-                        <p>Join us at our venue for an unforgettable experience.</p>
+                        <h2>The <span className="text-gradient">Venue</span></h2>
+                        <p>Where the summit was held.</p>
                     </div>
 
                     <div className="location-content">
@@ -423,56 +369,6 @@ const Landing = () => {
                                 title="Event Location"
                             />
                         </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* ====== COUNTDOWN ====== */}
-            <section className="countdown-section reveal">
-                <div className="section-bg">
-                    <div className="section-grid" />
-                    <div className="section-glow section-glow-center" />
-                </div>
-                <div className="container">
-                    <div className="countdown-wrapper">
-                        <h3 className="countdown-title">Event Starts In <span style={{ fontSize: '0.6em', fontWeight: 400, color: 'rgba(148,163,184,0.55)', letterSpacing: '0.04em' }}>IST</span></h3>
-                        <div className="countdown-grid">
-                            {[
-                                { val: countdown.days, label: 'Days' },
-                                { val: countdown.hours, label: 'Hours' },
-                                { val: countdown.minutes, label: 'Minutes' },
-                                { val: countdown.seconds, label: 'Seconds' }
-                            ].map((item, i) => (
-                                <React.Fragment key={item.label}>
-                                    {i > 0 && <div className="countdown-separator">:</div>}
-                                    <div className="countdown-item">
-                                        <span className="countdown-value text-gradient">{String(item.val).padStart(2, '0')}</span>
-                                        <span className="countdown-label">{item.label}</span>
-                                    </div>
-                                </React.Fragment>
-                            ))}
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            {/* ====== REGISTER CTA - REMOVED ====== */}
-            <section id="register" className="register-section reveal" style={{ display: 'none' }}>
-                <div className="register-bg"><div className="register-glow" /></div>
-                <div className="container">
-                    <div className="register-content">
-                        <h2>Ready to Join the <span className="text-gradient">Future of Tech?</span></h2>
-                        <p>Secure your spot at Semiconductor Summit 2.0 for just ₹299.</p>
-
-                        <div className="register-steps">
-                            <div className="register-step"><div className="step-number">1</div><span>Pay ₹299</span></div>
-                            <div className="register-step"><div className="step-number">2</div><span>Fill form & upload receipt</span></div>
-                            <div className="register-step"><div className="step-number">3</div><span>Get verified</span></div>
-                        </div>
-
-                        <Link to="/register" className="btn btn-primary btn-lg">
-                            Register Now — ₹299 <ArrowRight size={20} />
-                        </Link>
                     </div>
                 </div>
             </section>

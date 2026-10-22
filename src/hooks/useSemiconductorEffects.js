@@ -6,10 +6,9 @@ import { useEffect, useCallback } from 'react';
  */
 export const useCircuitRipple = () => {
     const createRipple = useCallback((e) => {
-        // Don't create ripple on input fields
-        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') {
-            return;
-        }
+        // Only give feedback on things that can be clicked, and respect reduced motion
+        if (!e.target.closest?.('a, button, [role="button"]')) return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
         // Create simple ripple element
         const ripple = document.createElement('div');

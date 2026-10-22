@@ -104,11 +104,20 @@
   --radius-2xl: 1.5rem;
   --radius-full: 9999px;
 
+  /* Motion: strong ease-out curves, short durations */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+  --duration-press: 120ms;
+  --duration-fast: 160ms;
+  --duration-normal: 220ms;
+  --duration-slow: 300ms;
+
   /* Transitions */
-  --transition-fast: 150ms ease;
-  --transition-normal: 250ms ease;
-  --transition-slow: 350ms ease;
-  --transition-spring: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  --transition-fast: var(--duration-fast) var(--ease-out);
+  --transition-normal: var(--duration-normal) var(--ease-out);
+  --transition-slow: var(--duration-slow) var(--ease-out);
+  --transition-spring: var(--duration-slow) var(--ease-out);
 
   /* Container */
   --container-max: 1280px;
@@ -124,11 +133,34 @@
 /* Base HTML */
 html {
   font-size: 16px;
-  scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  /* Use native scroll on iOS for buttery feel */
-  -webkit-overflow-scrolling: touch;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Lenis smooth scrolling (see src/lib/lenis.js) */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+/* Keyboard focus: visible ring, never on mouse click */
+:focus-visible {
+  outline: 2px solid var(--accent-400);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+:focus:not(:focus-visible) {
+  outline: none;
 }
 
 
@@ -297,29 +329,18 @@ a:hover {
   text-decoration: none;
   position: relative;
   overflow: hidden;
-  /* FIXED: GPU-accelerated transitions */
-  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
-    box-shadow 0.25s ease-out,
-    background 0.25s ease-out,
-    border-color 0.25s ease-out;
-  transform-origin: center center;
+  cursor: pointer;
+  user-select: none;
+  transition: transform var(--duration-press) var(--ease-out),
+    box-shadow var(--duration-normal) var(--ease-out),
+    background-color var(--duration-normal) var(--ease-out),
+    border-color var(--duration-normal) var(--ease-out),
+    color var(--duration-normal) var(--ease-out);
 }
 
-/* Circuit line shine animation on hover */
-.btn::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(0, 255, 136, 0.25), transparent);
-  transition: transform 0.5s ease-out;
-  transform: translateX(0);
-}
-
-.btn:hover::before {
-  transform: translateX(200%);
+/* Every button gives tactile feedback on press */
+.btn:active {
+  transform: scale(0.97);
 }
 
 /* Primary Button */
@@ -329,35 +350,11 @@ a:hover {
   box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
 }
 
-.btn-primary:hover {
-  transform: translateY(-3px) scale(1.02);
-  box-shadow:
-    0 10px 30px rgba(16, 185, 129, 0.4),
-    0 0 40px rgba(0, 255, 136, 0.25);
-}
-
-.btn-primary:active {
-  transform: translateY(-1px) scale(0.98);
-  transition-duration: 0.1s;
-}
-
 /* Secondary Button */
 .btn-secondary {
   background: transparent;
   color: var(--accent-500);
   border: 1px solid var(--border-default);
-}
-
-.btn-secondary:hover {
-  transform: translateY(-2px);
-  background: rgba(34, 197, 94, 0.08);
-  border-color: var(--accent-500);
-  box-shadow: 0 8px 25px rgba(34, 197, 94, 0.15),
-    0 0 20px rgba(0, 255, 136, 0.1);
-}
-
-.btn-secondary:active {
-  transform: translateY(0) scale(0.98);
 }
 
 /* Ghost Button */
@@ -366,13 +363,7 @@ a:hover {
   color: var(--text-secondary);
 }
 
-.btn-ghost:hover {
-  color: var(--neon-green);
-  background: rgba(34, 197, 94, 0.05);
-  transform: translateY(-1px);
-}
-
-/* Icon Button with micro-rotation */
+/* Icon Button */
 .btn-icon {
   padding: 0.75rem;
   width: 44px;
@@ -382,15 +373,28 @@ a:hover {
   border: 1px solid var(--border-subtle);
 }
 
-.btn-icon:hover {
-  background: rgba(34, 197, 94, 0.12);
-  border-color: var(--accent-500);
-  box-shadow: 0 0 20px rgba(0, 255, 136, 0.2);
-  transform: rotate(5deg) scale(1.05);
-}
+/* Hover only on devices that can actually hover */
+@media (hover: hover) and (pointer: fine) {
+  .btn-primary:hover {
+    box-shadow:
+      0 8px 24px rgba(16, 185, 129, 0.35),
+      0 0 32px rgba(0, 255, 136, 0.18);
+  }
 
-.btn-icon:active {
-  transform: rotate(0deg) scale(0.95);
+  .btn-secondary:hover {
+    background: rgba(34, 197, 94, 0.08);
+    border-color: var(--accent-500);
+  }
+
+  .btn-ghost:hover {
+    color: var(--neon-green);
+    background: rgba(34, 197, 94, 0.05);
+  }
+
+  .btn-icon:hover {
+    background: rgba(34, 197, 94, 0.12);
+    border-color: var(--accent-500);
+  }
 }
 
 /* ===================================
@@ -406,11 +410,9 @@ a:hover {
   padding: 1.5rem;
   position: relative;
   overflow: hidden;
-  /* FIXED: GPU-accelerated transitions for 60fps */
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-    box-shadow 0.3s ease-out,
-    border-color 0.3s ease-out;
-  transform-origin: center center;
+  transition: transform var(--duration-normal) var(--ease-out),
+    box-shadow var(--duration-normal) var(--ease-out),
+    border-color var(--duration-normal) var(--ease-out);
 }
 
 /* Circuit corner decorations */
@@ -424,7 +426,7 @@ a:hover {
   border-top: 2px solid var(--accent-500);
   border-left: 2px solid var(--accent-500);
   opacity: 0.3;
-  transition: opacity 0.3s ease, width 0.3s ease, height 0.3s ease;
+  transition: opacity var(--duration-normal) var(--ease-out);
 }
 
 .card::after {
@@ -437,30 +439,22 @@ a:hover {
   border-bottom: 2px solid var(--accent-500);
   border-right: 2px solid var(--accent-500);
   opacity: 0.3;
-  transition: opacity 0.3s ease, width 0.3s ease, height 0.3s ease;
+  transition: opacity var(--duration-normal) var(--ease-out);
 }
 
-/* ENHANCED: Scale + glow + shadow on hover */
-.card:hover {
-  transform: translateY(-6px) scale(1.02);
-  border-color: var(--border-glow);
-  box-shadow:
-    0 20px 50px rgba(0, 0, 0, 0.4),
-    0 0 40px rgba(16, 185, 129, 0.2),
-    inset 0 0 30px rgba(0, 255, 136, 0.03);
-}
+@media (hover: hover) and (pointer: fine) {
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: var(--border-glow);
+    box-shadow:
+      0 16px 40px rgba(0, 0, 0, 0.4),
+      0 0 32px rgba(16, 185, 129, 0.15);
+  }
 
-.card:hover::before,
-.card:hover::after {
-  opacity: 0.8;
-  width: 50px;
-  height: 50px;
-}
-
-/* Card active state for click feedback */
-.card:active {
-  transform: translateY(-2px) scale(0.99);
-  transition-duration: 0.1s;
+  .card:hover::before,
+  .card:hover::after {
+    opacity: 0.8;
+  }
 }
 
 /* ===================================
@@ -476,7 +470,7 @@ a:hover {
   color: var(--text-primary);
   font-family: var(--font-body);
   font-size: 1rem;
-  transition: all var(--transition-fast);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
 }
 
 .input::placeholder {
@@ -783,13 +777,13 @@ a:hover {
 
 /* Hover glow for any element */
 .hover-glow {
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-    box-shadow 0.3s ease-out;
+  transition: box-shadow var(--duration-normal) var(--ease-out);
 }
 
-.hover-glow:hover {
-  transform: scale(1.02);
-  box-shadow: 0 0 40px rgba(0, 255, 136, 0.4);
+@media (hover: hover) and (pointer: fine) {
+  .hover-glow:hover {
+    box-shadow: 0 0 40px rgba(0, 255, 136, 0.3);
+  }
 }
 
 /* ===================================
@@ -841,12 +835,10 @@ a:hover {
    =================================== */
 
 .icon-interactive {
-  transition: transform 0.25s cubic-bezier(0.4, 0, 0.2, 1),
-    color 0.2s ease-out;
+  transition: color var(--duration-fast) var(--ease-out);
 }
 
 .icon-interactive:hover {
-  transform: rotate(10deg) scale(1.1);
   color: var(--neon-green);
 }
 
@@ -874,8 +866,8 @@ a:hover {
 
 .section {
   opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.6s ease-out, transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateY(16px);
+  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
 }
 
 .section.visible {
@@ -884,20 +876,21 @@ a:hover {
 }
 
 /* ===================================
-   EVENT CARDS - Premium hover
+   EVENT CARDS
    =================================== */
 
 .event-card {
-  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1),
-    box-shadow 0.35s ease-out;
+  transition: transform var(--duration-normal) var(--ease-out),
+    box-shadow var(--duration-normal) var(--ease-out);
 }
 
-.event-card:hover {
-  transform: translateY(-8px) scale(1.03);
-  box-shadow:
-    0 25px 60px rgba(0, 0, 0, 0.4),
-    0 0 50px rgba(0, 255, 136, 0.15),
-    0 0 100px rgba(16, 185, 129, 0.08);
+@media (hover: hover) and (pointer: fine) {
+  .event-card:hover {
+    transform: translateY(-3px);
+    box-shadow:
+      0 16px 40px rgba(0, 0, 0, 0.4),
+      0 0 32px rgba(0, 255, 136, 0.12);
+  }
 }
 
 /* ===================================
@@ -972,9 +965,9 @@ a:hover {
 
 .reveal {
   opacity: 0;
-  transform: translateY(40px);
-  transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1),
-    transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateY(16px);
+  transition: opacity 0.5s var(--ease-out),
+    transform 0.5s var(--ease-out);
 }
 
 .reveal.revealed {
@@ -984,35 +977,35 @@ a:hover {
 
 /* Stagger delay utilities */
 .reveal[data-delay="1"] {
-  transition-delay: 0.1s;
+  transition-delay: 0.05s;
 }
 
 .reveal[data-delay="2"] {
-  transition-delay: 0.2s;
+  transition-delay: 0.1s;
 }
 
 .reveal[data-delay="3"] {
-  transition-delay: 0.3s;
+  transition-delay: 0.15s;
 }
 
 .reveal[data-delay="4"] {
-  transition-delay: 0.4s;
+  transition-delay: 0.2s;
 }
 
 .reveal[data-delay="5"] {
-  transition-delay: 0.5s;
+  transition-delay: 0.25s;
 }
 
 .reveal[data-delay="6"] {
-  transition-delay: 0.6s;
+  transition-delay: 0.3s;
 }
 
 /* Reveal from left */
 .reveal-left {
   opacity: 0;
-  transform: translateX(-40px);
-  transition: opacity 0.7s cubic-bezier(0.4, 0, 0.2, 1),
-    transform 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateX(-16px);
+  transition: opacity 0.5s var(--ease-out),
+    transform 0.5s var(--ease-out);
 }
 
 .reveal-left.revealed {
@@ -1023,8 +1016,8 @@ a:hover {
 /* Reveal with scale */
 .reveal-scale {
   opacity: 0;
-  transform: scale(0.92);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transform: scale(0.96);
+  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
 }
 
 .reveal-scale.revealed {
@@ -1070,7 +1063,7 @@ a:hover {
 @keyframes hero-fade-in {
   from {
     opacity: 0;
-    transform: translateY(30px);
+    transform: translateY(12px);
   }
 
   to {
@@ -1080,23 +1073,23 @@ a:hover {
 }
 
 .hero-animate {
-  animation: hero-fade-in 0.8s cubic-bezier(0.4, 0, 0.2, 1) both;
+  animation: hero-fade-in 0.6s var(--ease-out) both;
 }
 
 .hero-animate-delay-1 {
-  animation-delay: 0.15s;
+  animation-delay: 0.06s;
 }
 
 .hero-animate-delay-2 {
-  animation-delay: 0.3s;
+  animation-delay: 0.12s;
 }
 
 .hero-animate-delay-3 {
-  animation-delay: 0.45s;
+  animation-delay: 0.18s;
 }
 
 .hero-animate-delay-4 {
-  animation-delay: 0.6s;
+  animation-delay: 0.24s;
 }
 
 /* ===================================
@@ -1156,29 +1149,22 @@ body::before {
    3D CARD TILT (Premium Interaction)
    =================================== */
 
-.card-3d-tilt {
-  transform-style: preserve-3d;
-  transition: transform 0.2s ease-out;
-}
-
-.card-3d-tilt:hover {
-  transform: perspective(1000px) rotateX(2deg) rotateY(5deg) translateZ(10px);
-}
-
-/* Apply to specific cards */
+.card-3d-tilt,
 .feature-card,
 .event-card,
 .glimpse-card {
-  transform-style: preserve-3d;
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-    border-color 0.25s ease,
-    box-shadow 0.25s ease;
+  transition: transform var(--duration-normal) var(--ease-out),
+    border-color var(--duration-normal) var(--ease-out),
+    box-shadow var(--duration-normal) var(--ease-out);
 }
 
-.feature-card:hover,
-.event-card:hover,
-.glimpse-card:hover {
-  transform: perspective(1000px) rotateX(2deg) rotateY(-3deg) translateY(-5px);
+@media (hover: hover) and (pointer: fine) {
+  .card-3d-tilt:hover,
+  .feature-card:hover,
+  .event-card:hover,
+  .glimpse-card:hover {
+    transform: translateY(-3px);
+  }
 }
 
 /* ===================================
@@ -1199,21 +1185,7 @@ body::before {
   width: 40px;
   height: 2px;
   background: linear-gradient(90deg, #22c55e 0%, transparent 100%);
-  animation: tag-line 2s ease-in-out infinite;
-}
-
-@keyframes tag-line {
-
-  0%,
-  100% {
-    width: 40px;
-    opacity: 0.6;
-  }
-
-  50% {
-    width: 60px;
-    opacity: 1;
-  }
+  opacity: 0.8;
 }
 
 /* ===================================
@@ -1292,5 +1264,28 @@ body::before {
 
   66% {
     transform: translate(15px, -25px) scale(0.92);
+  }
+}
+
+/* ===================================
+   REDUCED MOTION
+   Respect the OS setting everywhere
+   =================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .reveal,
+  .reveal-left,
+  .reveal-scale {
+    opacity: 1;
+    transform: none;
   }
 }

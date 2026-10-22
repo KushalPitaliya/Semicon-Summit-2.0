@@ -390,7 +390,7 @@ textarea,
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    transition: all 0.3s ease;
+    transition: transform 0.3s var(--ease-out), opacity 0.3s var(--ease-out), background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), color 0.3s var(--ease-out);
     overflow: visible;
 }
 
@@ -399,7 +399,7 @@ textarea,
     content: '';
     position: absolute;
     background: var(--cyan-400);
-    transition: all 0.3s ease;
+    transition: transform 0.3s var(--ease-out), opacity 0.3s var(--ease-out), background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), color 0.3s var(--ease-out);
 }
 
 /* Chip pins on sides */
@@ -592,7 +592,7 @@ textarea,
     border: 2px solid var(--border-default);
     border-radius: 0;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: transform 0.3s var(--ease-out), opacity 0.3s var(--ease-out), background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), color 0.3s var(--ease-out);
 }
 
 .transistor-toggle::before {
@@ -603,7 +603,7 @@ textarea,
     top: 2px;
     left: 2px;
     background: var(--text-muted);
-    transition: all 0.3s ease;
+    transition: transform 0.3s var(--ease-out), opacity 0.3s var(--ease-out), background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), color 0.3s var(--ease-out);
 }
 
 .transistor-toggle.active {
@@ -631,7 +631,7 @@ textarea,
     width: 8px;
     background: var(--bg-tertiary);
     border: 1px solid var(--border-default);
-    transition: all 0.3s ease;
+    transition: transform 0.3s var(--ease-out), opacity 0.3s var(--ease-out), background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), color 0.3s var(--ease-out);
 }
 
 .signal-bar:nth-child(1) {
@@ -724,7 +724,7 @@ textarea,
     white-space: nowrap;
     opacity: 0;
     visibility: hidden;
-    transition: all 0.3s ease;
+    transition: transform 0.3s var(--ease-out), opacity 0.3s var(--ease-out), background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), color 0.3s var(--ease-out);
     z-index: 1000;
 }
 
@@ -738,7 +738,7 @@ textarea,
     border-top-color: var(--cyan-400);
     opacity: 0;
     visibility: hidden;
-    transition: all 0.3s ease;
+    transition: transform 0.3s var(--ease-out), opacity 0.3s var(--ease-out), background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), color 0.3s var(--ease-out);
 }
 
 .chip-tooltip:hover::after,

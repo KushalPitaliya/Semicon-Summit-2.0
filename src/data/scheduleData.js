@@ -40,7 +40,7 @@ export const EVENTS_DATA = [
         subtitle: 'Powering India\'s Semiconductor Growth',
         tagline: 'Shaping the Future of Silicon',
         description: 'Panel discussion with semiconductor industry experts and innovators driving India\'s fabless ecosystem.',
-        fullDescription: 'Interact with semiconductor industry experts and innovators driving India\'s fabless ecosystem. This panel discussion explores the journey from RTL to ASIC and SoC implementation — covering business models, design challenges, opportunities, and the future of fabless semiconductor companies in India.',
+        fullDescription: 'Interact with semiconductor industry experts and innovators driving India\'s fabless ecosystem. This panel discussion explores the journey from RTL to ASIC and SoC implementation, covering business models, design challenges, opportunities, and the future of fabless semiconductor companies in India.',
         day: 'Day 1',
         date: 'March 17, 2026',
         weekday: 'Tuesday',
@@ -60,14 +60,14 @@ export const EVENTS_DATA = [
             'Questions can be submitted during the session',
             'Active participation is encouraged'
         ],
-        prerequisites: 'None – Open to all'
+        prerequisites: 'None. Open to all'
     },
     {
         id: 'rtl-gds-workshop',
         name: 'Writing Industry-Ready RTL & Self-Checking Testbench',
         tagline: 'Code Like a Chip Designer.',
-        description: 'Hands-on workshop on industry-standard RTL coding practices and modern verification methodologies — for 3rd and 4th year students.',
-        fullDescription: 'This workshop focuses on industry-standard RTL coding practices and modern verification methodologies used in semiconductor companies. The session covers writing clean, synthesizable, and modular RTL; parameterized and scalable design techniques; and developing self-checking testbenches. Participants will gain practical exposure to real-world RTL design and verification strategies aligned with current industry expectations. Specifically designed for 3rd and 4th year students.',
+        description: 'Hands-on workshop on industry-standard RTL coding practices and modern verification methodologies, for 3rd and 4th year students.',
+        fullDescription: 'This workshop focuses on industry-standard RTL coding practices and modern verification methodologies used in semiconductor companies. The session covers writing clean, synthesizable, and modular RTL; parameterized and scalable design techniques; and developing self-checking testbenches. Participants will gain practical exposure to real-world RTL design and verification strategies aligned with current industry expectations. Designed for 3rd and 4th year students.',
         day: 'Day 1',
         date: 'March 17, 2026',
         weekday: 'Tuesday',
@@ -87,14 +87,14 @@ export const EVENTS_DATA = [
             'Bring your own laptop',
             'Basic Verilog knowledge is recommended'
         ],
-        prerequisites: 'Basic knowledge of digital design and Verilog — For 3rd and 4th year students'
+        prerequisites: 'Basic knowledge of digital design and Verilog. For 3rd and 4th year students'
     },
     {
         id: 'verilog-fpga-workshop',
         name: 'Getting Started with Verilog and FPGA',
         tagline: 'Concepts Become Circuits',
         description: 'Hands-on workshop for beginners covering Verilog HDL fundamentals and FPGA programming',
-        fullDescription: 'Perfect for beginners! Learn the fundamentals of Verilog HDL and FPGA development. This hands-on workshop covers Verilog syntax, combinational and sequential logic, and implementing designs on real FPGA hardware.',
+        fullDescription: 'A beginner workshop on the fundamentals of Verilog HDL and FPGA development. It covers Verilog syntax, combinational and sequential logic, and implementing designs on real FPGA hardware.',
         day: 'Day 1',
         date: 'March 17, 2026',
         weekday: 'Tuesday',
@@ -118,10 +118,10 @@ export const EVENTS_DATA = [
     },
     {
         id: 'embedded-vlsi',
-        name: 'Embedded vs VLSI — What Should I Choose?',
+        name: 'Embedded vs VLSI: What Should I Choose?',
         tagline: 'Navigate Your Career Path',
         description: 'Career guidance session on choosing between embedded systems and VLSI',
-        fullDescription: 'Confused about choosing between embedded systems and VLSI career paths? This insight session provides comprehensive guidance on both domains — career prospects, required skills, industry trends, and how to make the right choice based on your interests and strengths.',
+        fullDescription: 'An insight session for students deciding between embedded systems and VLSI. It covers career prospects, required skills and industry trends in both domains, and how to choose based on your interests and strengths.',
         day: 'Day 2',
         date: 'March 18, 2026',
         weekday: 'Wednesday',
@@ -138,10 +138,10 @@ export const EVENTS_DATA = [
         ],
         rules: [
             'Open to all registered participants',
-            'Especially valuable for 2nd and 3rd year students',
+            'Especially useful for 2nd and 3rd year students',
             'Bring your questions about career paths'
         ],
-        prerequisites: 'None – Especially valuable for 2nd and 3rd year students'
+        prerequisites: 'None. Especially useful for 2nd and 3rd year students'
     },
     {
         id: 'silicon-shark-tank',
@@ -178,7 +178,7 @@ export const EVENTS_DATA = [
             {
                 round: 'Round 1: Idea Submission (Screening Round)',
                 details: [
-                    'Idea submission must be original — AI-generated content is strictly not allowed',
+                    'Idea submission must be original. AI-generated content is not allowed',
                     'Word limit: Maximum 200 words',
                     'Must include: Problem statement, existing system loopholes, proposed solution, application/use-case, innovation aspect, technical domain (VLSI-focused)',
                     'Supporting visuals (block diagram, mind map, or execution flow) required',
@@ -227,8 +227,8 @@ export const EVENTS_DATA = [
         id: 'wafer-chip-demo',
         name: 'Wafer to Chip Demonstration by Monk9',
         tagline: 'From Sand to Silicon',
-        description: 'Live demonstration of semiconductor manufacturing — from wafer fabrication to final chip',
-        fullDescription: 'Witness the complete semiconductor manufacturing journey from wafer to chip! Monk9 Technologies presents a live demonstration showcasing the intricate steps of chip fabrication, packaging, and testing. A rare opportunity to see the hardware side of semiconductors up close.',
+        description: 'Live demonstration of semiconductor manufacturing, from wafer fabrication to final chip',
+        fullDescription: 'A live demonstration by Monk9 Technologies of the semiconductor manufacturing journey from wafer to chip, covering the steps of chip fabrication, packaging and testing.',
         day: 'Day 2',
         date: 'March 18, 2026',
         weekday: 'Wednesday',
@@ -248,14 +248,14 @@ export const EVENTS_DATA = [
             'Follow safety guidelines at the stall',
             'Do not touch equipment without permission'
         ],
-        prerequisites: 'None – Open to all'
+        prerequisites: 'None. Open to all'
     },
     {
         id: 'gallery-walk',
         name: 'Silent Silicon Ideas Gallery Walk',
         tagline: 'Ideas Shaped in Silicon',
-        description: 'Exhibition of student projects, research posters, and semiconductor innovations — featuring Technical Poster Presentation & Live Project Demonstration.',
-        fullDescription: 'Explore innovative projects and ideas from students and participants! The Silent Silicon Ideas Gallery showcases creative semiconductor projects, research posters, and innovative designs — featuring Technical Poster Presentation & Live Project Demonstration. Walk through a gallery where ideas become insight and creativity meets silicon.',
+        description: 'Exhibition of student projects, research posters and semiconductor ideas, with technical poster presentations and live project demonstrations.',
+        fullDescription: 'The Silent Silicon Ideas Gallery shows semiconductor projects, research posters and designs from students, with technical poster presentations and live project demonstrations. Visitors walk through the gallery and leave written feedback.',
         day: 'Day 2',
         date: 'March 18, 2026',
         weekday: 'Wednesday',
@@ -275,12 +275,12 @@ export const EVENTS_DATA = [
             'Exhibitors must set up posters by 12:00 PM',
             'Maintain silence during the gallery walk'
         ],
-        prerequisites: 'None – Open to all participants and exhibitors'
+        prerequisites: 'None. Open to all participants and exhibitors'
     },
     {
         id: 'ai-vlsi',
         name: 'AI-Powered VLSI: Shaping the Next-Gen Design Verification Engineers',
-        tagline: 'Transforming the Engineer — Not Replacing Them',
+        tagline: 'Transforming the Engineer, Not Replacing Them',
         description: 'Explore how Artificial Intelligence is transforming RTL design and verification workflows.',
         fullDescription: 'Explore how Artificial Intelligence is transforming RTL design and verification workflows. This talk addresses AI-assisted verification and test generation, automated bug detection and coverage optimization, AI-driven PPA prediction and analysis, intelligent regression and simulation acceleration, and the skills required for next-generation VLSI engineers. Participants will understand how AI is redefining semiconductor design productivity and verification efficiency.',
         day: 'Day 3',
@@ -302,15 +302,15 @@ export const EVENTS_DATA = [
             'Q&A session at the end',
             'Career guidance included'
         ],
-        prerequisites: 'None – Open to all'
+        prerequisites: 'None. Open to all'
     },
     {
         id: 'silicon-jackpot',
         name: 'The Silicon Jackpot',
         subtitle: 'Technical Treasure Hunt',
         tagline: 'Decode the Logic. Hunt the Clues. Complete the Silicon.',
-        description: 'An exciting multi-round technical challenge designed to test analytical skills, logic, and hardware understanding.',
-        fullDescription: 'An exciting multi-round technical challenge designed to test analytical skills, logic, and hardware understanding. Round 1 — Where Aptitude Meets Adventure: A high-energy technical aptitude challenge combining problem-solving and logical reasoning. Round 2 — Decode the Clues, Conquer the Flag: A clue-based technical hunt designed to test Digital Electronics skills. Round 3 — Kaun Banega Summit Samrat – The FPGA FaceOff: No Verilog coding — just Press & Play on FPGA. Participants will compete using hands-on FPGA-based challenges focused on logic implementation and hardware interaction.',
+        description: 'A multi-round technical challenge that tests analytical skills, logic and hardware understanding.',
+        fullDescription: 'A multi-round technical challenge that tests analytical skills, logic and hardware understanding. Round 1, Where Aptitude Meets Adventure: a technical aptitude challenge combining problem-solving and logical reasoning. Round 2, Decode the Clues, Conquer the Flag: a clue-based technical hunt that tests Digital Electronics skills. Round 3, Kaun Banega Summit Samrat (The FPGA FaceOff): no Verilog coding, just press and play on an FPGA. Participants compete in hands-on FPGA challenges focused on logic implementation and hardware interaction.',
         day: 'Day 3',
         date: 'March 19, 2026',
         weekday: 'Thursday',
@@ -323,13 +323,13 @@ export const EVENTS_DATA = [
             'Technical aptitude and logical reasoning',
             'Digital Electronics clue-based hunt',
             'Live FPGA-based finale (No Verilog coding)',
-            'Exciting prizes for winners'
+            'Prizes for winners'
         ],
         eventStructure: [
             {
                 round: 'Round 1: Where Aptitude Meets Adventure',
                 details: [
-                    'A high-energy technical aptitude challenge',
+                    'A technical aptitude challenge',
                     'Combines problem-solving and logical reasoning',
                     'Individual participation round'
                 ]
@@ -343,9 +343,9 @@ export const EVENTS_DATA = [
                 ]
             },
             {
-                round: 'Round 3: Kaun Banega Summit Samrat – The FPGA FaceOff',
+                round: 'Round 3: Kaun Banega Summit Samrat (The FPGA FaceOff)',
                 details: [
-                    'No Verilog coding required — just Press & Play on FPGA',
+                    'No Verilog coding required, just press and play on the FPGA',
                     'Hands-on FPGA-based challenges',
                     'Focused on logic implementation and hardware interaction'
                 ]
@@ -364,7 +364,7 @@ export const EVENTS_DATA = [
         subtitle: 'Problem-Solving Challenges & Tech Games',
         tagline: 'Learn. Play. Innovate.',
         description: 'Fun technical games and problem-solving challenges for all participants',
-        fullDescription: 'Participate in a variety of technical challenges and tech games! From circuit debugging to algorithm challenges, these interactive activities combine learning with fun. Perfect for applying your technical knowledge in creative and competitive ways.',
+        fullDescription: 'A set of technical challenges and games, from circuit debugging to algorithm challenges, where participants apply their technical knowledge in a competitive format.',
         day: 'Day 3',
         date: 'March 19, 2026',
         weekday: 'Thursday',
@@ -384,7 +384,7 @@ export const EVENTS_DATA = [
             'Individual and team events available',
             'Follow coordinator instructions at each station'
         ],
-        prerequisites: 'None – Open to all'
+        prerequisites: 'None. Open to all'
     }
 ];
 
@@ -393,7 +393,7 @@ export const FULL_SCHEDULE = {
     'Day 1': [
         { type: 'break', time: '09:15 AM – 10:30 AM', title: 'Welcome of Guests & Refreshments ☕', icon: Coffee, color: '#22c55e' },
         { type: 'ceremony', time: '10:30 AM – 10:50 AM', title: 'Summit Inaugural Proceedings', icon: Mic, color: '#3b82f6', venue: 'Seminar Hall, First Floor, Electronics and Communication Department (A6 Building)', description: 'Official inaugural proceedings of Semiconductor Summit 2.0.' },
-        { type: 'ceremony', time: '10:50 AM – 11:30 AM', title: 'Inaugural Talk', icon: Mic, color: '#8b5cf6', venue: 'Seminar Hall, First Floor, Electronics and Communication Department (A6 Building)', description: 'The inaugural keynote talk of Semiconductor Summit 2.0, setting the stage for three days of learning, innovation, and industry interaction.' },
+        { type: 'ceremony', time: '10:50 AM – 11:30 AM', title: 'Inaugural Talk', icon: Mic, color: '#8b5cf6', venue: 'Seminar Hall, First Floor, Electronics and Communication Department (A6 Building)', description: 'The inaugural keynote talk of Semiconductor Summit 2.0.' },
         { type: 'event', eventId: 'panel-discussion' },
         { type: 'break', time: '12:30 PM – 01:30 PM', title: 'Networking Break 🤝', icon: UtensilsCrossed, color: '#f97316' },
         { type: 'event', eventId: 'rtl-gds-workshop' },
@@ -413,7 +413,7 @@ export const FULL_SCHEDULE = {
         { type: 'break', time: '11:00 AM – 12:00 Noon', title: 'Networking Break 🤝', icon: UtensilsCrossed, color: '#f97316' },
         { type: 'event', eventId: 'silicon-jackpot' },
         { type: 'event', eventId: 'tech-engagement' },
-        { type: 'ceremony', time: '03:30 PM – 04:30 PM', title: 'Awards & Closing Ceremony 🏆', icon: PartyPopper, color: '#f59e0b', venue: 'Seminar Hall, Electronics and Communication Department (A6 Building)', description: 'The grand closing ceremony featuring prize distribution, certificates, recognition of outstanding participants, and a summary of the summit highlights.' },
+        { type: 'ceremony', time: '03:30 PM – 04:30 PM', title: 'Awards & Closing Ceremony 🏆', icon: PartyPopper, color: '#f59e0b', venue: 'Seminar Hall, Electronics and Communication Department (A6 Building)', description: 'Closing ceremony with prize distribution, certificates and a summary of the summit.' },
     ],
 };
 

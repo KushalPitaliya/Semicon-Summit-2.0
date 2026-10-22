@@ -62,7 +62,7 @@ const Contact = () => {
                 {/* Header */}
                 <div className="contact-header">
                     <h1>Get in <span className="text-gradient">Touch</span></h1>
-                    <p>Have questions? We'd love to hear from you</p>
+                    <p>Questions about the summit? Write to us or call the coordinators.</p>
                 </div>
 
                 <div className="contact-content">
@@ -120,7 +120,7 @@ const Contact = () => {
                         {formStatus.submitted ? (
                             <div className="success-message">
                                 <CheckCircle size={48} />
-                                <h3>Message Sent Successfully!</h3>
+                                <h3>Message sent</h3>
                                 <p>Thank you for reaching out. We'll get back to you soon.</p>
                                 <button
                                     className="btn btn-secondary"
@@ -235,10 +235,10 @@ const Contact = () => {
 
                 {/* CTA */}
                 <div className="contact-cta">
-                    <h2>Ready to Register?</h2>
-                    <p>Join us for an amazing learning experience</p>
-                    <Link to="/register" className="btn btn-primary btn-large">
-                        Register Now
+                    <h2>See How It Went</h2>
+                    <p>Photos from all three days of Semiconductor Summit 2.0.</p>
+                    <Link to="/gallery" className="btn btn-primary btn-large">
+                        View Gallery
                     </Link>
                 </div>
             </div>

@@ -76,7 +76,7 @@
     border: 1px solid rgba(34, 197, 94, 0.15);
     color: #94a3b8;
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.3s var(--ease-out), opacity 0.3s var(--ease-out), background-color 0.3s var(--ease-out), border-color 0.3s var(--ease-out), box-shadow 0.3s var(--ease-out), color 0.3s var(--ease-out);
     white-space: nowrap;
     font-size: 0.9rem;
     font-weight: 500;
@@ -116,16 +116,40 @@
     background: var(--bg-card);
     border-radius: 24px;
     overflow: hidden;
-    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+    transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.3s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.3s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.3s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.3s cubic-bezier(0.23, 1, 0.32, 1), color 0.3s cubic-bezier(0.23, 1, 0.32, 1);
     cursor: pointer;
     box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
     border: 1px solid rgba(34, 197, 94, 0.1);
     display: flex;
     flex-direction: column;
+    /* rendered as a <button>: reset native button styles */
+    padding: 0;
+    width: 100%;
+    font: inherit;
+    color: inherit;
+    text-align: left;
+}
+
+.ev-card-modern:active {
+    transform: scale(0.98);
+}
+
+/* Keyboard users see the same state as hover */
+.ev-card-modern:focus-visible {
+    border-color: rgba(34, 197, 94, 0.5);
+}
+
+.ev-card-modern:focus-visible .ev-card-badge {
+    opacity: 0;
+}
+
+.ev-card-modern:focus-visible .ev-btn-view-full {
+    opacity: 1;
+    transform: translateY(0);
 }
 
 .ev-card-modern:hover {
-    transform: translateY(-8px) scale(1.02);
+    transform: translateY(-4px);
     box-shadow: 0 25px 60px -12px rgba(34, 197, 94, 0.15);
     border-color: rgba(34, 197, 94, 0.5);
 }
@@ -146,7 +170,7 @@
 }
 
 .ev-card-modern:hover .ev-card-modern-poster-wrap img {
-    transform: scale(1.1);
+    transform: scale(1.04);
     filter: brightness(1);
 }
 
@@ -189,13 +213,13 @@
     text-align: center;
     opacity: 1;
     transform: translateY(0);
-    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.3s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.3s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.3s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.3s cubic-bezier(0.23, 1, 0.32, 1), color 0.3s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 /* Hide badge on hover */
 .ev-card-modern:hover .ev-card-badge {
     opacity: 0;
-    transform: translateY(-10px);
+    transform: translateY(-4px);
 }
 
 /* Content & Layout */
@@ -235,7 +259,7 @@
     gap: 0.5rem;
     opacity: 0;
     transform: translateY(10px);
-    transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+    transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.3s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.3s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.3s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.3s cubic-bezier(0.23, 1, 0.32, 1), color 0.3s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 /* Show button on hover */
@@ -351,14 +375,14 @@
     justify-content: center;
     cursor: pointer;
     z-index: 50;
-    transition: all 0.2s;
+    transition: transform 0.2s var(--ease-out), opacity 0.2s var(--ease-out), background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), color 0.2s var(--ease-out);
 }
 
 .ev-modal-close-btn:hover {
     background: #ef4444;
     border-color: #ef4444;
     color: #fff;
-    transform: rotate(90deg);
+    transform: none;
 }
 
 /* Modal Left */
@@ -601,7 +625,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    transition: all 0.2s;
+    transition: transform 0.2s var(--ease-out), opacity 0.2s var(--ease-out), background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), color 0.2s var(--ease-out);
 }
 
 .ev-btn-outline:hover {
@@ -621,7 +645,7 @@
     align-items: center;
     justify-content: center;
     gap: 0.5rem;
-    transition: all 0.2s;
+    transition: transform 0.2s var(--ease-out), opacity 0.2s var(--ease-out), background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out), color 0.2s var(--ease-out);
     font-size: 1rem;
 }
 
@@ -747,7 +771,7 @@
     font-weight: 700;
     border-radius: 16px;
     text-decoration: none;
-    transition: all 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.3s cubic-bezier(0.23, 1, 0.32, 1), background-color 0.3s cubic-bezier(0.23, 1, 0.32, 1), border-color 0.3s cubic-bezier(0.23, 1, 0.32, 1), box-shadow 0.3s cubic-bezier(0.23, 1, 0.32, 1), color 0.3s cubic-bezier(0.23, 1, 0.32, 1);
     box-shadow: 0 10px 30px rgba(34, 197, 94, 0.3);
 }
 

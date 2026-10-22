@@ -238,7 +238,7 @@ const Login = () => {
                                 marginTop: '12px', fontSize: '13px', color: '#94a3b8',
                                 textAlign: 'center', lineHeight: 1.5
                             }}>
-                                ⏳ Server is starting up — this happens after a period of inactivity.<br />
+                                ⏳ The server is starting up. This happens after a period of inactivity.<br />
                                 <strong>Please wait, do not refresh the page.</strong>
                             </p>
                         )}
@@ -246,9 +246,9 @@ const Login = () => {
 
                     <div className="login-footer">
                         <p>
-                            Don't have an account?{' '}
-                            <Link to="/register">
-                                Register Now
+                            Registration for Summit 2.0 has closed. Need help?{' '}
+                            <Link to="/contact">
+                                Contact us
                             </Link>
                         </p>
 

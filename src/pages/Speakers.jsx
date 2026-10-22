@@ -54,10 +54,10 @@ const Speakers = () => {
                             <div className="reveal-card-glow" />
                             <div className="reveal-badge">
                                 <Clock size={16} />
-                                <span>Speaker Reveal Series</span>
+                                <span>Jury</span>
                             </div>
                             <h3>Expert Evaluators for Silicon Shark Tank</h3>
-                            <p>Meet our esteemed "Sharks" — top leaders and entrepreneurs from the semiconductor ecosystem. They bring decades of experience to evaluate, critique, and guide the innovative pitches from our participants.</p>
+                            <p>The "Sharks" were leaders and entrepreneurs from the semiconductor ecosystem who evaluated the pitches and gave participants feedback.</p>
                             <div className="speaker-profile-grid" style={{ justifyContent: 'center' }}>
                                 {[
                                     { name: 'Mr. Marmik Bhatt', role: 'Founder & CEO, Monk9 Tech Private Limited', photo: '/images/panelists/panelist/marmik_bhatt.jpg' },
@@ -102,7 +102,7 @@ const Speakers = () => {
                                 <span>Panel Lineup</span>
                             </div>
                             <h3>Panelists from leading fabless startups and MSMEs</h3>
-                            <p>Our panelists represent the forefront of India's semiconductor growth — from chip design startups to established MSME players.</p>
+                            <p>Our panelists came from India's semiconductor industry, from chip design startups to established MSMEs.</p>
                             <div className="speaker-profile-grid" style={{ justifyContent: 'center' }}>
                                 {[
                                     { name: 'Mr. Sudhir Naik', role: 'Founder & CEO, N Cube Semicon Private Limited; Mid West Head, IESA', photo: '/images/panelists/panelist/sudhir_naik.jpg' },
@@ -140,7 +140,7 @@ const Speakers = () => {
                             </div>
                             <div>
                                 <h2>Expert <span style={{ background: 'linear-gradient(135deg, #a78bfa, #7c3aed)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>Insights</span></h2>
-                                <p className="reveal-subtitle">Semiconductors in the AI Era — Alumni Keynote from Silicon Valley</p>
+                                <p className="reveal-subtitle">Semiconductors in the AI Era: Alumni Keynote from Silicon Valley</p>
                             </div>
                         </div>
 
@@ -178,10 +178,10 @@ const Speakers = () => {
                                 <div className="expert-bio-col">
                                     <h3 className="expert-name">Mr. Krunal Patel</h3>
                                     <p className="expert-title">Technical Program Manager · Applied Materials</p>
-                                    <p className="expert-edu">B.E. — CHARUSAT University &nbsp;·&nbsp; MS — New York University (NYU)</p>
+                                    <p className="expert-edu">B.E., CHARUSAT University &nbsp;·&nbsp; MS, New York University (NYU)</p>
 
                                     <p className="expert-bio-text">
-                                        Krunal is a Technical Program Manager and engineer based in Silicon Valley, currently working at Applied Materials. He has led complex hardware and systems programs across consumer electronics, semiconductor, and electric vehicle industries — giving him an end-to-end view of how advanced technologies move from concept to large-scale deployment.
+                                        Krunal is a Technical Program Manager and engineer based in Silicon Valley, currently working at Applied Materials. He has led complex hardware and systems programs across consumer electronics, semiconductor and electric vehicle industries, which gives him an end-to-end view of how advanced technologies move from concept to large-scale deployment.
                                     </p>
                                     <p className="expert-bio-text">
                                         His work has been featured in <em>ISE Magazine</em> and <em>IntechOpen (UK)</em>, and he has authored papers published with <strong>IEEE</strong> and <strong>Springer</strong>. He is a Distinguished SCRS Member, Full Member of Sigma Xi, Forbes Technology Council Member, and Senior Member of both IISE and IEEE.

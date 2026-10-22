@@ -239,8 +239,8 @@ const EventModal = ({ event, onClose }) => {
                         )}
 
                         {/* CTA */}
-                        <Link to="/register" className="ev-modal-cta" onClick={onClose}>
-                            Register Now <ArrowRight size={18} />
+                        <Link to="/gallery" className="ev-modal-cta" onClick={onClose}>
+                            View Photos <ArrowRight size={18} />
                         </Link>
                     </div>
                 </div>
@@ -525,10 +525,10 @@ const Schedule = () => {
                     <div className="events-cta-section">
                         <div className="cta-glass">
                             <Sparkles size={32} className="cta-icon" />
-                            <h2>Ready to Join the Summit?</h2>
-                            <p>Register now for all 10+ events — Only ₹299</p>
-                            <Link to="/register" className="btn btn-primary btn-large cta-btn">
-                                Register Now <ArrowRight size={20} />
+                            <h2>See How It Went</h2>
+                            <p>Photos from all three days of Semiconductor Summit 2.0.</p>
+                            <Link to="/gallery" className="btn btn-primary btn-large cta-btn">
+                                View Gallery <ArrowRight size={20} />
                             </Link>
                         </div>
                     </div>

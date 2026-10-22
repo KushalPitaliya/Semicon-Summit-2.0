@@ -21,7 +21,6 @@ const ELECTRON_LINES = Array.from({ length: 20 }, (_, i) => ({
 
 const PageLoader = ({ onLoadComplete }) => {
     const [progress, setProgress] = useState(0);
-    const [currentStep, setCurrentStep] = useState(0);
     const [isExiting, setIsExiting] = useState(false);
     const onCompleteRef = useRef(onLoadComplete);
 
@@ -36,29 +35,26 @@ const PageLoader = ({ onLoadComplete }) => {
                     clearInterval(interval);
                     return 100;
                 }
-                return Math.min(prev + 2, 100);
+                return Math.min(prev + 4, 100);
             });
-        }, 30);
+        }, 24);
 
         return () => clearInterval(interval);
     }, []);
 
-    // Update step based on progress
-    useEffect(() => {
-        const stepIndex = Math.min(
-            Math.floor((progress / 100) * FABRICATION_STEPS.length),
-            FABRICATION_STEPS.length - 1
-        );
-        setCurrentStep(stepIndex);
-    }, [progress]);
+    // Step follows progress
+    const currentStep = Math.min(
+        Math.floor((progress / 100) * FABRICATION_STEPS.length),
+        FABRICATION_STEPS.length - 1
+    );
 
     // Trigger exit and completion
     useEffect(() => {
         if (progress >= 100) {
-            const exitTimer = setTimeout(() => setIsExiting(true), 400);
+            const exitTimer = setTimeout(() => setIsExiting(true), 150);
             const completeTimer = setTimeout(() => {
                 if (onCompleteRef.current) onCompleteRef.current();
-            }, 1200);
+            }, 650);
             return () => {
                 clearTimeout(exitTimer);
                 clearTimeout(completeTimer);
@@ -104,7 +100,7 @@ const PageLoader = ({ onLoadComplete }) => {
                 <div className="event-venue">
                     Dept. of Electronics & Communication
                     <br />
-                    Engineering – CSPIT, CHARUSAT
+                    Engineering, CSPIT, CHARUSAT
                 </div>
             </div>
 

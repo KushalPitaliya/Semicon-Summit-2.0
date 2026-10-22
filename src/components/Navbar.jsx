@@ -24,15 +24,15 @@ const Navbar = () => {
         }
     }, [])
 
-    // Prevent body scroll when mobile menu is open
+    // Prevent body scroll while the mobile menu is open; Escape closes it
     useEffect(() => {
-        if (isMobileMenuOpen) {
-            document.body.style.overflow = 'hidden'
-        } else {
-            document.body.style.overflow = ''
-        }
+        if (!isMobileMenuOpen) return
+        const onKey = (e) => { if (e.key === 'Escape') setIsMobileMenuOpen(false) }
+        document.body.style.overflow = 'hidden'
+        document.addEventListener('keydown', onKey)
         return () => {
             document.body.style.overflow = ''
+            document.removeEventListener('keydown', onKey)
         }
     }, [isMobileMenuOpen])
 
@@ -42,6 +42,7 @@ const Navbar = () => {
         { name: 'Events', path: '/events' },
         { name: 'Schedule', path: '/schedule' },
         { name: 'Speakers', path: '/speakers' },
+        { name: 'Gallery', path: '/gallery' },
         { name: 'Travel & Stay', path: '/travel' },
         { name: 'Organizing Committee', path: '/committee' },
         { name: 'Contact', path: '/contact' },
@@ -58,30 +59,36 @@ const Navbar = () => {
                     />
                 </Link>
 
-                <div className={`navbar-links ${isMobileMenuOpen ? 'active' : ''}`}>
-                    {navLinks.map((link) => (
+                <div id="primary-navigation" className={`navbar-links ${isMobileMenuOpen ? 'active' : ''}`} data-lenis-prevent>
+                    {navLinks.map((link, i) => (
                         <Link
                             key={link.name}
                             to={link.path}
                             className={`nav-link ${location.pathname === link.path ? 'active' : ''}`}
+                            style={{ '--i': i }}
                             onClick={() => setIsMobileMenuOpen(false)}
                             aria-current={location.pathname === link.path ? 'page' : undefined}
                         >
                             {link.name}
                         </Link>
                     ))}
-                    <span className="btn btn-outline btn-sm nav-register-btn" style={{ opacity: 0.45, cursor: 'not-allowed', pointerEvents: 'none' }}>
-                        Registration Closed
-                    </span>
-                    <Link to="/login" className="btn btn-primary btn-sm nav-login-btn">
+                    <Link
+                        to="/login"
+                        className="btn btn-primary btn-sm nav-login-btn"
+                        style={{ '--i': navLinks.length }}
+                        onClick={() => setIsMobileMenuOpen(false)}
+                    >
                         Login
                     </Link>
                 </div>
 
                 <button
+                    type="button"
                     className="mobile-menu-btn"
                     onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                    aria-label="Toggle menu"
+                    aria-label={isMobileMenuOpen ? 'Close menu' : 'Open menu'}
+                    aria-expanded={isMobileMenuOpen}
+                    aria-controls="primary-navigation"
                 >
                     {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
                 </button>

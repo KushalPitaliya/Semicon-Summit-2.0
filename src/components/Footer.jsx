@@ -9,8 +9,10 @@ const Footer = () => {
         { name: 'Home', path: '/' },
         { name: 'About', path: '/about' },
         { name: 'Events', path: '/events' },
+        { name: 'Schedule', path: '/schedule' },
+        { name: 'Speakers', path: '/speakers' },
+        { name: 'Gallery', path: '/gallery' },
         { name: 'Committee', path: '/committee' },
-        { name: 'Register', path: '/register' },
         { name: 'Contact', path: '/contact' },
     ]
 
@@ -34,8 +36,8 @@ const Footer = () => {
                             <img src="/images/Logo/Charusat logo.png" alt="CHARUSAT Logo" className="footer-logo-charusat" />
                         </Link>
                         <p className="footer-description">
-                            Join us for the premier semiconductor technology conference featuring
-                            workshops, hackathons, and expert talks from industry leaders.
+                            A three-day semiconductor summit at CHARUSAT, March 17-19, 2026, with
+                            workshops, a panel discussion, expert talks and technical competitions.
                         </p>
                         <div className="social-links">
                             {socialLinks.map((social) => (
@@ -75,15 +77,15 @@ const Footer = () => {
                         <ul className="footer-contact">
                             <li>
                                 <Mail size={18} />
-                                <span>semisummit.ec@charusat.ac.in</span>
+                                <a href="mailto:semisummit.ec@charusat.ac.in">semisummit.ec@charusat.ac.in</a>
                             </li>
                             <li>
                                 <Phone size={18} />
-                                <span>Dhruv Rupapara: +91 63539 33976</span>
+                                <a href="tel:+916353933976">Dhruv Rupapara: +91 63539 33976</a>
                             </li>
                             <li>
                                 <Phone size={18} />
-                                <span>Man Bhimani: +91 83201 66738</span>
+                                <a href="tel:+918320166738">Man Bhimani: +91 83201 66738</a>
                             </li>
                             <li>
                                 <MapPin size={18} />

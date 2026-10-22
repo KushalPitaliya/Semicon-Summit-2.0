@@ -21,7 +21,7 @@ const RAILWAY_STATIONS = [
     },
     {
         name: 'Anand Railway Station',
-        detail: 'Well connected — ~15 min from campus',
+        detail: 'Well connected, about 15 min from campus',
         mapUrl: 'https://maps.app.goo.gl/2fF7846UrahZyh7TA',
         color: '#14b8a6'
     }
@@ -273,7 +273,7 @@ const Travel = () => {
                         </div>
                         <div>
                             <h2>Accommodation <span style={{ color: '#f59e0b' }}>Options</span></h2>
-                            <p className="travel-section-sub">Suggested places to stay near CHARUSAT — all bookings to be made directly by participants.</p>
+                            <p className="travel-section-sub">Suggested places to stay near CHARUSAT. Participants make all bookings directly.</p>
                         </div>
                     </div>
 
@@ -409,11 +409,11 @@ const Travel = () => {
                 {/* ── CTA ── */}
                 <div className="travel-cta">
                     <Sparkles size={28} className="travel-cta-icon" />
-                    <h3>Ready to Attend?</h3>
-                    <p>Secure your spot at Semiconductor Summit 2.0</p>
+                    <h3>Missed the Summit?</h3>
+                    <p>See photos from all three days of Semiconductor Summit 2.0.</p>
                     <div className="travel-cta-btns">
-                        <Link to="/register" className="btn btn-primary">
-                            Register Now — ₹299 <ArrowRight size={18} />
+                        <Link to="/gallery" className="btn btn-primary">
+                            View Gallery <ArrowRight size={18} />
                         </Link>
                         <Link to="/contact" className="btn btn-secondary">
                             Have Questions?

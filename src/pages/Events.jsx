@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -7,7 +7,7 @@ import {
     Cpu, Code, Trophy, Zap, Users, Lightbulb, Target, Award,
     ArrowRight, X, Calendar, Clock, MapPin, IndianRupee, ExternalLink, Eye,
     Sparkles, FileText, Mic2, Gamepad2, GraduationCap, Layers, Brain,
-    Filter, CircuitBoard, BookOpen, AlertCircle, ChevronRight
+    Filter, CircuitBoard, BookOpen, AlertCircle, ChevronRight, Images
 } from 'lucide-react';
 import './Events.css';
 
@@ -59,7 +59,7 @@ const EVENTS = [
         icon: Users,
         poster: '/images/New posters/Final/Fabless Startups & MSMEs Powering India\'s Semiconductor Growth.png',
         prize: 'Networking',
-        description: "Interact with semiconductor industry experts and innovators driving India's fabless ecosystem — exploring the journey from RTL to ASIC and SoC implementation.",
+        description: "Interact with semiconductor industry experts and innovators driving India's fabless ecosystem, and explore the journey from RTL to ASIC and SoC implementation.",
         fullDescription: `Fabless Semiconductor Innovation: RTL to ASIC / SoC Implementation
 
 Interact with semiconductor industry experts and innovators driving India's fabless ecosystem.
@@ -71,7 +71,7 @@ This panel discussion explores:
 • Startup and MSME ecosystem insights
 • Policy support and talent requirements
 
-Participants will gain insights directly from industry experts shaping India\'s semiconductor future.`,
+Participants will gain insights directly from industry experts shaping India's semiconductor future.`,
         date: 'Tuesday, March 17, 2026',
         time: '11:30 AM – 12:30 PM',
         venue: 'Seminar Hall, First Floor, EC Dept., A6 Building, CHARUSAT',
@@ -88,7 +88,7 @@ Participants will gain insights directly from industry experts shaping India\'s 
         icon: Brain,
         poster: '/images/New posters/Final/AI vs VLSI.png',
         prize: 'Knowledge',
-        description: 'Explore how Artificial Intelligence is transforming RTL design and verification workflows — and what it means for the next-gen VLSI engineer.',
+        description: 'Explore how Artificial Intelligence is transforming RTL design and verification workflows, and what it means for the next-gen VLSI engineer.',
         fullDescription: `AI-Powered VLSI: Shaping the Next-Gen Design Verification Engineers
 
 Explore how Artificial Intelligence is transforming RTL design and verification workflows.
@@ -206,7 +206,7 @@ Recommended For: 1st and 2nd year students.`,
         icon: Lightbulb,
         poster: '/images/New posters/Final/Silicon Shark Tank Industry-Driven Idea Pitching.png',
         prize: 'Internships',
-        description: 'Industry-Driven Idea Pitching. Winners get a FREE Internship Opportunity!',
+        description: 'Industry-driven idea pitching. Winners receive a free industry internship.',
         fullDescription: `This competition is open to undergraduate engineering students, with a maximum of two members per team. Cross-department participation is encouraged, and each team must nominate one Team Leader for official communication. Teams are required to pitch original, innovation-driven ideas related to Semiconductor Design & Technology, VLSI (RTL to GDS, Physical Design, Verification), Embedded Systems & FPGA-based solutions, Hardware–Software Co-Design, AI/ML Accelerators & Edge Computing, Low-Power and High-Performance Design, Semiconductor Manufacturing Challenges, EDA Tools & Automation, or Smart Electronic/System-Level solutions. AI-generated or plagiarized content is strictly prohibited and may lead to disqualification.
 The event consists of two rounds. In Round 1 (Idea Screening), teams must submit an original idea (maximum 200 words) clearly outlining the problem statement, existing system loopholes, proposed solution, application/use-case, innovation aspect, technical domain (VLSI-focused), and a supporting visual such as a block diagram, mind map, or execution flow. Shortlisted teams will advance to Round 2, where they will deliver a 10-minute live pitch (7-minute presentation + 3-minute Q&A) before an expert jury; slides and system architecture diagrams are allowed, while a working demo is not mandatory. Final evaluation will be conducted solely by the expert jury, and their decision will be final and binding. Selected teams will receive internship opportunities (per team), industry mentorship, and technical feedback for idea refinement; however, no cash prize or financial funding will be provided. All eligible participants will receive participation certificates and digital badges, and winners will be awarded a free industry internship. Professional conduct, strict adherence to time limits, and originality are mandatory throughout the competition, and organizers reserve the right to modify rules if required.`,
         date: 'Wednesday, March 18, 2026',
@@ -215,7 +215,7 @@ The event consists of two rounds. In Round 1 (Idea Screening), teams must submit
         fee: 'Prize Pool',
         rulesUrl: '/images/SHARK TANK Rules.docx',
         deadline: '12 March 2026, 7:00 PM',
-        rounds: ['Idea Submission — Screening Round', 'Live Pitch to Industry Experts'],
+        rounds: ['Idea Submission (Screening Round)', 'Live Pitch to Industry Experts'],
         infoUrl: 'https://docs.google.com/document/d/1Qwy0ZiI6oU-lF8O0KOidfNbjzZkAr67SQLmASJxO2u8/edit?usp=sharing'
     },
     {
@@ -228,19 +228,19 @@ The event consists of two rounds. In Round 1 (Idea Screening), teams must submit
         icon: Target,
         poster: '/images/New posters/Final/The Silicon Jackpot Decode the Logic. Hunt the Clues. Complete the Silicon.png',
         prize: 'Prizes',
-        description: 'An exciting multi-round technical challenge designed to test analytical skills, logic, and hardware understanding.',
-        fullDescription: `The Silicon Jackpot — Decode the Logic. Hunt the Clues. Complete the Silicon.
+        description: 'A multi-round technical challenge that tests analytical skills, logic and hardware understanding.',
+        fullDescription: `The Silicon Jackpot: Decode the Logic. Hunt the Clues. Complete the Silicon.
 
-An exciting multi-round technical challenge designed to test analytical skills, logic, and hardware understanding.
+A multi-round technical challenge that tests analytical skills, logic and hardware understanding.
 
-Round 1 — Where Aptitude Meets Adventure
-A high-energy technical aptitude challenge combining problem-solving and logical reasoning.
+Round 1: Where Aptitude Meets Adventure
+A technical aptitude challenge combining problem-solving and logical reasoning.
 
-Round 2 — Decode the Clues, Conquer the Flag
-A clue-based technical hunt designed to test Digital Electronics skills.
+Round 2: Decode the Clues, Conquer the Flag
+A clue-based technical hunt that tests Digital Electronics skills.
 
-Round 3 — Kaun Banega Summit Samrat – The FPGA FaceOff
-No Verilog coding — just Press & Play on FPGA. Participants will compete using hands-on FPGA-based challenges focused on logic implementation and hardware interaction.`,
+Round 3: Kaun Banega Summit Samrat (The FPGA FaceOff)
+No Verilog coding, just press and play on the FPGA. Participants will compete using hands-on FPGA-based challenges focused on logic implementation and hardware interaction.`,
         date: 'Thursday, March 19, 2026',
         time: '12:10 PM – 03:30 PM',
         venue: 'EC Department, A6 Building, CHARUSAT',
@@ -256,13 +256,13 @@ No Verilog coding — just Press & Play on FPGA. Participants will compete using
         icon: Gamepad2,
         poster: '/images/New posters/Final/Silicon PlayZone Technical Game Arena.png',
         prize: 'Merchandise',
-        description: 'Hands-On. Minds-On. A dynamic zone designed to make engineering interactive and engaging.',
-        fullDescription: `A dynamic zone designed to make engineering interactive and engaging.
+        description: 'Hands-on technical games and quick problem-solving challenges.',
+        fullDescription: `A game zone of short technical activities.
 
 Activities include:
-• Spin the Wheel — Technical surprise challenges
-• Truth or Dare — Electronics edition
-• Join the Circuit — Rapid connection logic challenge
+• Spin the Wheel: technical surprise challenges
+• Truth or Dare: electronics edition
+• Join the Circuit: rapid connection logic challenge
 • Mini hardware-based problem-solving tasks`,
         date: 'Thursday, March 19, 2026',
         time: '12:10 PM – 03:30 PM',
@@ -280,8 +280,8 @@ Activities include:
         icon: Eye,
         poster: '/images/New posters/Final/Silicon Ideas Showcase Silent Feedback Edition.png',
         prize: 'Best Idea',
-        description: 'Technical Poster Presentation & Live Project Demonstration. Walk through innovation and leave your insight.',
-        fullDescription: `Silicon Ideas Showcase — Silent Feedback Edition
+        description: 'Technical poster presentations and live project demonstrations, with written feedback from visitors.',
+        fullDescription: `Silicon Ideas Showcase: Silent Feedback Edition
 Featuring Technical Poster Presentation & Live Project Demonstration
 
 Students present semiconductor and hardware innovation ideas through poster exhibits and live project demonstrations. Instead of traditional verbal presentations, participants receive structured written feedback from visitors via sticky notes and digital interaction.
@@ -314,10 +314,10 @@ Each poster includes a QR code enabling attendees to:
         icon: Cpu,
         poster: '/images/New posters/Final/Wafer to Chip Live Demonstration by Monk9.png',
         prize: 'Learning',
-        description: 'See How a Chip Comes to Life — From Silicon Wafer to Working Chip. An industry-led demonstration by Monk9.',
-        fullDescription: `Wafer to Chip — Live Demonstration by Monk9
+        description: 'See how a chip is made, from silicon wafer to working chip, in an industry-led demonstration by Monk9.',
+        fullDescription: `Wafer to Chip: Live Demonstration by Monk9
 
-An industry-led demonstration offering a complete view of the semiconductor lifecycle — from wafer fabrication concepts to final chip realization.
+An industry-led demonstration of the semiconductor lifecycle, from wafer fabrication concepts to the finished chip.
 
 Conducted by industry experts from Monk9, this session provides participants with real-world insights into:
 • Semiconductor fabrication fundamentals
@@ -333,12 +333,15 @@ Conducted by industry experts from Monk9, this session provides participants wit
 
 /* ─── EVENT MODAL (2-Column) ─── */
 const EventModal = ({ event, onClose }) => {
-    if (!event) return null;
-
     useEffect(() => {
+        const onKey = (e) => { if (e.key === 'Escape') onClose(); };
+        document.addEventListener('keydown', onKey);
         document.body.style.overflow = 'hidden';
-        return () => { document.body.style.overflow = ''; };
-    }, []);
+        return () => {
+            document.removeEventListener('keydown', onKey);
+            document.body.style.overflow = '';
+        };
+    }, [onClose]);
 
     const handleViewRules = (e) => {
         e.stopPropagation();
@@ -349,8 +352,8 @@ const EventModal = ({ event, onClose }) => {
     const catColor = category?.color || '#22c55e';
 
     return (
-        <div className="ev-modal-overlay" onClick={onClose}>
-            <div className="ev-modal-container-2col" onClick={e => e.stopPropagation()}>
+        <div className="ev-modal-overlay" onClick={onClose} data-lenis-prevent>
+            <div className="ev-modal-container-2col" role="dialog" aria-modal="true" aria-label={event.title} onClick={e => e.stopPropagation()}>
                 <button className="ev-modal-close-btn" onClick={onClose} aria-label="Close modal">
                     <X size={24} />
                 </button>
@@ -449,9 +452,9 @@ const EventModal = ({ event, onClose }) => {
                                 <BookOpen size={18} /> More Info
                             </a>
                         )}
-                        <span className="ev-btn-primary" style={{ opacity: 0.5, cursor: 'not-allowed', pointerEvents: 'none' }}>
-                            Registration Closed <ExternalLink size={18} />
-                        </span>
+                        <Link to="/gallery" className="ev-btn-primary" onClick={onClose}>
+                            <Images size={18} /> View Photos
+                        </Link>
                     </div>
                 </div>
             </div>
@@ -462,10 +465,12 @@ const EventModal = ({ event, onClose }) => {
 /* ─── EVENT CARD (Restructured) ─── */
 const EventCard = ({ event, category, index, onClick }) => {
     return (
-        <div
+        <button
+            type="button"
             className="ev-card-modern"
             onClick={onClick}
-            style={{ '--delay': `${index * 0.1}s` }}
+            aria-label={`View details: ${event.title}`}
+            style={{ '--delay': `${index * 0.05}s` }}
         >
             <div className="ev-card-modern-poster-wrap">
                 <img src={event.poster || 'https://placehold.co/400x400/102030/22c55e?text=No+Poster'} alt={event.title} loading="lazy" />
@@ -475,12 +480,12 @@ const EventCard = ({ event, category, index, onClick }) => {
             <div className="ev-card-modern-content">
                 <div className="ev-card-badge-wrapper">
                     <span className="ev-card-badge">{category.title}</span>
-                    <button className="ev-btn-view-full">
+                    <span className="ev-btn-view-full">
                         View Details <ArrowRight size={16} />
-                    </button>
+                    </span>
                 </div>
             </div>
-        </div>
+        </button>
     );
 };
 
@@ -547,14 +552,14 @@ const Events = () => {
                 </div>
                 <div className="events-cta-container">
                     <div className="events-cta-content">
-                        <h2>Ready to Join the <span className="text-gradient">Future of Tech?</span></h2>
-                        <p>Secure your spot at Semiconductor Summit 2.0 and be part of India's semiconductor revolution.</p>
+                        <h2>See How It <span className="text-gradient">Went</span></h2>
+                        <p>Semiconductor Summit 2.0 took place on March 17-19, 2026. Browse photos from all three days.</p>
                         <div className="events-cta-features">
                             <div className="events-cta-feature">
                                 <div className="events-cta-icon">
                                     <Sparkles size={20} />
                                 </div>
-                                <span>10 Curated Events</span>
+                                <span>10 Events</span>
                             </div>
                             <div className="events-cta-feature">
                                 <div className="events-cta-icon">
@@ -569,8 +574,8 @@ const Events = () => {
                                 <span>Internship Opportunities</span>
                             </div>
                         </div>
-                        <Link to="/register" className="events-cta-button">
-                            Register Now - ₹299 <ArrowRight size={20} />
+                        <Link to="/gallery" className="events-cta-button">
+                            View Gallery <ArrowRight size={20} />
                         </Link>
                     </div>
                 </div>

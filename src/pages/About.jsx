@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Target, Lightbulb, Users, Trophy, ArrowRight, Image, ExternalLink } from 'lucide-react';
 import Navbar from '../components/Navbar';
@@ -8,6 +8,18 @@ import './About.css';
 
 const About = () => {
     const [selectedImage, setSelectedImage] = useState(null);
+
+    // Lock page scroll and allow Escape to close while the photo is open
+    useEffect(() => {
+        if (!selectedImage) return;
+        const onKey = (e) => { if (e.key === 'Escape') setSelectedImage(null); };
+        document.addEventListener('keydown', onKey);
+        document.body.style.overflow = 'hidden';
+        return () => {
+            document.removeEventListener('keydown', onKey);
+            document.body.style.overflow = '';
+        };
+    }, [selectedImage]);
 
     const previousEventImages = [
         // Day 1 images (0.jpeg - 9.jpeg) - All 10 images
@@ -50,10 +62,10 @@ const About = () => {
                     <div className="premium-content-block">
                         <h2>About <span className="text-gradient">CHARUSAT</span></h2>
                         <p className="premium-text" style={{ textAlign: 'justify' }}>
-                            Charotar University of Science and Technology (CHARUSAT) is a forward-thinking institution committed to academic excellence, research innovation, and strong industry collaboration. The university fosters a dynamic ecosystem where technology, talent, and leadership converge.
+                            Charotar University of Science and Technology (CHARUSAT) focuses on academic excellence, research and close collaboration with industry.
                         </p>
                         <p className="premium-text" style={{ textAlign: 'justify' }}>
-                            CHARUSAT offers cutting-edge undergraduate, postgraduate, and doctoral programs in engineering, technology, applied sciences, and management. With a focus on interdisciplinary research, the university actively collaborates with national and international research institutions, industry partners, and startups to drive innovation in emerging technologies such as semiconductors, VLSI, AI, IoT, and sustainable engineering.
+                            CHARUSAT offers undergraduate, postgraduate and doctoral programs in engineering, technology, applied sciences and management. The university works with national and international research institutions, industry partners and startups on emerging technologies such as semiconductors, VLSI, AI, IoT and sustainable engineering.
                         </p>
                         <a href="https://www.charusat.ac.in" target="_blank" rel="noopener noreferrer" className="styled-link">
                             Explore CHARUSAT <ExternalLink size={16} />
@@ -63,10 +75,10 @@ const About = () => {
                     <div className="premium-content-block">
                         <h2>About <span className="text-gradient">Institute</span></h2>
                         <p className="premium-text" style={{ textAlign: 'justify' }}>
-                            Chandubhai S. Patel Institute of Technology (CSPIT), the flagship engineering institute of CHARUSAT, is known for its industry-aligned curriculum, research-driven education, and strong emphasis on practical learning. The institute nurtures innovation and technical excellence, preparing students to excel in advanced engineering fields including electronics, computing, and semiconductor technologies.
+                            Chandubhai S. Patel Institute of Technology (CSPIT) is the flagship engineering institute of CHARUSAT, known for an industry-aligned curriculum and an emphasis on practical learning. It prepares students for advanced engineering fields including electronics, computing and semiconductor technologies.
                         </p>
                         <p className="premium-text" style={{ textAlign: 'justify' }}>
-                            CSPIT offers B.Tech, M.Tech, and Ph.D. programs across multiple engineering disciplines with state-of-the-art laboratories, innovation centers, and industry collaboration hubs. The institute actively promotes student participation in research publications, patent filings, and technical competitions, fostering a culture of innovation and entrepreneurship.
+                            CSPIT offers B.Tech, M.Tech and Ph.D. programs across engineering disciplines, with modern laboratories, innovation centers and industry collaboration hubs. Students are encouraged to take part in research publications, patent filings and technical competitions.
                         </p>
                         <a href="https://cspit.charusat.ac.in" target="_blank" rel="noopener noreferrer" className="styled-link">
                             Visit CSPIT <ExternalLink size={16} />
@@ -76,7 +88,7 @@ const About = () => {
                     <div className="premium-content-block">
                         <h2>About <span className="text-gradient">V. T. Patel Department of Electronics & Communication Engineering</span></h2>
                         <p className="premium-text" style={{ textAlign: 'justify' }}>
-                            The V. T. Patel Department of Electronics & Communication Engineering at CSPIT drives innovation in semiconductor technology, VLSI design, embedded systems, and advanced communication systems. With a research-oriented approach, modern laboratories, and industry engagement, the department equips students to solve real-world engineering challenges and contribute to the evolving semiconductor ecosystem.
+                            The V. T. Patel Department of Electronics & Communication Engineering at CSPIT works in semiconductor technology, VLSI design, embedded systems and communication systems. Through research, modern laboratories and industry engagement, the department prepares students to solve real engineering problems in the semiconductor field.
                         </p>
                     </div>
                 </section>
@@ -98,16 +110,18 @@ const About = () => {
 
                     <div className="glimpse-grid">
                         {previousEventImages.map((item) => (
-                            <div
+                            <button
+                                type="button"
                                 key={item.id}
                                 className="about-glimpse-card"
                                 onClick={() => setSelectedImage(item.image)}
+                                aria-label={`Open photo: ${item.title}`}
                             >
                                 <div className="about-glimpse-image">
                                     <img src={item.image} alt={item.title} loading="lazy" />
                                     <div className="about-glimpse-overlay"><Image size={24} /></div>
                                 </div>
-                            </div>
+                            </button>
                         ))}
                     </div>
                 </section>
@@ -118,7 +132,7 @@ const About = () => {
 
                 {/* Who Should Attend */}
                 <section className="audience-section">
-                    <h2>Who Should Attend?</h2>
+                    <h2>Who It Was For</h2>
                     <div className="audience-grid">
                         <div className="audience-card">
                             <h3>Engineering Students</h3>
@@ -130,7 +144,7 @@ const About = () => {
                         </div>
                         <div className="audience-card">
                             <h3>Tech Enthusiasts</h3>
-                            <p>Anyone passionate about learning cutting-edge semiconductor technologies and industry trends</p>
+                            <p>Anyone interested in semiconductor technologies and industry trends</p>
                         </div>
                     </div>
                 </section>
@@ -138,20 +152,16 @@ const About = () => {
                 {/* Stats Section */}
                 <section className="stats-section">
                     <div className="stat-item">
-                        <h3>100+</h3>
-                        <p>Expected Attendees</p>
-                    </div>
-                    <div className="stat-item">
                         <h3>15+</h3>
                         <p>Industry Experts</p>
                     </div>
                     <div className="stat-item">
                         <h3>10</h3>
-                        <p>Curated Events</p>
+                        <p>Events</p>
                     </div>
                     <div className="stat-item">
                         <h3>3</h3>
-                        <p>Days of Learning</p>
+                        <p>Days</p>
                     </div>
                     <div className="stat-item">
                         <h3>10+</h3>
@@ -194,19 +204,19 @@ const About = () => {
                                     />
                                     <div className="hosted-logo-fallback">IEEE</div>
                                 </div>
-                                <p>IEEE CASS Student Branch Chapter – CHARUSAT</p>
+                                <p>IEEE CASS Student Branch Chapter, CHARUSAT</p>
                             </div>
                             <div className="hosted-card">
                                 <div className="hosted-logo-box">
                                     <img
                                         src="/images/logos/chipxplorer-logo.png"
-                                        alt="ChipXplorer – VLSI Club"
+                                        alt="ChipXplorer VLSI Club"
                                         className="hosted-logo-img"
                                         onError={e => { e.currentTarget.style.display = 'none'; e.currentTarget.nextSibling.style.display = 'flex'; }}
                                     />
                                     <div className="hosted-logo-fallback">CX</div>
                                 </div>
-                                <p>ChipXplorer – VLSI Club</p>
+                                <p>ChipXplorer VLSI Club</p>
                             </div>
                         </div>
                     </div>
@@ -214,10 +224,10 @@ const About = () => {
 
                 {/* Call to Action */}
                 <section className="about-cta">
-                    <h2>Ready to Join the Summit?</h2>
-                    <p>Register now and be part of this amazing learning experience</p>
-                    <Link to="/register" className="btn btn-primary btn-large">
-                        Register Now →
+                    <h2>See Summit 2.0 in Photos</h2>
+                    <p>Moments from all three days, March 17-19, 2026.</p>
+                    <Link to="/gallery" className="btn btn-primary btn-large">
+                        View Gallery <ArrowRight size={18} />
                     </Link>
                 </section>
             </div>
@@ -225,8 +235,8 @@ const About = () => {
             {/* Lightbox Modal */}
             {selectedImage && (
                 <div className="lightbox-overlay" onClick={() => setSelectedImage(null)}>
-                    <div className="lightbox-content" onClick={(e) => e.stopPropagation()}>
-                        <button className="lightbox-close" onClick={() => setSelectedImage(null)}>×</button>
+                    <div className="lightbox-content" role="dialog" aria-modal="true" aria-label="Photo from Summit 1.0" onClick={(e) => e.stopPropagation()}>
+                        <button type="button" className="lightbox-close" onClick={() => setSelectedImage(null)} aria-label="Close">×</button>
                         <img src={selectedImage} alt="Large View" />
                     </div>
                 </div>

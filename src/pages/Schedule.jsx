@@ -1,16 +1,27 @@
-import React, { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import {
-    Calendar, Clock, MapPin, Users, Award, Zap, Lightbulb, Cpu, Code,
-    Trophy, Target, X, ChevronRight, ArrowRight,
-    CheckCircle, Star, Sparkles, AlertTriangle, BookOpen,
-    Coffee, UtensilsCrossed, Mic, PartyPopper, ZoomIn
+    Calendar, Clock, MapPin, Award, Zap, Trophy, X, ChevronRight, ArrowRight,
+    CheckCircle, Star, Sparkles, AlertTriangle, BookOpen, Coffee, Mic, ZoomIn
 } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import ParticleField from '../components/ParticleField';
 import './Schedule.css';
 import { EVENT_IMAGES, ICON_MAP, EVENTS_DATA, FULL_SCHEDULE, EVENTS_MAP, DAYS } from '../data/scheduleData';
+
+// Lets a clickable timeline row work from the keyboard (Enter / Space) like a button
+const clickableProps = (onActivate) => ({
+    role: 'button',
+    tabIndex: 0,
+    onClick: onActivate,
+    onKeyDown: (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onActivate();
+        }
+    },
+});
 
 // ─── FULLSCREEN IMAGE VIEWER ───────────────────────
 const ImageViewer = ({ src, alt, onClose }) => {
@@ -79,7 +90,7 @@ const EventModal = ({ event, onClose }) => {
     return (
         <>
             <div className="ev-modal-overlay" ref={overlayRef} onClick={handleOverlayClick}>
-                <div className="ev-modal">
+                <div className="ev-modal" role="dialog" aria-modal="true" aria-label={event.name}>
                     {/* Close */}
                     <button className="ev-modal-close" onClick={onClose} aria-label="Close">
                         <X size={22} />
@@ -89,7 +100,8 @@ const EventModal = ({ event, onClose }) => {
                     {posterSrc && (
                         <div
                             className="ev-modal-poster"
-                            onClick={() => setViewingImage(true)}
+                            {...clickableProps(() => setViewingImage(true))}
+                            aria-label="View full poster"
                             title="Click to view full image"
                         >
                             <img src={posterSrc} alt={event.name} />
@@ -190,7 +202,7 @@ const EventModal = ({ event, onClose }) => {
 
                         {/* Highlights */}
                         <div className="ev-modal-section">
-                            <h3><Star size={18} /> What You'll Experience</h3>
+                            <h3><Star size={18} /> Highlights</h3>
                             <ul className="ev-modal-highlights">
                                 {(event.highlights ?? []).map((h, i) => (
                                     <li key={i}>
@@ -277,7 +289,7 @@ const CeremonyModal = ({ item, onClose }) => {
 
     return (
         <div className="ev-modal-overlay" ref={overlayRef} onClick={(e) => e.target === overlayRef.current && onClose()}>
-            <div className="ev-modal ev-modal-compact">
+            <div className="ev-modal ev-modal-compact" role="dialog" aria-modal="true" aria-label={item.title}>
                 <button className="ev-modal-close" onClick={onClose} aria-label="Close">
                     <X size={22} />
                 </button>
@@ -347,7 +359,7 @@ const Schedule = () => {
                 </div>
                 <div className="events-hero-content">
                     <span className="events-tag">
-                        <Sparkles size={14} /> ALL (10+ EVENTS) • ₹299 ONLY
+                        <Sparkles size={14} /> 3 DAYS • {EVENTS_DATA.length} EVENTS
                     </span>
                     <h1>Event <span className="text-gradient">Schedule</span></h1>
                     <p>Semiconductor Summit 2.0 · March 17–19, 2026 · CHARUSAT</p>
@@ -365,7 +377,9 @@ const Schedule = () => {
                     {/* Day Filter Tabs */}
                     <div className="day-tabs">
                         <button
+                            type="button"
                             className={`day-tab ${selectedDay === 'all' ? 'active' : ''}`}
+                            aria-pressed={selectedDay === 'all'}
                             onClick={() => setSelectedDay('all')}
                         >
                             <span className="tab-label">All Days</span>
@@ -376,13 +390,15 @@ const Schedule = () => {
                             return (
                                 <button
                                     key={day.id}
+                                    type="button"
                                     className={`day-tab ${selectedDay === day.id ? 'active' : ''}`}
+                                    aria-pressed={selectedDay === day.id}
                                     onClick={() => setSelectedDay(day.id)}
                                     style={{ '--tab-accent': day.color }}
                                 >
                                     <span className="tab-label">{day.label}</span>
                                     <span className="tab-date">{day.date} ({day.weekday})</span>
-                                    <span className="tab-count">({eventCount} events)</span>
+                                    <span className="tab-count">{eventCount} {eventCount === 1 ? 'event' : 'events'}</span>
                                 </button>
                             );
                         })}
@@ -403,7 +419,7 @@ const Schedule = () => {
                                     </div>
                                     <span className="schedule-day-date">{day.date}, 2026 · {day.weekday}</span>
                                     <span className="schedule-day-count">
-                                        ({getEventCount(day.id)} events) · {getTotalItems(day.id)} activities
+                                        {getEventCount(day.id)} events · {getTotalItems(day.id)} sessions
                                     </span>
                                 </div>
 
@@ -442,7 +458,8 @@ const Schedule = () => {
                                                 <div
                                                     key={`ceremony-${idx}`}
                                                     className="schedule-item schedule-ceremony"
-                                                    onClick={() => setSelectedCeremony(item)}
+                                                    {...clickableProps(() => setSelectedCeremony(item))}
+                                                    aria-label={`${item.title}, ${item.time}. View details`}
                                                     style={{ '--item-color': item.color, animationDelay: `${idx * 0.06}s` }}
                                                 >
                                                     <div className="schedule-time">
@@ -483,7 +500,8 @@ const Schedule = () => {
                                             <div
                                                 key={event.id}
                                                 className="schedule-item"
-                                                onClick={() => setSelectedEvent(event)}
+                                                {...clickableProps(() => setSelectedEvent(event))}
+                                                aria-label={`${event.name}, ${event.time}. View details`}
                                                 style={{ '--item-color': event.color, animationDelay: `${idx * 0.06}s` }}
                                             >
                                                 {/* Time column */}

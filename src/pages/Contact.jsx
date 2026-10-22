@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import axios from 'axios';
+import api from '../services/api';
 import { Mail, Phone, MapPin, Send, CheckCircle, ArrowRight, AlertCircle } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
@@ -30,8 +30,7 @@ const Contact = () => {
         setFormStatus({ submitted: false, error: '' });
 
         try {
-            const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
-            await axios.post(`${apiUrl}/contact`, formData);
+            await api.post('/contact', formData);
             setFormStatus({ submitted: true, error: '' });
             setFormData({ name: '', email: '', subject: '', message: '' });
         } catch (err) {
@@ -115,7 +114,7 @@ const Contact = () => {
                     {/* Contact Form */}
                     <div className="contact-form-section">
                         <h2>Send Us a Message</h2>
-                        <p className="form-subtitle">Fill out the form below and we'll get back to you within 24 hours</p>
+                        <p className="form-subtitle">Fill out the form below and we'll reply by email.</p>
 
                         {formStatus.submitted ? (
                             <div className="success-message">
@@ -123,6 +122,7 @@ const Contact = () => {
                                 <h3>Message sent</h3>
                                 <p>Thank you for reaching out. We'll get back to you soon.</p>
                                 <button
+                                    type="button"
                                     className="btn btn-secondary"
                                     onClick={() => setFormStatus({ submitted: false, error: '' })}
                                 >
@@ -227,7 +227,7 @@ const Contact = () => {
                                 allowFullScreen=""
                                 loading="lazy"
                                 referrerPolicy="no-referrer-when-downgrade"
-                                title="Event Location"
+                                title="Map of CHARUSAT campus"
                             />
                         </div>
                     </div>

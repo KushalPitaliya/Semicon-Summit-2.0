@@ -1,9 +1,8 @@
-import React from 'react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import ParticleField from '../components/ParticleField';
 import {
-    Users, Mic, Sparkles, Building2, Clock,
+    Users, Mic, Sparkles, Building2,
     Zap, Target, GraduationCap, Mail, ExternalLink,
     PlayCircle, BookOpen, Award, MapPin, Linkedin
 } from 'lucide-react';
@@ -26,7 +25,7 @@ const Speakers = () => {
                         <span>Speaker Lineup</span>
                     </div>
                     <h1>Meet Our <span className="text-gradient">Speakers</span></h1>
-                    <p>Industry leaders, technical experts, and researchers shaping the semiconductor ecosystem.</p>
+                    <p>The industry leaders, jury members and workshop experts who spoke at Semiconductor Summit 2.0.</p>
                 </div>
             </section>
 
@@ -53,7 +52,7 @@ const Speakers = () => {
                         <div className="reveal-card">
                             <div className="reveal-card-glow" />
                             <div className="reveal-badge">
-                                <Clock size={16} />
+                                <Award size={16} />
                                 <span>Jury</span>
                             </div>
                             <h3>Expert Evaluators for Silicon Shark Tank</h3>
@@ -254,7 +253,7 @@ const Speakers = () => {
                                 <span>Industry Experts</span>
                             </div>
                             <h3>Expert instructors for RTL &amp; Self-Checking Testbench and Verilog &amp; FPGA workshops</h3>
-                            <p>Workshop leaders with extensive industry experience will guide participants through hands-on sessions covering industry-ready RTL design, self-checking verification, and FPGA implementation.</p>
+                            <p>Workshop leaders from industry guided participants through hands-on sessions on industry-ready RTL design, self-checking verification and FPGA implementation.</p>
 
                             <div className="speaker-profile-grid" style={{ justifyContent: 'center' }}>
                                 {[

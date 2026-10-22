@@ -49,7 +49,7 @@ const NotFound = () => {
                             <Home size={20} />
                             Return Home
                         </Link>
-                        <button onClick={() => window.history.back()} className="nf-btn nf-btn-outline">
+                        <button type="button" onClick={() => window.history.back()} className="nf-btn nf-btn-outline">
                             <ArrowLeft size={20} />
                             Go Back
                         </button>

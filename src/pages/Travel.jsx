@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
     Train, Hotel, Bus, Phone, MapPin, AlertTriangle,
@@ -221,8 +221,8 @@ const Travel = () => {
                         <AlertTriangle size={22} />
                     </div>
                     <div>
-                        <strong>Accommodation Notice</strong>
-                        <p>CHARUSAT will <strong>not</strong> provide accommodation. All participants must arrange their own stay well in advance. Refer to the options below for suggested places.</p>
+                        <strong>Kept for reference</strong>
+                        <p>This guide was prepared for Summit 2.0 attendees in March 2026. CHARUSAT did <strong>not</strong> provide accommodation, and prices and contacts below may have changed since, so confirm with each provider directly.</p>
                     </div>
                 </div>
 
@@ -348,6 +348,7 @@ const Travel = () => {
                                 style={{ '--accent': entry.color }}
                             >
                                 <button
+                                    type="button"
                                     className="transport-toggle"
                                     onClick={() => toggleCity(idx)}
                                     aria-expanded={openCity === idx}

@@ -354,7 +354,7 @@ const EventModal = ({ event, onClose }) => {
     return (
         <div className="ev-modal-overlay" onClick={onClose} data-lenis-prevent>
             <div className="ev-modal-container-2col" role="dialog" aria-modal="true" aria-label={event.title} onClick={e => e.stopPropagation()}>
-                <button className="ev-modal-close-btn" onClick={onClose} aria-label="Close modal">
+                <button type="button" className="ev-modal-close-btn" onClick={onClose} aria-label="Close modal">
                     <X size={24} />
                 </button>
 
@@ -516,6 +516,8 @@ const Events = () => {
                     {CATEGORIES.map(cat => (
                         <button
                             key={cat.id}
+                            type="button"
+                            aria-pressed={activeCategory === cat.id}
                             className={`filter-tab ${activeCategory === cat.id ? 'active' : ''}`}
                             onClick={() => setActiveCategory(cat.id)}
                         >

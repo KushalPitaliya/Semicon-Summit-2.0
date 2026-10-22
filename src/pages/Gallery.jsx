@@ -93,7 +93,7 @@ const DAY_OFFSETS = GALLERY_DAYS.map((_, i) =>
     GALLERY_DAYS.slice(0, i).reduce((n, d) => n + d.photos.length, 0)
 );
 
-const TOTAL_EVENTS =GALLERY_DAYS.reduce((n, d) => n + d.events.length, 0);
+const TOTAL_EVENTS = GALLERY_DAYS.reduce((n, d) => n + d.events.length, 0);
 
 // ── Component ─────────────────────────────────────────────────────────────────
 

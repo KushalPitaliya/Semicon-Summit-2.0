@@ -18,6 +18,7 @@ const About = lazy(() => import('./pages/About'))
 const Contact = lazy(() => import('./pages/Contact'))
 const Committee = lazy(() => import('./pages/Committee'))
 const Travel = lazy(() => import('./pages/Travel'))
+const Gallery = lazy(() => import('./pages/Gallery'))
 const ParticipantDashboard = lazy(() => import('./pages/ParticipantDashboard'))
 const CoordinatorDashboard = lazy(() => import('./pages/CoordinatorDashboard'))
 const FacultyDashboard = lazy(() => import('./pages/FacultyDashboard'))
@@ -48,6 +49,7 @@ function App() {
           <Route path="/contact" element={<Contact />} />
           <Route path="/committee" element={<Committee />} />
           <Route path="/travel" element={<Travel />} />
+          <Route path="/gallery" element={<Gallery />} />
 
           {/* Protected Routes */}
           <Route

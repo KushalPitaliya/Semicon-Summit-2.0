@@ -26,10 +26,11 @@
     margin-bottom: 1rem;
 }
 
-.hero-subtitle {
-    font-size: 1.25rem;
+.about-hero-subtitle {
+    font-size: 1.15rem;
     color: var(--text-secondary);
-    max-width: 600px;
+    line-height: 1.7;
+    max-width: 680px;
     margin: 0 auto;
 }
 
@@ -59,6 +60,12 @@
     font-weight: 300;
     max-width: 800px;
     margin: 0 auto;
+    text-align: justify;
+    hyphens: auto;
+}
+
+.premium-text + .premium-text {
+    margin-top: 1rem;
 }
 
 /* Styled Link */
@@ -134,6 +141,7 @@ section h2 {
 }
 
 .mission-section p {
+    text-align: justify;
     font-size: 1.125rem;
     line-height: 1.8;
     color: var(--text-secondary);
@@ -594,8 +602,14 @@ section h2 {
         font-size: 2rem;
     }
 
-    .hero-subtitle {
+    .about-hero-subtitle {
         font-size: 1rem;
+    }
+
+    /* Justified text leaves wide gaps on narrow screens */
+    .premium-text,
+    .mission-section p {
+        text-align: left;
     }
 
     section h2 {

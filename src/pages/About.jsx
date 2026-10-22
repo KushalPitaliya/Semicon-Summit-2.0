@@ -1,13 +1,13 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Target, Lightbulb, Users, Trophy, ArrowRight, Image, ExternalLink } from 'lucide-react';
+import { Target, ArrowRight, Image, ExternalLink } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import ParticleField from '../components/ParticleField';
 import './About.css';
 
 const About = () => {
-    const [selectedImage, setSelectedImage] = useState(null);
+    const [selectedImage, setSelectedImage] = useState(null); // { image, title } of the open photo
 
     // Lock page scroll and allow Escape to close while the photo is open
     useEffect(() => {
@@ -42,7 +42,6 @@ const About = () => {
 
     return (
         <div className="about-page" style={{ position: 'relative', overflow: 'hidden' }}>
-            {/* ... (background and navbar) ... */}
             <div className="hero-bg">
                 <div className="hero-grid" />
                 <div className="hero-glow hero-glow-1" />
@@ -52,19 +51,21 @@ const About = () => {
             <Navbar />
 
             <div className="about-container" style={{ position: 'relative', zIndex: 1 }}>
-                {/* Hero Section - Title Removed as per request */}
-                <div className="about-hero">
-                    {/* Content removed */}
-                </div>
+                <header className="about-hero">
+                    <h1>About the <span className="text-gradient">Summit</span></h1>
+                    <p className="about-hero-subtitle">
+                        Semiconductor Summit 2.0 was hosted by the V. T. Patel Department of Electronics &amp; Communication Engineering, CSPIT, CHARUSAT on March 17-19, 2026.
+                    </p>
+                </header>
 
                 {/* About CHARUSAT Section */}
                 <section className="about-charusat-section">
                     <div className="premium-content-block">
                         <h2>About <span className="text-gradient">CHARUSAT</span></h2>
-                        <p className="premium-text" style={{ textAlign: 'justify' }}>
+                        <p className="premium-text">
                             Charotar University of Science and Technology (CHARUSAT) focuses on academic excellence, research and close collaboration with industry.
                         </p>
-                        <p className="premium-text" style={{ textAlign: 'justify' }}>
+                        <p className="premium-text">
                             CHARUSAT offers undergraduate, postgraduate and doctoral programs in engineering, technology, applied sciences and management. The university works with national and international research institutions, industry partners and startups on emerging technologies such as semiconductors, VLSI, AI, IoT and sustainable engineering.
                         </p>
                         <a href="https://www.charusat.ac.in" target="_blank" rel="noopener noreferrer" className="styled-link">
@@ -74,10 +75,10 @@ const About = () => {
 
                     <div className="premium-content-block">
                         <h2>About <span className="text-gradient">Institute</span></h2>
-                        <p className="premium-text" style={{ textAlign: 'justify' }}>
+                        <p className="premium-text">
                             Chandubhai S. Patel Institute of Technology (CSPIT) is the flagship engineering institute of CHARUSAT, known for an industry-aligned curriculum and an emphasis on practical learning. It prepares students for advanced engineering fields including electronics, computing and semiconductor technologies.
                         </p>
-                        <p className="premium-text" style={{ textAlign: 'justify' }}>
+                        <p className="premium-text">
                             CSPIT offers B.Tech, M.Tech and Ph.D. programs across engineering disciplines, with modern laboratories, innovation centers and industry collaboration hubs. Students are encouraged to take part in research publications, patent filings and technical competitions.
                         </p>
                         <a href="https://cspit.charusat.ac.in" target="_blank" rel="noopener noreferrer" className="styled-link">
@@ -87,20 +88,19 @@ const About = () => {
 
                     <div className="premium-content-block">
                         <h2>About <span className="text-gradient">V. T. Patel Department of Electronics & Communication Engineering</span></h2>
-                        <p className="premium-text" style={{ textAlign: 'justify' }}>
+                        <p className="premium-text">
                             The V. T. Patel Department of Electronics & Communication Engineering at CSPIT works in semiconductor technology, VLSI design, embedded systems and communication systems. Through research, modern laboratories and industry engagement, the department prepares students to solve real engineering problems in the semiconductor field.
                         </p>
                     </div>
                 </section>
 
-                {/* Mission/Vision Section - Moved Before Gallery */}
+                {/* Vision */}
                 <section className="mission-section">
-                    {/* ... (rest of mission content) ... */}
                     <div className="section-icon">
                         <Target size={40} />
                     </div>
                     <h2>Our Vision</h2>
-                    <p style={{ textAlign: 'justify' }}>To empower the next generation of semiconductor engineers by integrating academic excellence with industry exposure and innovation-led learning.</p>
+                    <p>To empower the next generation of semiconductor engineers by integrating academic excellence with industry exposure and innovation-led learning.</p>
                 </section>
 
                 {/* ====== GLIMPSES SECTION ====== */}
@@ -114,7 +114,7 @@ const About = () => {
                                 type="button"
                                 key={item.id}
                                 className="about-glimpse-card"
-                                onClick={() => setSelectedImage(item.image)}
+                                onClick={() => setSelectedImage(item)}
                                 aria-label={`Open photo: ${item.title}`}
                             >
                                 <div className="about-glimpse-image">
@@ -126,11 +126,7 @@ const About = () => {
                     </div>
                 </section>
 
-
-
-
-
-                {/* Who Should Attend */}
+                {/* Who It Was For */}
                 <section className="audience-section">
                     <h2>Who It Was For</h2>
                     <div className="audience-grid">
@@ -235,9 +231,9 @@ const About = () => {
             {/* Lightbox Modal */}
             {selectedImage && (
                 <div className="lightbox-overlay" onClick={() => setSelectedImage(null)}>
-                    <div className="lightbox-content" role="dialog" aria-modal="true" aria-label="Photo from Summit 1.0" onClick={(e) => e.stopPropagation()}>
+                    <div className="lightbox-content" role="dialog" aria-modal="true" aria-label={selectedImage.title} onClick={(e) => e.stopPropagation()}>
                         <button type="button" className="lightbox-close" onClick={() => setSelectedImage(null)} aria-label="Close">×</button>
-                        <img src={selectedImage} alt="Large View" />
+                        <img src={selectedImage.image} alt={selectedImage.title} />
                     </div>
                 </div>
             )}

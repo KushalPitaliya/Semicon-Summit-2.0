@@ -1,14 +1,11 @@
-import React, { useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Users, User, GraduationCap, ArrowLeft, Star, Monitor, Share2, Palette, ClipboardList, Truck, IdCard, Video, MessageSquare, DollarSign, Award, ChevronRight } from 'lucide-react';
+import { useState } from 'react';
+import { Users, User, Star, Monitor, Share2, Palette, ClipboardList, Truck, IdCard, Video, MessageSquare, DollarSign, Award } from 'lucide-react';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import ParticleField from '../components/ParticleField';
 import './Committee.css';
 
 // --- DATA ---
-// --- DATA ---
-const PLACEHOLDER_IMG = "https://ui-avatars.com/api/?background=0D8ABC&color=fff&name=";
 
 const CONVENERS = [
     {
@@ -117,15 +114,24 @@ const STUDENT_COORDINATORS = [
     { name: 'Yatri Patel', role: null, designation: 'Co-Coordinator', image: "/images/members/coords/Yatri_Patel.jpg", icon: <Palette size={16} /> }
 ];
 
+// "Dr. Jitendra Chaudhari" -> "JC"; honorifics are skipped
+const getInitials = (name) => name
+    .replace(/^(Dr|Prof|Mr|Ms|Mrs)\.\s*/i, '')
+    .split(/\s+/)
+    .map((part) => part.charAt(0))
+    .slice(0, 2)
+    .join('')
+    .toUpperCase();
+
 const TeamMemberCard = ({ member }) => (
     <div className="team-card">
         <div className="card-image-container">
             <div className="card-image-wrapper">
                 {member.image ? (
-                    <img src={member.image} alt={member.name} />
+                    <img src={member.image} alt={member.name} loading="lazy" decoding="async" />
                 ) : (
                     <div className="placeholder-avatar">
-                        <span className="initials">{member.name.charAt(0)}</span>
+                        <span className="initials">{getInitials(member.name)}</span>
                     </div>
                 )}
             </div>
@@ -154,6 +160,7 @@ const Committee = () => {
     const tabs = [
         'Conveners',
         'Coordinator',
+        'Faculty Co-Coordinators',
         'Core Committee',
         'Student Coordinators'
     ];
@@ -162,6 +169,7 @@ const Committee = () => {
         switch (activeTab) {
             case 'Conveners': return CONVENERS;
             case 'Coordinator': return COORDINATORS;
+            case 'Faculty Co-Coordinators': return FACULTY_CO_COORDINATORS;
             case 'Core Committee': return CORE_COMMITTEE;
             case 'Student Coordinators': return STUDENT_COORDINATORS;
             default: return [];
@@ -183,9 +191,9 @@ const Committee = () => {
                 <div className="container" style={{ position: 'relative', zIndex: 10 }}>
                     <div className="team-hero-content">
                         <span className="section-tag">The Organizers</span>
-                        <h1>Excellence In <span className="text-gradient">Action</span></h1>
+                        <h1>Organizing <span className="text-gradient">Committee</span></h1>
                         <p>
-                            Meet the visionaries and executors behind Semiconductor Summit 2.0.
+                            The faculty and students who planned and ran Semiconductor Summit 2.0.
                         </p>
                     </div>
                 </div>
@@ -201,10 +209,13 @@ const Committee = () => {
                 </div>
                 <div className="container">
                     <div className="team-tabs-wrapper">
-                        <div className="team-tabs">
+                        <div className="team-tabs" role="tablist" aria-label="Committee groups">
                             {tabs.map((tab) => (
                                 <button
                                     key={tab}
+                                    type="button"
+                                    role="tab"
+                                    aria-selected={activeTab === tab}
                                     className={`team-tab ${activeTab === tab ? 'active' : ''}`}
                                     onClick={() => setActiveTab(tab)}
                                 >
@@ -215,7 +226,7 @@ const Committee = () => {
                     </div>
 
                     {/* Team Grid */}
-                    <div className="team-grid-container">
+                    <div className="team-grid-container" role="tabpanel" aria-label={activeTab}>
                         {activeTab === 'Core Committee' ? (
                             <>
                                 {/* Core Leads - Top Tier */}

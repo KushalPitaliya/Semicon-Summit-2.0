@@ -216,7 +216,7 @@
 
 .team-tabs {
     display: flex;
-    gap: 1rem;
+    gap: 0.5rem;
     background: rgba(10, 15, 25, 0.8);
     backdrop-filter: blur(12px);
     padding: 0.5rem;

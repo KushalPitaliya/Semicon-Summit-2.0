@@ -40,7 +40,7 @@ const Speakers = () => {
                     {/* Industry Sharks */}
                     <section className="speaker-reveal-section">
                         <div className="reveal-header">
-                            <div className="reveal-icon-wrap" style={{ background: 'rgba(245, 158, 11, 0.1)', borderColor: 'rgba(245, 158, 11, 0.25)', color: '#f59e0b' }}>
+                            <div className="reveal-icon-wrap" style={{ background: 'rgba(216, 183, 116, 0.1)', borderColor: 'rgba(216, 183, 116, 0.25)', color: '#D8B774' }}>
                                 <Target size={28} />
                             </div>
                             <div>
@@ -68,7 +68,7 @@ const Speakers = () => {
                                                 src={shark.photo}
                                                 alt={shark.name}
                                                 className="speaker-profile-photo"
-                                                onError={e => { e.currentTarget.src = ''; e.currentTarget.parentElement.style.background = 'rgba(245, 158, 11, 0.1)'; }}
+                                                onError={e => { e.currentTarget.src = ''; e.currentTarget.parentElement.style.background = 'rgba(216, 183, 116, 0.08)'; }}
                                             />
                                             <div className="speaker-profile-glow" />
                                         </div>
@@ -85,7 +85,7 @@ const Speakers = () => {
                     {/* Panel Discussion */}
                     <section className="speaker-reveal-section">
                         <div className="reveal-header">
-                            <div className="reveal-icon-wrap" style={{ background: 'rgba(34, 197, 94, 0.1)', borderColor: 'rgba(34, 197, 94, 0.25)', color: '#22c55e' }}>
+                            <div className="reveal-icon-wrap" style={{ background: 'rgba(58, 161, 118, 0.12)', borderColor: 'rgba(109, 196, 158, 0.25)', color: '#6DC49E' }}>
                                 <Mic size={28} />
                             </div>
                             <div>
@@ -96,7 +96,7 @@ const Speakers = () => {
 
                         <div className="reveal-card">
                             <div className="reveal-card-glow" />
-                            <div className="reveal-badge" style={{ background: 'rgba(34, 197, 94, 0.08)', borderColor: 'rgba(34, 197, 94, 0.2)', color: '#4ade80' }}>
+                            <div className="reveal-badge" style={{ background: 'rgba(58, 161, 118, 0.1)', borderColor: 'rgba(109, 196, 158, 0.24)', color: '#A6DFC4' }}>
                                 <Users size={16} />
                                 <span>Panel Lineup</span>
                             </div>
@@ -117,7 +117,7 @@ const Speakers = () => {
                                                 src={panelist.photo}
                                                 alt={panelist.name}
                                                 className="speaker-profile-photo"
-                                                onError={e => { e.currentTarget.src = ''; e.currentTarget.parentElement.style.background = 'rgba(34, 197, 94, 0.1)'; }}
+                                                onError={e => { e.currentTarget.src = ''; e.currentTarget.parentElement.style.background = 'rgba(58, 161, 118, 0.1)'; }}
                                             />
                                             <div className="speaker-profile-glow" />
                                         </div>
@@ -134,11 +134,11 @@ const Speakers = () => {
                     {/* ─── Expert Insights: Alumni Keynote ──────────────────────────── */}
                     <section className="speaker-reveal-section expert-keynote-section">
                         <div className="reveal-header">
-                            <div className="reveal-icon-wrap" style={{ background: 'rgba(139, 92, 246, 0.1)', borderColor: 'rgba(139, 92, 246, 0.25)', color: '#a78bfa' }}>
+                            <div className="reveal-icon-wrap" style={{ background: 'rgba(216, 183, 116, 0.1)', borderColor: 'rgba(216, 183, 116, 0.25)', color: '#D8B774' }}>
                                 <GraduationCap size={28} />
                             </div>
                             <div>
-                                <h2>Expert <span style={{ background: 'linear-gradient(135deg, #a78bfa, #7c3aed)', WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text' }}>Insights</span></h2>
+                                <h2>Expert <span className="text-gradient">Insights</span></h2>
                                 <p className="reveal-subtitle">Semiconductors in the AI Era: Alumni Keynote from Silicon Valley</p>
                             </div>
                         </div>
@@ -198,9 +198,9 @@ const Speakers = () => {
                             </div>
 
                             {/* Keynote Resources CTA */}
-                            <div className="keynote-outline" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', padding: '2.5rem 2rem', background: 'rgba(139, 92, 246, 0.04)', borderRadius: '16px', marginTop: '1.5rem', border: '1px solid rgba(139, 92, 246, 0.15)' }}>
-                                <div style={{ background: 'rgba(139, 92, 246, 0.1)', padding: '1rem', borderRadius: '50%', marginBottom: '1rem', border: '1px solid rgba(139, 92, 246, 0.2)' }}>
-                                    <PlayCircle size={32} color="#a78bfa" />
+                            <div className="keynote-outline" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center', padding: '2.25rem 2rem', background: 'rgba(216, 183, 116, 0.05)', borderRadius: '16px', marginTop: '1.5rem', border: '1px solid rgba(216, 183, 116, 0.2)' }}>
+                                <div style={{ background: 'rgba(216, 183, 116, 0.1)', padding: '0.9rem', borderRadius: '50%', marginBottom: '1rem', border: '1px solid rgba(216, 183, 116, 0.24)' }}>
+                                    <PlayCircle size={30} color="#D8B774" />
                                 </div>
                                 <h4 className="keynote-title" style={{ marginBottom: '0.5rem', fontSize: '1.15rem' }}>
                                     Semiconductors in the AI Era: From Moore's Law Limits to the Full Industry Value Chain
@@ -213,7 +213,7 @@ const Speakers = () => {
                                     target="_blank" 
                                     rel="noopener noreferrer" 
                                     className="expert-btn"
-                                    style={{ background: 'linear-gradient(135deg, #8b5cf6, #7c3aed)', color: '#fff', fontSize: '0.95rem', padding: '0.7rem 1.6rem', borderRadius: '10px', boxShadow: '0 4px 15px rgba(124, 58, 237, 0.3)' }}
+                                    style={{ background: 'var(--surface-cream)', color: 'var(--text-on-cream)', fontSize: '0.92rem', padding: '0.7rem 1.5rem', borderRadius: '10px', boxShadow: '0 2px 10px rgba(2, 12, 8, 0.3)' }}
                                 >
                                     <ExternalLink size={18} /> Access Keynote Materials (G-Drive)
                                 </a>
@@ -237,18 +237,18 @@ const Speakers = () => {
                     {/* Workshop Leaders */}
                     <section className="speaker-reveal-section">
                         <div className="reveal-header">
-                            <div className="reveal-icon-wrap" style={{ background: 'rgba(20, 184, 166, 0.1)', borderColor: 'rgba(20, 184, 166, 0.25)', color: '#14b8a6' }}>
+                            <div className="reveal-icon-wrap" style={{ background: 'rgba(58, 161, 118, 0.12)', borderColor: 'rgba(109, 196, 158, 0.25)', color: '#6DC49E' }}>
                                 <Zap size={28} />
                             </div>
                             <div>
-                                <h2>Workshop <span style={{ color: '#14b8a6' }}>Leaders</span></h2>
+                                <h2>Workshop <span className="text-gradient">Leaders</span></h2>
                                 <p className="reveal-subtitle">Hands-on technical sessions by industry practitioners</p>
                             </div>
                         </div>
 
                         <div className="reveal-card">
                             <div className="reveal-card-glow" />
-                            <div className="reveal-badge" style={{ background: 'rgba(20, 184, 166, 0.08)', borderColor: 'rgba(20, 184, 166, 0.2)', color: '#14b8a6' }}>
+                            <div className="reveal-badge" style={{ background: 'rgba(58, 161, 118, 0.1)', borderColor: 'rgba(109, 196, 158, 0.24)', color: '#A6DFC4' }}>
                                 <Building2 size={16} />
                                 <span>Industry Experts</span>
                             </div>
@@ -266,7 +266,7 @@ const Speakers = () => {
                                                 src={instructor.photo}
                                                 alt={instructor.name}
                                                 className="speaker-profile-photo"
-                                                onError={e => { e.currentTarget.src = ''; e.currentTarget.parentElement.style.background = 'rgba(20,184,166,0.1)'; }}
+                                                onError={e => { e.currentTarget.src = ''; e.currentTarget.parentElement.style.background = 'rgba(58, 161, 118, 0.1)'; }}
                                             />
                                             <div className="speaker-profile-glow" />
                                         </div>

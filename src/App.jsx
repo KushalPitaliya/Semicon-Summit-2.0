@@ -24,9 +24,9 @@ const CoordinatorDashboard = lazy(() => import('./pages/CoordinatorDashboard'))
 const FacultyDashboard = lazy(() => import('./pages/FacultyDashboard'))
 const NotFound = lazy(() => import('./pages/NotFound'))
 
-// Minimal fallback — no spinner, just empty dark screen so there's no flash
+// Minimal fallback — no spinner, just calm bottle-green shell so there's no flash
 const PageShell = () => (
-  <div style={{ minHeight: '100vh', background: '#030706' }} />
+  <div style={{ minHeight: '100vh', background: '#061A12' }} />
 )
 
 function App() {

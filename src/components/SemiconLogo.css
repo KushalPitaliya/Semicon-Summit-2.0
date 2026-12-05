@@ -1,7 +1,7 @@
 /* ===================================
    SEMICON LOGO
    Bold outlined "SEMICONDUCTOR" with
-   chip "O" and "Summit 2.0" on green bar
+   chip "O" and "Summit 2.0" on bottle green bar
    =================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700;800;900&display=swap');
@@ -16,7 +16,6 @@
     user-select: none;
 }
 
-/* MAIN TITLE: SEMICONDUCTOR */
 .logo-main-wrapper {
     display: flex;
     align-items: center;
@@ -30,20 +29,19 @@
     letter-spacing: 0.02em;
     display: flex;
     align-items: center;
-    -webkit-text-stroke: 0.04em #166534;
+    -webkit-text-stroke: 0.04em #3AA176;
     paint-order: stroke fill;
     text-shadow: none;
 }
 
-/* THE CHIP "O" */
 .logo-chip-container {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     width: 0.72em;
     height: 0.88em;
-    background: rgba(22, 101, 52, 0.12);
-    border: 0.04em solid #166534;
+    background: rgba(33, 122, 86, 0.14);
+    border: 0.04em solid #3AA176;
     border-radius: 0.1em;
     margin: 0 0.02em;
     position: relative;
@@ -58,15 +56,14 @@
     justify-content: center;
     font-size: 0.6em;
     font-weight: 900;
-    color: #166534;
-    -webkit-text-stroke: 0.02em #166534;
+    color: #F7F4ED;
+    -webkit-text-stroke: 0.02em #3AA176;
     background-image:
-        linear-gradient(rgba(22, 101, 52, 0.45) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(22, 101, 52, 0.45) 1px, transparent 1px);
+        linear-gradient(rgba(58, 161, 118, 0.35) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(58, 161, 118, 0.35) 1px, transparent 1px);
     background-size: 4px 4px;
 }
 
-/* SUBTITLE BAR: ── Summit 2.0 ── */
 .logo-sub-wrapper {
     position: relative;
     width: 100%;
@@ -80,7 +77,7 @@
 .logo-bar {
     flex: 1;
     height: 0.16em;
-    background: #166534;
+    background: #185B40;
 }
 
 .logo-bar-left {
@@ -96,57 +93,52 @@
     z-index: 1;
     font-size: 0.44em;
     font-weight: 700;
-    color: #ffffff;
+    color: #F7F4ED;
     text-transform: uppercase;
     letter-spacing: 0.08em;
     padding: 0.15em 0.5em;
-    background: #166534;
+    background: #185B40;
     white-space: nowrap;
 }
 
-/* ===================================
-   HERO VARIANT - Large, dramatic
-   =================================== */
+/* HERO VARIANT */
 .semicon-logo.hero {
     font-size: calc(4rem * var(--scale));
 }
 
 .semicon-logo.hero .logo-main-text {
-    -webkit-text-stroke: 0.035em #22c55e;
-    filter: drop-shadow(0 2px 12px rgba(34, 197, 94, 0.15));
+    -webkit-text-stroke: 0.035em #F7F4ED;
 }
 
 .semicon-logo.hero .logo-chip-container {
-    box-shadow: 0 0 25px rgba(34, 197, 94, 0.3);
-    border-color: #22c55e;
-    background: rgba(34, 197, 94, 0.1);
+    border-color: #D8B774;
+    background: rgba(216, 183, 116, 0.08);
 }
 
 .semicon-logo.hero .logo-chip-inner {
-    color: #22c55e;
-    -webkit-text-stroke: 0.02em #22c55e;
+    color: #D8B774;
+    -webkit-text-stroke: 0.02em #D8B774;
     background-image:
-        linear-gradient(rgba(34, 197, 94, 0.4) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(34, 197, 94, 0.4) 1px, transparent 1px);
+        linear-gradient(rgba(216, 183, 116, 0.25) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(216, 183, 116, 0.25) 1px, transparent 1px);
     background-size: 5px 5px;
 }
 
 .semicon-logo.hero .logo-sub-text {
-    background: linear-gradient(135deg, #166534, #15803d);
+    background: linear-gradient(135deg, #11402D, #185B40);
+    color: #F3EAD8;
     padding: 0.18em 0.6em;
 }
 
 .semicon-logo.hero .logo-bar {
-    background: linear-gradient(90deg, transparent, #22c55e);
+    background: linear-gradient(90deg, transparent, #D8B774);
 }
 
 .semicon-logo.hero .logo-bar-right {
-    background: linear-gradient(90deg, #22c55e, transparent);
+    background: linear-gradient(90deg, #D8B774, transparent);
 }
 
-/* ===================================
-   NAVBAR VARIANT - Compact, readable
-   =================================== */
+/* NAVBAR VARIANT */
 .semicon-logo.navbar {
     font-size: calc(1.6rem * var(--scale, 1));
     flex-direction: row;
@@ -156,7 +148,7 @@
 
 .semicon-logo.navbar .logo-main-text {
     font-size: 1em;
-    -webkit-text-stroke: 0.035em #22c55e;
+    -webkit-text-stroke: 0.035em #F7F4ED;
     color: transparent;
 }
 
@@ -164,19 +156,19 @@
     width: 0.68em;
     height: 0.84em;
     border-width: 0.04em;
-    border-color: #22c55e;
+    border-color: #D8B774;
     border-radius: 0.08em;
     margin: 0 0.02em;
-    background: rgba(34, 197, 94, 0.08);
+    background: rgba(216, 183, 116, 0.08);
 }
 
 .semicon-logo.navbar .logo-chip-inner {
     font-size: 0.55em;
-    color: #22c55e;
-    -webkit-text-stroke: 0.02em #22c55e;
+    color: #D8B774;
+    -webkit-text-stroke: 0.02em #D8B774;
     background-image:
-        linear-gradient(rgba(34, 197, 94, 0.5) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(34, 197, 94, 0.5) 1px, transparent 1px);
+        linear-gradient(rgba(216, 183, 116, 0.3) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(216, 183, 116, 0.3) 1px, transparent 1px);
     background-size: 3px 3px;
 }
 
@@ -194,9 +186,9 @@
 .semicon-logo.navbar .logo-sub-text {
     font-size: 0.38em;
     letter-spacing: 0.04em;
-    background: #22c55e;
+    background: #F4EFE4;
     padding: 0.12em 0.4em;
     border-radius: 0.1em;
-    color: #020617;
+    color: #061A12;
     font-weight: 800;
 }

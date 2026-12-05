@@ -933,7 +933,7 @@ const FacultyDashboard = () => {
                                         <label key={key} style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '0.82rem', color: 'var(--text-secondary)', userSelect: 'none' }}>
                                             <input type="checkbox" checked={!!addForm.eventChoices[key]}
                                                 onChange={e => setAddForm(p => ({ ...p, eventChoices: { ...p.eventChoices, [key]: e.target.checked } }))}
-                                                style={{ width: '15px', height: '15px', accentColor: '#818cf8', cursor: 'pointer' }} />
+                                                style={{ width: '15px', height: '15px', accentColor: '#D8B774', cursor: 'pointer' }} />
                                             {label}
                                         </label>
                                     ))}
@@ -943,7 +943,7 @@ const FacultyDashboard = () => {
                             <div className="modal-actions">
                                 <button type="button" className="btn btn-secondary" onClick={closeAddModal}>Cancel</button>
                                 <button type="submit" className="btn btn-primary" disabled={addLoading}
-                                    style={{ background: addLoading ? undefined : 'linear-gradient(135deg, #6366f1, #8b5cf6)', opacity: addLoading ? 0.7 : 1 }}>
+                                    style={{ opacity: addLoading ? 0.7 : 1 }}>
                                     {addLoading
                                         ? <><div style={{ width: '14px', height: '14px', border: '2px solid rgba(255,255,255,0.3)', borderTopColor: '#fff', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} /> Adding…</>
                                         : <><UserPlus size={16} /> Add Participant</>}

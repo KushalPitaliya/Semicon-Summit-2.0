@@ -7,11 +7,8 @@ const ParticleField = ({ count = 40 }) => {
         const canvas = canvasRef.current;
         if (!canvas) return;
 
-        // ── Mobile detection ───────────────────────────────
         const isMobile = window.matchMedia('(max-width: 768px)').matches;
-        // Fewer particles on mobile, none on very small screens if desired
-        const particleCount = isMobile ? Math.min(count, 12) : count;
-        // Cap pixel ratio at 2 to prevent 3x rendering on modern phones
+        const particleCount = isMobile ? Math.min(count, 10) : Math.min(count, 32);
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
         const ctx = canvas.getContext('2d', { alpha: true });
@@ -30,23 +27,24 @@ const ParticleField = ({ count = 40 }) => {
         const onResize = () => resize();
         window.addEventListener('resize', onResize, { passive: true });
 
-        // ── Particles ──────────────────────────────────────
+        // Calm, refined particles: soft emerald-sage with occasional warm beige-gold glints
         const particles = [];
         for (let i = 0; i < particleCount; i++) {
+            const isWarm = i % 5 === 0;
             particles.push({
                 x: Math.random() * canvas.offsetWidth,
                 y: Math.random() * canvas.offsetHeight,
-                vx: (Math.random() - 0.5) * (isMobile ? 0.2 : 0.3),
-                vy: (Math.random() - 0.5) * (isMobile ? 0.2 : 0.3),
-                size: Math.random() * 1.5 + 0.5,
-                opacity: Math.random() * 0.4 + 0.1,
-                pulseSpeed: Math.random() * 0.015 + 0.004,
+                vx: (Math.random() - 0.5) * (isMobile ? 0.14 : 0.2),
+                vy: (Math.random() - 0.5) * (isMobile ? 0.14 : 0.2),
+                size: Math.random() * 1.3 + 0.5,
+                opacity: isWarm ? (Math.random() * 0.22 + 0.08) : (Math.random() * 0.24 + 0.06),
+                pulseSpeed: Math.random() * 0.008 + 0.003,
                 pulseOffset: Math.random() * Math.PI * 2,
+                color: isWarm ? '216, 183, 116' : '109, 196, 158',
             });
         }
 
-        // Connection threshold — disabled on mobile (most expensive part)
-        const CONNECTION_DIST = isMobile ? 0 : 120;
+        const CONNECTION_DIST = isMobile ? 0 : 110;
 
         const draw = (time) => {
             if (!isVisible) {
@@ -67,24 +65,14 @@ const ParticleField = ({ count = 40 }) => {
                 if (p.y < 0) p.y = h;
                 if (p.y > h) p.y = 0;
 
-                const pulse = Math.sin(time * p.pulseSpeed + p.pulseOffset) * 0.3 + 0.7;
+                const pulse = Math.sin(time * p.pulseSpeed + p.pulseOffset) * 0.25 + 0.75;
                 const alpha = p.opacity * pulse;
 
-                // Core dot
                 ctx.beginPath();
                 ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(34,197,94,${alpha})`;
+                ctx.fillStyle = `rgba(${p.color}, ${alpha})`;
                 ctx.fill();
 
-                // Soft glow halo — skip on mobile
-                if (!isMobile) {
-                    ctx.beginPath();
-                    ctx.arc(p.x, p.y, p.size * 3, 0, Math.PI * 2);
-                    ctx.fillStyle = `rgba(34,197,94,${alpha * 0.12})`;
-                    ctx.fill();
-                }
-
-                // Connection lines — O(n²), only on desktop
                 if (CONNECTION_DIST > 0) {
                     for (let j = i + 1; j < particles.length; j++) {
                         const p2 = particles[j];
@@ -95,7 +83,7 @@ const ParticleField = ({ count = 40 }) => {
                             ctx.beginPath();
                             ctx.moveTo(p.x, p.y);
                             ctx.lineTo(p2.x, p2.y);
-                            ctx.strokeStyle = `rgba(34,197,94,${(1 - dist / CONNECTION_DIST) * 0.12})`;
+                            ctx.strokeStyle = `rgba(109, 196, 158, ${(1 - dist / CONNECTION_DIST) * 0.06})`;
                             ctx.lineWidth = 0.5;
                             ctx.stroke();
                         }
@@ -106,7 +94,6 @@ const ParticleField = ({ count = 40 }) => {
             animationId = requestAnimationFrame(draw);
         };
 
-        // ── Pause when off-screen (IntersectionObserver) ───
         const observer = new IntersectionObserver(
             ([entry]) => { isVisible = entry.isIntersecting; },
             { threshold: 0 }
@@ -132,7 +119,7 @@ const ParticleField = ({ count = 40 }) => {
                 height: '100%',
                 pointerEvents: 'none',
                 zIndex: 1,
-                willChange: 'transform', // compositor hint
+                willChange: 'transform',
             }}
         />
     );

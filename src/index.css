@@ -1,6 +1,6 @@
 /* ===================================
    SEMICONDUCTOR SUMMIT 2.0 - DESIGN SYSTEM
-   Emerald Green Circuit Board Theme
+   Bottle Green, Off-White & Warm Beige Craft
    =================================== */
 
 /* CSS Reset & Base Styles */
@@ -13,78 +13,107 @@
 }
 
 :root {
-  /* Primary Colors - Emerald Green (Matrix-style) */
-  --primary-50: #ecfdf5;
-  --primary-100: #d1fae5;
-  --primary-200: #a7f3d0;
-  --primary-300: #6ee7b7;
-  --primary-400: #34d399;
-  --primary-500: #10b981;
-  --primary-600: #059669;
-  --primary-700: #047857;
-  --primary-800: #065f46;
-  --primary-900: #064e3b;
+  /* Bottle Green & Emerald Surface Scale (Priority 1) */
+  --emerald-950: #04120C;
+  --emerald-900: #061A12;
+  --emerald-850: #082117;
+  --emerald-800: #0B2A1E;
+  --emerald-700: #11402D;
+  --emerald-600: #185B40;
+  --emerald-500: #217A56;
+  --emerald-400: #3AA176;
+  --emerald-300: #6DC49E;
+  --emerald-200: #A6DFC4;
+  --emerald-100: #D8F3E5;
+  --emerald-50: #EFFAF4;
 
-  /* Neon Green Accents */
-  --neon-green: #00ff88;
-  --matrix-green: #00ff41;
-  --circuit-green: #22c55e;
+  /* Compatibility mappings for existing components */
+  --primary-50: var(--emerald-50);
+  --primary-100: var(--emerald-100);
+  --primary-200: var(--emerald-200);
+  --primary-300: var(--emerald-300);
+  --primary-400: var(--emerald-400);
+  --primary-500: var(--emerald-500);
+  --primary-600: var(--emerald-600);
+  --primary-700: var(--emerald-700);
+  --primary-800: var(--emerald-800);
+  --primary-900: var(--emerald-900);
 
-  /* Accent Colors - Electric Emerald */
-  --accent-400: #4ade80;
-  --accent-500: #22c55e;
-  --accent-600: #16a34a;
-  --accent-700: #15803d;
+  --accent-400: var(--emerald-300);
+  --accent-500: var(--emerald-400);
+  --accent-600: var(--emerald-500);
+  --accent-700: var(--emerald-600);
 
-  /* Cyan accents for tech feel (slightly greenish) */
-  --cyan-400: #2dd4bf;
-  --cyan-500: #14b8a6;
-  --cyan-600: #0d9488;
+  --neon-green: var(--emerald-300);
+  --matrix-green: var(--emerald-400);
+  --circuit-green: var(--emerald-500);
 
-  /* Background - Deep Dark */
-  --bg-primary: #030706;
-  --bg-secondary: #0a0f0d;
-  --bg-tertiary: #111916;
-  --bg-elevated: #1a2420;
-  --bg-card: rgba(17, 25, 22, 0.85);
+  --cyan-400: var(--emerald-300);
+  --cyan-500: var(--emerald-400);
+  --cyan-600: var(--emerald-500);
 
-  /* Glass morphism - green tinted */
-  --glass-bg: rgba(10, 15, 13, 0.8);
-  --glass-border: rgba(34, 197, 94, 0.15);
-  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+  /* Backgrounds - Deep Bottle Green */
+  --bg-primary: #061A12;
+  --bg-secondary: #082117;
+  --bg-tertiary: #0C2A1E;
+  --bg-elevated: #113627;
+  --bg-card: rgba(9, 32, 23, 0.84);
+  --bg-card-solid: #092017;
 
-  /* Text Colors */
-  --text-primary: #ffffff;
-  --text-secondary: #a7f3d0;
-  --text-tertiary: #6ee7b7;
-  --text-muted: #4d7c6a;
+  /* Translucent Glass - Bottle Green */
+  --glass-bg: rgba(6, 26, 18, 0.82);
+  --glass-border: rgba(247, 244, 237, 0.10);
+  --glass-shadow: 0 12px 32px rgba(2, 12, 8, 0.45);
 
-  /* Gradients - Green Circuit */
-  --gradient-primary: linear-gradient(135deg, #10b981 0%, #22c55e 50%, #00ff88 100%);
-  --gradient-secondary: linear-gradient(135deg, #065f46 0%, #15803d 100%);
-  --gradient-glow: linear-gradient(135deg, rgba(16, 185, 129, 0.4) 0%, rgba(34, 197, 94, 0.3) 100%);
-  --gradient-hero: radial-gradient(ellipse at top, rgba(16, 185, 129, 0.15) 0%, #030706 50%, #030706 100%);
-  --gradient-circuit: linear-gradient(180deg, transparent 0%, rgba(0, 255, 136, 0.05) 50%, transparent 100%);
+  /* Foreground - Off-White & Soft Cream (Priority 2) */
+  --text-primary: #F7F4ED;
+  --text-secondary: #D4CFC2;
+  --text-tertiary: #9CB0A5;
+  --text-muted: #6C8478;
 
-  /* Borders - Green glow */
-  --border-subtle: rgba(34, 197, 94, 0.08);
-  --border-default: rgba(34, 197, 94, 0.15);
-  --border-strong: rgba(34, 197, 94, 0.25);
-  --border-glow: rgba(0, 255, 136, 0.3);
+  --surface-cream: #F4EFE4;
+  --surface-cream-hover: #FAF7F0;
+  --text-on-cream: #061A12;
 
-  /* Shadows - Green glow */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.5);
-  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.6);
-  --shadow-glow: 0 0 40px rgba(16, 185, 129, 0.4);
-  --shadow-glow-neon: 0 0 60px rgba(0, 255, 136, 0.5);
-  --shadow-glow-accent: 0 0 40px rgba(34, 197, 94, 0.4);
+  /* Beige & Warm Champagne Gold (Priority 3 - used sparingly) */
+  --beige-50: #F8F3E8;
+  --beige-100: #EFE5D0;
+  --beige-200: #E2CEAA;
+  --beige-300: #D8B774;
+  --beige-400: #C29B52;
+  --beige-subtle: rgba(216, 183, 116, 0.09);
+  --beige-border: rgba(216, 183, 116, 0.25);
+
+  /* Gradients - Refined, editorial */
+  --gradient-primary: linear-gradient(135deg, #217A56 0%, #3AA176 100%);
+  --gradient-cream: linear-gradient(135deg, #F7F4ED 0%, #EAE1CE 100%);
+  --gradient-gold: linear-gradient(135deg, #F3E7CC 0%, #D8B774 58%, #C29B52 100%);
+  --gradient-secondary: linear-gradient(135deg, #0B2A1E 0%, #185B40 100%);
+  --gradient-glow: linear-gradient(135deg, rgba(33, 122, 86, 0.22) 0%, rgba(216, 183, 116, 0.08) 100%);
+  --gradient-hero: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(24, 91, 64, 0.34) 0%, #061A12 65%);
+  --gradient-circuit: linear-gradient(180deg, transparent 0%, rgba(216, 183, 116, 0.04) 50%, transparent 100%);
+
+  /* Hairline Borders */
+  --border-subtle: rgba(247, 244, 237, 0.08);
+  --border-default: rgba(247, 244, 237, 0.14);
+  --border-strong: rgba(247, 244, 237, 0.24);
+  --border-emerald: rgba(58, 161, 118, 0.32);
+  --border-glow: rgba(216, 183, 116, 0.32);
+
+  /* Shadows - Subtle depth + hairline specular edge */
+  --shadow-sm: 0 1px 2px rgba(2, 12, 8, 0.35);
+  --shadow-md: 0 6px 16px rgba(2, 12, 8, 0.4);
+  --shadow-lg: 0 16px 36px -8px rgba(2, 12, 8, 0.52);
+  --shadow-xl: 0 24px 56px -12px rgba(2, 12, 8, 0.62);
+  --shadow-inset-top: inset 0 1px 0 rgba(247, 244, 237, 0.06);
+  --shadow-glow: 0 12px 32px rgba(17, 64, 45, 0.35);
+  --shadow-glow-neon: 0 12px 36px rgba(33, 122, 86, 0.35);
+  --shadow-glow-accent: 0 8px 24px rgba(216, 183, 116, 0.15);
 
   /* Typography */
-  --font-display: 'Outfit', sans-serif;
-  --font-body: 'Inter', sans-serif;
-  --font-mono: 'SF Mono', 'Monaco', 'Consolas', monospace;
+  --font-display: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', 'SF Mono', 'Monaco', 'Consolas', monospace;
 
   /* Spacing */
   --spacing-xs: 0.25rem;
@@ -101,17 +130,17 @@
   --radius-md: 0.5rem;
   --radius-lg: 0.75rem;
   --radius-xl: 1rem;
-  --radius-2xl: 1.5rem;
+  --radius-2xl: 1.25rem;
   --radius-full: 9999px;
 
-  /* Motion: strong ease-out curves, short durations */
-  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  /* Motion: Emil Kowalski signature ease-out curves */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   --duration-press: 120ms;
   --duration-fast: 160ms;
   --duration-normal: 220ms;
-  --duration-slow: 300ms;
+  --duration-slow: 320ms;
 
   /* Transitions */
   --transition-fast: var(--duration-fast) var(--ease-out);
@@ -120,15 +149,9 @@
   --transition-spring: var(--duration-slow) var(--ease-out);
 
   /* Container */
-  --container-max: 1280px;
+  --container-max: 1200px;
   --container-padding: 1.5rem;
 }
-
-/* ===================================
-   CUSTOM CURSOR SYSTEM
-   =================================== */
-
-/* Custom Cursor Removed */
 
 /* Base HTML */
 html {
@@ -136,9 +159,10 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
+  background-color: var(--bg-primary);
 }
 
-/* Lenis smooth scrolling (see src/lib/lenis.js) */
+/* Lenis smooth scrolling */
 html.lenis,
 html.lenis body {
   height: auto;
@@ -152,17 +176,16 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* Keyboard focus: visible ring, never on mouse click */
+/* Keyboard focus: crisp warm ring */
 :focus-visible {
-  outline: 2px solid var(--accent-400);
+  outline: 2px solid var(--beige-300);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 :focus:not(:focus-visible) {
   outline: none;
 }
-
 
 body {
   font-family: var(--font-body);
@@ -172,56 +195,34 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
   position: relative;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
 }
 
-/* Circuit Board Background Pattern */
+/* Subtle fine architectural grid across canvas */
 body::before {
   content: '';
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background:
-    /* Circuit traces */
-    linear-gradient(90deg, rgba(34, 197, 94, 0.03) 1px, transparent 1px),
-    linear-gradient(0deg, rgba(34, 197, 94, 0.03) 1px, transparent 1px),
-    /* Larger grid */
-    linear-gradient(90deg, rgba(34, 197, 94, 0.02) 2px, transparent 2px),
-    linear-gradient(0deg, rgba(34, 197, 94, 0.02) 2px, transparent 2px);
-  background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+  inset: 0;
+  background-image:
+    linear-gradient(90deg, rgba(247, 244, 237, 0.022) 1px, transparent 1px),
+    linear-gradient(0deg, rgba(247, 244, 237, 0.022) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 90% 75% at 50% 35%, black 20%, transparent 90%);
+  -webkit-mask-image: radial-gradient(ellipse 90% 75% at 50% 35%, black 20%, transparent 90%);
   pointer-events: none;
   z-index: 0;
 }
 
-/* Glowing nodes overlay */
+/* Calm bottle-green ambient vignette — no pulsing repaints */
 body::after {
   content: '';
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
+  inset: 0;
   background:
-    radial-gradient(circle at 20% 30%, rgba(0, 255, 136, 0.08) 0%, transparent 30%),
-    radial-gradient(circle at 80% 70%, rgba(16, 185, 129, 0.06) 0%, transparent 25%),
-    radial-gradient(circle at 50% 50%, rgba(34, 197, 94, 0.04) 0%, transparent 40%);
+    radial-gradient(ellipse 75% 45% at 50% -5%, rgba(24, 91, 64, 0.38) 0%, transparent 70%),
+    radial-gradient(circle at 85% 85%, rgba(17, 64, 45, 0.25) 0%, transparent 45%);
   pointer-events: none;
   z-index: 0;
-  animation: nodesPulse 8s ease-in-out infinite;
-  will-change: opacity;
-}
-
-@keyframes nodesPulse {
-
-  0%,
-  100% {
-    opacity: 0.5;
-  }
-
-  50% {
-    opacity: 1;
-  }
 }
 
 #root {
@@ -241,24 +242,25 @@ h5,
 h6 {
   font-family: var(--font-display);
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
 }
 
 h1 {
-  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-size: clamp(2.35rem, 4.8vw, 3.75rem);
 }
 
 h2 {
-  font-size: clamp(2rem, 4vw, 3rem);
+  font-size: clamp(1.85rem, 3.6vw, 2.75rem);
 }
 
 h3 {
-  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-size: clamp(1.35rem, 2.6vw, 1.85rem);
 }
 
 h4 {
-  font-size: clamp(1.25rem, 2vw, 1.5rem);
+  font-size: clamp(1.125rem, 1.8vw, 1.35rem);
 }
 
 p {
@@ -268,51 +270,27 @@ p {
 a {
   color: inherit;
   text-decoration: none;
-}
-
-/* ===================================
-   CLICK ANIMATION / RIPPLE EFFECT
-   FIXED: GPU-accelerated, proper centering
-   =================================== */
-
-.circuit-ripple {
-  position: fixed;
-  pointer-events: none;
-  z-index: 9999;
-}
-
-/* Ripple animation handled by JS now for proper centering */
-
-/* ===================================
-   SELECTION STYLES
-   =================================== */
-
-::selection {
-  background: rgba(34, 197, 94, 0.4);
-  color: #fff;
-}
-
-::-moz-selection {
-  background: rgba(34, 197, 94, 0.4);
-  color: #fff;
-}
-
-/* ===================================
-   LINKS & INTERACTIVE ELEMENTS
-   =================================== */
-
-a {
   position: relative;
   transition: color var(--transition-fast);
 }
 
 a:hover {
-  color: var(--neon-green);
+  color: var(--beige-200);
+}
+
+/* Selection */
+::selection {
+  background: rgba(216, 183, 116, 0.28);
+  color: var(--text-primary);
+}
+
+::-moz-selection {
+  background: rgba(216, 183, 116, 0.28);
+  color: var(--text-primary);
 }
 
 /* ===================================
-   BUTTONS - Circuit Style
-   ENHANCED: GPU-accelerated, premium hover effects
+   BUTTONS - Tactile & Precision-Crafted
    =================================== */
 
 .btn {
@@ -320,12 +298,13 @@ a:hover {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  padding: 0.875rem 1.75rem;
-  border: none;
+  padding: 0.75rem 1.45rem;
+  border: 1px solid transparent;
   border-radius: var(--radius-lg);
   font-family: var(--font-body);
   font-size: 0.9375rem;
   font-weight: 600;
+  letter-spacing: -0.01em;
   text-decoration: none;
   position: relative;
   overflow: hidden;
@@ -338,23 +317,24 @@ a:hover {
     color var(--duration-normal) var(--ease-out);
 }
 
-/* Every button gives tactile feedback on press */
 .btn:active {
-  transform: scale(0.97);
+  transform: scale(0.975);
 }
 
-/* Primary Button */
+/* Primary Button: Crisp Off-White Cream on Bottle Green */
 .btn-primary {
-  background: var(--gradient-primary);
-  color: #000;
-  box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+  background: var(--surface-cream);
+  color: var(--text-on-cream);
+  border-color: rgba(247, 244, 237, 0.2);
+  box-shadow: 0 1px 2px rgba(2, 12, 8, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
-/* Secondary Button */
+/* Secondary Button: Deep Emerald Glass with Hairline Border */
 .btn-secondary {
-  background: transparent;
-  color: var(--accent-500);
+  background: rgba(11, 42, 30, 0.65);
+  color: var(--text-primary);
   border: 1px solid var(--border-default);
+  box-shadow: var(--shadow-inset-top);
 }
 
 /* Ghost Button */
@@ -365,111 +345,92 @@ a:hover {
 
 /* Icon Button */
 .btn-icon {
-  padding: 0.75rem;
-  width: 44px;
-  height: 44px;
+  padding: 0.65rem;
+  width: 40px;
+  height: 40px;
   border-radius: var(--radius-md);
-  background: rgba(34, 197, 94, 0.05);
+  background: rgba(11, 42, 30, 0.6);
   border: 1px solid var(--border-subtle);
+  color: var(--text-secondary);
 }
 
-/* Hover only on devices that can actually hover */
+.btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.84rem;
+  border-radius: 10px;
+}
+
+.btn-lg {
+  padding: 0.9rem 1.85rem;
+  font-size: 0.98rem;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .btn-primary:hover {
-    box-shadow:
-      0 8px 24px rgba(16, 185, 129, 0.35),
-      0 0 32px rgba(0, 255, 136, 0.18);
+    background: var(--surface-cream-hover);
+    color: var(--text-on-cream);
+    box-shadow: 0 8px 24px rgba(2, 12, 8, 0.4), 0 0 0 1px rgba(216, 183, 116, 0.4);
   }
 
   .btn-secondary:hover {
-    background: rgba(34, 197, 94, 0.08);
-    border-color: var(--accent-500);
+    background: rgba(17, 64, 45, 0.85);
+    border-color: var(--border-strong);
+    color: var(--text-primary);
   }
 
   .btn-ghost:hover {
-    color: var(--neon-green);
-    background: rgba(34, 197, 94, 0.05);
+    color: var(--text-primary);
+    background: rgba(247, 244, 237, 0.06);
   }
 
   .btn-icon:hover {
-    background: rgba(34, 197, 94, 0.12);
-    border-color: var(--accent-500);
+    background: rgba(17, 64, 45, 0.8);
+    border-color: var(--border-default);
+    color: var(--text-primary);
   }
 }
 
 /* ===================================
-   CARDS - Circuit Board Style
-   ENHANCED: GPU-accelerated, scale + glow + shadow
+   CARDS - Crisp Hairline Surfaces
    =================================== */
 
 .card {
   background: var(--bg-card);
-  backdrop-filter: blur(20px);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-xl);
   padding: 1.5rem;
   position: relative;
   overflow: hidden;
+  box-shadow: var(--shadow-inset-top), var(--shadow-md);
   transition: transform var(--duration-normal) var(--ease-out),
     box-shadow var(--duration-normal) var(--ease-out),
-    border-color var(--duration-normal) var(--ease-out);
-}
-
-/* Circuit corner decorations */
-.card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 30px;
-  height: 30px;
-  border-top: 2px solid var(--accent-500);
-  border-left: 2px solid var(--accent-500);
-  opacity: 0.3;
-  transition: opacity var(--duration-normal) var(--ease-out);
-}
-
-.card::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 30px;
-  height: 30px;
-  border-bottom: 2px solid var(--accent-500);
-  border-right: 2px solid var(--accent-500);
-  opacity: 0.3;
-  transition: opacity var(--duration-normal) var(--ease-out);
+    border-color var(--duration-normal) var(--ease-out),
+    background-color var(--duration-normal) var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .card:hover {
-    transform: translateY(-3px);
-    border-color: var(--border-glow);
-    box-shadow:
-      0 16px 40px rgba(0, 0, 0, 0.4),
-      0 0 32px rgba(16, 185, 129, 0.15);
-  }
-
-  .card:hover::before,
-  .card:hover::after {
-    opacity: 0.8;
+    transform: translateY(-2px);
+    border-color: var(--border-default);
+    box-shadow: var(--shadow-inset-top), var(--shadow-lg);
   }
 }
 
 /* ===================================
-   FORM INPUTS - Tech Style
+   FORM INPUTS
    =================================== */
 
 .input {
   width: 100%;
-  padding: 0.875rem 1rem;
+  padding: 0.8rem 1rem;
   background: var(--bg-tertiary);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   color: var(--text-primary);
   font-family: var(--font-body);
-  font-size: 1rem;
+  font-size: 0.95rem;
   transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background-color var(--transition-fast);
 }
 
@@ -479,10 +440,8 @@ a:hover {
 
 .input:focus {
   outline: none;
-  border-color: var(--accent-500);
-  box-shadow:
-    0 0 0 3px rgba(34, 197, 94, 0.15),
-    0 0 20px rgba(0, 255, 136, 0.1);
+  border-color: var(--beige-300);
+  box-shadow: 0 0 0 3px rgba(216, 183, 116, 0.14);
   background: var(--bg-elevated);
 }
 
@@ -490,54 +449,53 @@ a:hover {
   border-color: var(--border-default);
 }
 
-/* Label */
 .label {
   display: block;
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--text-tertiary);
+  color: var(--text-secondary);
   margin-bottom: 0.5rem;
 }
 
 /* ===================================
-   BADGES - Chip Style
+   BADGES
    =================================== */
 
 .badge {
   display: inline-flex;
   align-items: center;
   gap: 0.375rem;
-  padding: 0.375rem 0.75rem;
-  background: rgba(34, 197, 94, 0.1);
-  border: 1px solid rgba(34, 197, 94, 0.2);
+  padding: 0.35rem 0.75rem;
+  background: rgba(33, 122, 86, 0.16);
+  border: 1px solid rgba(109, 196, 158, 0.25);
   border-radius: var(--radius-full);
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--accent-400);
+  letter-spacing: 0.06em;
+  color: var(--emerald-200);
 }
 
 .badge-purple {
-  background: rgba(139, 92, 246, 0.1);
-  border-color: rgba(139, 92, 246, 0.2);
-  color: #a78bfa;
+  background: var(--beige-subtle);
+  border-color: var(--beige-border);
+  color: var(--beige-200);
 }
 
 .badge-warning {
-  background: rgba(234, 179, 8, 0.1);
-  border-color: rgba(234, 179, 8, 0.2);
-  color: #facc15;
+  background: rgba(216, 183, 116, 0.12);
+  border-color: rgba(216, 183, 116, 0.3);
+  color: var(--beige-200);
 }
 
 .badge-success {
-  background: rgba(34, 197, 94, 0.15);
-  border-color: rgba(34, 197, 94, 0.3);
-  color: var(--neon-green);
+  background: rgba(58, 161, 118, 0.16);
+  border-color: rgba(109, 196, 158, 0.32);
+  color: var(--emerald-200);
 }
 
 /* ===================================
-   SCROLLBAR - Circuit Style
+   SCROLLBAR
    =================================== */
 
 ::-webkit-scrollbar {
@@ -546,25 +504,25 @@ a:hover {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-secondary);
+  background: var(--bg-primary);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, var(--accent-600), var(--accent-500));
+  background: var(--emerald-700);
   border-radius: var(--radius-full);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, var(--accent-500), var(--neon-green));
+  background: var(--emerald-500);
 }
 
 /* ===================================
-   LOADING SPINNER - IC Chip Style
+   LOADING SPINNER
    =================================== */
 
 .loading-spinner {
-  width: 48px;
-  height: 48px;
+  width: 44px;
+  height: 44px;
   position: relative;
 }
 
@@ -572,30 +530,15 @@ a:hover {
   content: '';
   position: absolute;
   inset: 0;
-  border: 3px solid var(--border-subtle);
-  border-radius: var(--radius-md);
+  border: 2px solid var(--border-subtle);
+  border-top-color: var(--beige-300);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
 }
 
-.loading-spinner::after {
-  content: '';
-  position: absolute;
-  inset: 4px;
-  background: linear-gradient(45deg, var(--accent-500), var(--neon-green));
-  border-radius: var(--radius-sm);
-  animation: chipPulse 1.5s ease-in-out infinite;
-}
-
-@keyframes chipPulse {
-
-  0%,
-  100% {
-    opacity: 0.3;
-    transform: scale(0.8);
-  }
-
-  50% {
-    opacity: 1;
-    transform: scale(1);
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
   }
 }
 
@@ -610,95 +553,62 @@ a:hover {
   padding: 0 var(--container-padding);
 }
 
+/* Warm Poster Gold / Beige text gradient (3rd priority emphasis) */
 .text-gradient {
-  background: var(--gradient-primary);
+  background: var(--gradient-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-vibrant {
+  background: var(--gradient-gold);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
 .text-glow {
-  text-shadow: 0 0 20px rgba(0, 255, 136, 0.5), 0 0 40px rgba(16, 185, 129, 0.3);
+  text-shadow: 0 2px 20px rgba(216, 183, 116, 0.2);
 }
 
 .glow-effect {
-  box-shadow: var(--shadow-glow);
+  box-shadow: var(--shadow-lg);
 }
 
 .neon-border {
-  border: 1px solid var(--neon-green);
-  box-shadow: 0 0 10px rgba(0, 255, 136, 0.3), inset 0 0 10px rgba(0, 255, 136, 0.1);
+  border: 1px solid var(--border-glow);
 }
 
 /* Spacing utilities */
-.mt-1 {
-  margin-top: 0.25rem;
-}
+.mt-1 { margin-top: 0.25rem; }
+.mt-2 { margin-top: 0.5rem; }
+.mt-3 { margin-top: 0.75rem; }
+.mt-4 { margin-top: 1rem; }
+.mt-6 { margin-top: 1.5rem; }
+.mt-8 { margin-top: 2rem; }
 
-.mt-2 {
-  margin-top: 0.5rem;
-}
-
-.mt-3 {
-  margin-top: 0.75rem;
-}
-
-.mt-4 {
-  margin-top: 1rem;
-}
-
-.mt-6 {
-  margin-top: 1.5rem;
-}
-
-.mt-8 {
-  margin-top: 2rem;
-}
-
-.mb-1 {
-  margin-bottom: 0.25rem;
-}
-
-.mb-2 {
-  margin-bottom: 0.5rem;
-}
-
-.mb-3 {
-  margin-bottom: 0.75rem;
-}
-
-.mb-4 {
-  margin-bottom: 1rem;
-}
-
-.mb-6 {
-  margin-bottom: 1.5rem;
-}
-
-.mb-8 {
-  margin-bottom: 2rem;
-}
+.mb-1 { margin-bottom: 0.25rem; }
+.mb-2 { margin-bottom: 0.5rem; }
+.mb-3 { margin-bottom: 0.75rem; }
+.mb-4 { margin-bottom: 1rem; }
+.mb-6 { margin-bottom: 1.5rem; }
+.mb-8 { margin-bottom: 2rem; }
 
 /* ===================================
    ANIMATIONS
    =================================== */
 
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 @keyframes slideUp {
   from {
     opacity: 0;
-    transform: translateY(20px);
+    transform: translateY(16px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
@@ -708,9 +618,8 @@ a:hover {
 @keyframes slideDown {
   from {
     opacity: 0;
-    transform: translateY(-20px);
+    transform: translateY(-16px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
@@ -720,144 +629,41 @@ a:hover {
 @keyframes scaleIn {
   from {
     opacity: 0;
-    transform: scale(0.9);
+    transform: scale(0.95);
   }
-
   to {
     opacity: 1;
     transform: scale(1);
   }
 }
 
-@keyframes circuitGlow {
-
-  0%,
-  100% {
-    box-shadow: 0 0 5px rgba(0, 255, 136, 0.3);
-  }
-
-  50% {
-    box-shadow: 0 0 20px rgba(0, 255, 136, 0.6), 0 0 40px rgba(16, 185, 129, 0.3);
-  }
-}
-
-@keyframes dataFlow {
-  0% {
-    background-position: 0% 0%;
-  }
-
-  100% {
-    background-position: 100% 100%;
-  }
-}
-
 @keyframes pulse {
-
-  0%,
-  100% {
-    opacity: 1;
-  }
-
-  50% {
-    opacity: 0.5;
-  }
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.65; }
 }
 
-@keyframes float {
-
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-/* Hover glow for any element */
+/* Hover lift */
 .hover-glow {
   transition: box-shadow var(--duration-normal) var(--ease-out);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .hover-glow:hover {
-    box-shadow: 0 0 40px rgba(0, 255, 136, 0.3);
+    box-shadow: var(--shadow-lg);
   }
 }
 
 /* ===================================
-   NAVBAR LINKS - Animated Underline
+   NAVBAR LINKS
    =================================== */
 
 .nav-link {
   position: relative;
   display: inline-block;
   padding: 0.5rem 0;
-  color: var(--text-secondary);
+  color: var(--text-tertiary);
   text-decoration: none;
-  transition: color 0.25s ease-out;
-}
-
-.nav-link::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: 0;
-  height: 2px;
-  background: var(--gradient-primary);
-  transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1),
-    left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.nav-link:hover {
-  color: var(--neon-green);
-}
-
-.nav-link:hover::after {
-  width: 100%;
-  left: 0;
-}
-
-.nav-link.active {
-  color: var(--neon-green);
-}
-
-.nav-link.active::after {
-  width: 100%;
-  left: 0;
-  box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
-}
-
-/* ===================================
-   ICONS - Micro-rotation/pulse on hover
-   =================================== */
-
-.icon-interactive {
   transition: color var(--duration-fast) var(--ease-out);
-}
-
-.icon-interactive:hover {
-  color: var(--neon-green);
-}
-
-.icon-pulse {
-  animation: iconPulse 2s ease-in-out infinite;
-}
-
-@keyframes iconPulse {
-
-  0%,
-  100% {
-    transform: scale(1);
-    opacity: 1;
-  }
-
-  50% {
-    transform: scale(1.1);
-    opacity: 0.8;
-  }
 }
 
 /* ===================================
@@ -866,7 +672,7 @@ a:hover {
 
 .section {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(14px);
   transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
 }
 
@@ -876,98 +682,13 @@ a:hover {
 }
 
 /* ===================================
-   EVENT CARDS
-   =================================== */
-
-.event-card {
-  transition: transform var(--duration-normal) var(--ease-out),
-    box-shadow var(--duration-normal) var(--ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .event-card:hover {
-    transform: translateY(-3px);
-    box-shadow:
-      0 16px 40px rgba(0, 0, 0, 0.4),
-      0 0 32px rgba(0, 255, 136, 0.12);
-  }
-}
-
-/* ===================================
-   RESPONSIVE UTILITIES
-   =================================== */
-
-@media (max-width: 768px) {
-  :root {
-    --container-padding: 1rem;
-  }
-
-  /* ── Disable smooth scroll on mobile — iOS jank fix ── */
-  html {
-    scroll-behavior: auto;
-  }
-
-  /* ── Kill body::after animation — forces full repaint ── */
-  body::after {
-    animation: none;
-    opacity: 0.6;
-  }
-
-  /* ── Kill circuit grid body::before on mobile — saves paint ── */
-  body::before {
-    display: none;
-  }
-
-  /* ── Remove backdrop-filter on cards — #1 mobile GPU killer ── */
-  .card {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-    background: rgba(17, 25, 22, 0.95);
-    padding: 1.25rem;
-  }
-
-  /* ── Disable complex card hover on touch devices ── */
-  .card:hover {
-    transform: none;
-    box-shadow: none;
-  }
-  .card:hover::before,
-  .card:hover::after {
-    opacity: 0.3;
-    width: 30px;
-    height: 30px;
-  }
-
-  /* ── Kill 3D card tilt — very expensive on mobile ── */
-  .feature-card:hover,
-  .event-card:hover,
-  .glimpse-card:hover,
-  .card-3d-tilt:hover {
-    transform: none;
-  }
-
-  /* ── Reduce hero blur orbs — 140px blur is a GPU death sentence ── */
-  .hero-glow {
-    filter: blur(60px);
-  }
-
-  .btn {
-    padding: 0.75rem 1.25rem;
-    font-size: 0.875rem;
-  }
-}
-
-
-/* ===================================
    SCROLL REVEAL ANIMATIONS
-   Used with useScrollReveal hook
    =================================== */
 
 .reveal {
   opacity: 0;
-  transform: translateY(16px);
-  transition: opacity 0.5s var(--ease-out),
-    transform 0.5s var(--ease-out);
+  transform: translateY(14px);
+  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
 }
 
 .reveal.revealed {
@@ -975,37 +696,17 @@ a:hover {
   transform: translateY(0);
 }
 
-/* Stagger delay utilities */
-.reveal[data-delay="1"] {
-  transition-delay: 0.05s;
-}
+.reveal[data-delay="1"] { transition-delay: 0.05s; }
+.reveal[data-delay="2"] { transition-delay: 0.1s; }
+.reveal[data-delay="3"] { transition-delay: 0.15s; }
+.reveal[data-delay="4"] { transition-delay: 0.2s; }
+.reveal[data-delay="5"] { transition-delay: 0.25s; }
+.reveal[data-delay="6"] { transition-delay: 0.3s; }
 
-.reveal[data-delay="2"] {
-  transition-delay: 0.1s;
-}
-
-.reveal[data-delay="3"] {
-  transition-delay: 0.15s;
-}
-
-.reveal[data-delay="4"] {
-  transition-delay: 0.2s;
-}
-
-.reveal[data-delay="5"] {
-  transition-delay: 0.25s;
-}
-
-.reveal[data-delay="6"] {
-  transition-delay: 0.3s;
-}
-
-/* Reveal from left */
 .reveal-left {
   opacity: 0;
-  transform: translateX(-16px);
-  transition: opacity 0.5s var(--ease-out),
-    transform 0.5s var(--ease-out);
+  transform: translateX(-14px);
+  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
 }
 
 .reveal-left.revealed {
@@ -1013,10 +714,9 @@ a:hover {
   transform: translateX(0);
 }
 
-/* Reveal with scale */
 .reveal-scale {
   opacity: 0;
-  transform: scale(0.96);
+  transform: scale(0.97);
   transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
 }
 
@@ -1026,46 +726,14 @@ a:hover {
 }
 
 /* ===================================
-   GLOW PULSE UTILITY
-   =================================== */
-
-.glow-pulse {
-  animation: glow-pulse-anim 3s ease-in-out infinite;
-}
-
-@keyframes glow-pulse-anim {
-
-  0%,
-  100% {
-    box-shadow: 0 0 20px rgba(34, 197, 94, 0.2);
-  }
-
-  50% {
-    box-shadow: 0 0 40px rgba(34, 197, 94, 0.5), 0 0 80px rgba(34, 197, 94, 0.15);
-  }
-}
-
-/* ===================================
-   ENHANCED TEXT GRADIENT
-   =================================== */
-
-.text-gradient-vibrant {
-  background: linear-gradient(135deg, #10b981 0%, #22c55e 30%, #00ff88 60%, #4ade80 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-}
-
-/* ===================================
    HERO ENTRY ANIMATION
    =================================== */
 
 @keyframes hero-fade-in {
   from {
     opacity: 0;
-    transform: translateY(12px);
+    transform: translateY(10px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
@@ -1073,120 +741,13 @@ a:hover {
 }
 
 .hero-animate {
-  animation: hero-fade-in 0.6s var(--ease-out) both;
+  animation: hero-fade-in 0.55s var(--ease-out) both;
 }
 
-.hero-animate-delay-1 {
-  animation-delay: 0.06s;
-}
-
-.hero-animate-delay-2 {
-  animation-delay: 0.12s;
-}
-
-.hero-animate-delay-3 {
-  animation-delay: 0.18s;
-}
-
-.hero-animate-delay-4 {
-  animation-delay: 0.24s;
-}
-
-/* ===================================
-   NEON SCAN LINE (hero decoration)
-   =================================== */
-
-@keyframes neon-scan {
-  0% {
-    top: -2px;
-    opacity: 0;
-  }
-
-  10% {
-    opacity: 1;
-  }
-
-  90% {
-    opacity: 1;
-  }
-
-  100% {
-    top: 100%;
-    opacity: 0;
-  }
-}
-
-.neon-scan-line {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent 0%, #22c55e 20%, #00ff88 50%, #22c55e 80%, transparent 100%);
-  box-shadow: 0 0 20px rgba(34, 197, 94, 0.6), 0 0 60px rgba(34, 197, 94, 0.2);
-  animation: neon-scan 6s linear infinite;
-  pointer-events: none;
-  z-index: 1;
-}
-
-/* ===================================
-   GRAIN TEXTURE OVERLAY (Depth)
-   =================================== */
-
-body::before {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  z-index: 9999;
-  opacity: 0.03;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2.5' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-}
-
-/* ===================================
-   3D CARD TILT (Premium Interaction)
-   =================================== */
-
-.card-3d-tilt,
-.feature-card,
-.event-card,
-.glimpse-card {
-  transition: transform var(--duration-normal) var(--ease-out),
-    border-color var(--duration-normal) var(--ease-out),
-    box-shadow var(--duration-normal) var(--ease-out);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .card-3d-tilt:hover,
-  .feature-card:hover,
-  .event-card:hover,
-  .glimpse-card:hover {
-    transform: translateY(-3px);
-  }
-}
-
-/* ===================================
-   ANIMATED SECTION TAGS
-   =================================== */
-
-.section-tag {
-  position: relative;
-  display: inline-block;
-  padding-bottom: 4px;
-}
-
-.section-tag::after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: 40px;
-  height: 2px;
-  background: linear-gradient(90deg, #22c55e 0%, transparent 100%);
-  opacity: 0.8;
-}
+.hero-animate-delay-1 { animation-delay: 0.06s; }
+.hero-animate-delay-2 { animation-delay: 0.12s; }
+.hero-animate-delay-3 { animation-delay: 0.18s; }
+.hero-animate-delay-4 { animation-delay: 0.24s; }
 
 /* ===================================
    SHARED HERO BACKGROUNDS
@@ -1203,73 +764,78 @@ body::before {
   position: absolute;
   inset: 0;
   background-image:
-    linear-gradient(rgba(34, 197, 94, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(34, 197, 94, 0.03) 1px, transparent 1px);
-  background-size: 60px 60px;
-  mask-image: radial-gradient(ellipse at center, black 20%, transparent 70%);
+    linear-gradient(rgba(247, 244, 237, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(247, 244, 237, 0.03) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at center, black 15%, transparent 72%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 15%, transparent 72%);
 }
 
 .hero-glow {
   position: absolute;
   border-radius: 50%;
-  filter: blur(140px);
-  will-change: transform;
+  filter: blur(110px);
+  pointer-events: none;
 }
 
-
 .hero-glow-1 {
-  top: -10%;
-  left: 15%;
-  width: 600px;
-  height: 600px;
-  background: rgba(16, 185, 129, 0.2);
-  animation: hero-orb-1 10s ease-in-out infinite;
+  top: -12%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 680px;
+  height: 440px;
+  background: radial-gradient(ellipse, rgba(24, 91, 64, 0.36) 0%, transparent 70%);
 }
 
 .hero-glow-2 {
-  bottom: -10%;
-  right: 5%;
-  width: 500px;
-  height: 500px;
-  background: rgba(0, 255, 136, 0.12);
-  animation: hero-orb-2 12s ease-in-out infinite;
+  bottom: -15%;
+  right: 8%;
+  width: 440px;
+  height: 380px;
+  background: radial-gradient(ellipse, rgba(216, 183, 116, 0.06) 0%, transparent 72%);
 }
 
-@keyframes hero-orb-1 {
+/* ===================================
+   RESPONSIVE UTILITIES
+   =================================== */
 
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
+@media (max-width: 768px) {
+  :root {
+    --container-padding: 1rem;
   }
 
-  33% {
-    transform: translate(30px, -20px) scale(1.05);
+  html {
+    scroll-behavior: auto;
   }
 
-  66% {
-    transform: translate(-20px, 15px) scale(0.95);
-  }
-}
-
-@keyframes hero-orb-2 {
-
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
+  body::before {
+    display: none;
   }
 
-  33% {
-    transform: translate(-25px, 20px) scale(1.08);
+  .card {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--bg-card-solid);
+    padding: 1.25rem;
   }
 
-  66% {
-    transform: translate(15px, -25px) scale(0.92);
+  .card:hover {
+    transform: none;
+    box-shadow: var(--shadow-inset-top), var(--shadow-md);
+  }
+
+  .hero-glow {
+    filter: blur(70px);
+  }
+
+  .btn {
+    padding: 0.72rem 1.25rem;
+    font-size: 0.875rem;
   }
 }
 
 /* ===================================
    REDUCED MOTION
-   Respect the OS setting everywhere
    =================================== */
 
 @media (prefers-reduced-motion: reduce) {

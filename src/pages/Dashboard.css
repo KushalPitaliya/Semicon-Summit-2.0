@@ -88,12 +88,13 @@
 }
 
 .nav-item.active {
-    background: rgba(59, 130, 246, 0.1);
-    color: var(--primary-400);
+    background: var(--beige-subtle);
+    border: 1px solid var(--beige-border);
+    color: var(--beige-100);
 }
 
 .nav-item.active svg {
-    color: var(--primary-400);
+    color: var(--beige-300);
 }
 
 .sidebar-footer {
@@ -288,10 +289,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(59, 130, 246, 0.1);
-    border: 1px solid rgba(59, 130, 246, 0.2);
+    background: var(--beige-subtle);
+    border: 1px solid var(--beige-border);
     border-radius: var(--radius-lg);
-    color: var(--primary-400);
+    color: var(--beige-300);
 }
 
 .event-item-info {
@@ -462,8 +463,8 @@
 }
 
 .upload-zone:hover {
-    border-color: var(--primary-500);
-    background: rgba(59, 130, 246, 0.05);
+    border-color: var(--beige-300);
+    background: var(--beige-subtle);
 }
 
 .upload-zone svg {
@@ -570,10 +571,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(139, 92, 246, 0.1);
-    border: 1px solid rgba(139, 92, 246, 0.2);
+    background: var(--beige-subtle);
+    border: 1px solid var(--beige-border);
     border-radius: var(--radius-lg);
-    color: var(--accent-400);
+    color: var(--beige-300);
 }
 
 .document-info {
@@ -656,10 +657,10 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(59, 130, 246, 0.1);
-    border: 1px solid rgba(59, 130, 246, 0.2);
+    background: var(--beige-subtle);
+    border: 1px solid var(--beige-border);
     border-radius: var(--radius-lg);
-    color: var(--primary-400);
+    color: var(--beige-300);
 }
 
 .stat-info {
@@ -807,12 +808,12 @@
 }
 
 .event-badge {
-    padding: 0.25rem 0.5rem;
-    background: rgba(59, 130, 246, 0.1);
-    border: 1px solid rgba(59, 130, 246, 0.2);
+    padding: 0.25rem 0.55rem;
+    background: var(--beige-subtle);
+    border: 1px solid var(--beige-border);
     border-radius: var(--radius-sm);
     font-size: 0.75rem;
-    color: var(--primary-400);
+    color: var(--beige-200);
     white-space: nowrap;
 }
 
@@ -1451,8 +1452,8 @@
 
 /* Badge info variant */
 .badge.badge-info {
-    background: rgba(59, 130, 246, 0.15);
-    color: #3b82f6;
+    background: var(--beige-subtle);
+    color: var(--beige-200);
 }
 
 @media (max-width: 768px) {

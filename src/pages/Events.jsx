@@ -16,34 +16,34 @@ const CATEGORIES = [
         id: 'all',
         title: 'All Events',
         icon: Sparkles,
-        color: '#22c55e'
+        color: '#D8B774'
     },
     {
         id: 'industry-strategy',
         title: 'Industry & Strategy',
         description: 'High-impact discussions and expert insights.',
-        color: '#10b981',
+        color: '#6DC49E',
         icon: Mic2
     },
     {
         id: 'workshops',
         title: 'Technical Workshops',
         description: 'Hands-on exposure to VLSI flows.',
-        color: '#14b8a6',
+        color: '#8FD3B5',
         icon: Code
     },
     {
         id: 'innovation',
         title: 'Competitions',
         description: 'Challenges to test your skills.',
-        color: '#f59e0b',
+        color: '#D8B774',
         icon: Trophy
     },
     {
         id: 'industry-experience',
         title: 'Industry Info',
         description: 'Real-world demonstrations.',
-        color: '#84cc16',
+        color: '#E2CEAA',
         icon: Zap
     }
 ];
@@ -349,7 +349,7 @@ const EventModal = ({ event, onClose }) => {
     };
 
     const category = CATEGORIES.find(c => c.id === event.categoryId);
-    const catColor = category?.color || '#22c55e';
+    const catColor = category?.color || '#D8B774';
 
     return (
         <div className="ev-modal-overlay" onClick={onClose} data-lenis-prevent>
@@ -411,8 +411,8 @@ const EventModal = ({ event, onClose }) => {
                     {/* Deadline(s) */}
                     {(event.deadline || event.deadlines) && (
                         <div className="ev-modal-extras ev-modal-deadline">
-                            <h4><AlertCircle size={15} style={{ marginRight: 6, verticalAlign: 'middle', color: '#f97316' }} />
-                                <span style={{ color: '#f97316' }}>Deadline{event.deadlines ? 's' : ''}</span>
+                            <h4><AlertCircle size={15} style={{ marginRight: 6, verticalAlign: 'middle', color: '#D8B774' }} />
+                                <span style={{ color: '#D8B774' }}>Deadline{event.deadlines ? 's' : ''}</span>
                             </h4>
                             {event.deadline && <p className="ev-deadline-single">{event.deadline}</p>}
                             {event.deadlines && (

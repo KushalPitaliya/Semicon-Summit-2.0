@@ -188,9 +188,9 @@
 
 /* Form Step */
 .form-step {
-    background: rgba(10, 15, 25, 0.78);
-    backdrop-filter: blur(28px);
-    border: 1px solid rgba(34, 197, 94, 0.14);
+    background: rgba(9, 32, 23, 0.86);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--border-subtle);
     border-radius: var(--radius-2xl);
     padding: 2rem;
     animation: stepSlideUp 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
@@ -554,9 +554,9 @@
 .success-container {
     text-align: center;
     padding: 3rem 2rem;
-    background: rgba(10, 15, 25, 0.78);
-    backdrop-filter: blur(28px);
-    border: 1px solid rgba(34, 197, 94, 0.18);
+    background: rgba(9, 32, 23, 0.86);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--beige-border);
     border-radius: var(--radius-2xl);
     animation: stepSlideUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
@@ -1358,8 +1358,8 @@
     border-radius: 14px;
     padding: 20px;
     margin-bottom: 16px;
-    border: 1.5px solid rgba(148, 163, 184, 0.18);
-    background: rgba(15, 23, 42, 0.5);
+    border: 1px solid var(--border-subtle);
+    background: rgba(9, 32, 23, 0.78);
     animation: cardSlideIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
     transition: box-shadow 0.25s ease, transform 0.25s ease;
 }

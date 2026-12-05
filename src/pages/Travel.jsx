@@ -17,13 +17,13 @@ const RAILWAY_STATIONS = [
         name: 'Nadiad Railway Station',
         detail: 'Closest station to CHARUSAT campus',
         mapUrl: 'https://maps.app.goo.gl/D8GJUJxaK5CRtHmCA',
-        color: '#22c55e'
+        color: '#6DC49E'
     },
     {
         name: 'Anand Railway Station',
         detail: 'Well connected, about 15 min from campus',
         mapUrl: 'https://maps.app.goo.gl/2fF7846UrahZyh7TA',
-        color: '#14b8a6'
+        color: '#A6DFC4'
     }
 ];
 
@@ -32,7 +32,7 @@ const ACCOMMODATION = [
         id: 'vadtal',
         name: 'Vadtaldham Mandir – Harikrushna Utara',
         tag: 'Recommended',
-        color: '#f59e0b',
+        color: '#D8B774',
         mapUrl: 'https://maps.app.goo.gl/z2SWS7D2GYKDQTr16',
         description: 'Comfortable and economical accommodation available on a sharing basis.',
         pricing: [
@@ -46,7 +46,7 @@ const ACCOMMODATION = [
         id: 'hostel',
         name: 'CHARUSAT Hostel (Boys Section)',
         tag: 'Limited Availability',
-        color: '#6366f1',
+        color: '#6DC49E',
         mapUrl: 'https://www.charusat.ac.in/hostels#:~:text=Other%20Details-,Boys%27%20Hostels,-Boys%E2%80%99%20hostels%20are',
         description: 'Limited accommodation may be available in the Boys Hostel Section.',
         note: 'Participants must contact hostel authorities directly for booking and availability. All arrangements to be made individually.'
@@ -56,7 +56,7 @@ const ACCOMMODATION = [
 const TRANSPORT_CITIES = [
     {
         city: 'Ahmedabad',
-        color: '#22c55e',
+        color: '#6DC49E',
         operators: [
             {
                 name: 'Shri Brahmani Travels',
@@ -70,7 +70,7 @@ const TRANSPORT_CITIES = [
     },
     {
         city: 'Anand / Vidhyanagar / Bakrol',
-        color: '#14b8a6',
+        color: '#A6DFC4',
         operators: [
             {
                 name: 'Shri Dhanlaxmi Travels',
@@ -92,7 +92,7 @@ const TRANSPORT_CITIES = [
     },
     {
         city: 'Vadodara',
-        color: '#f59e0b',
+        color: '#D8B774',
         operators: [
             {
                 name: 'Shri Bansari Travels',
@@ -121,7 +121,7 @@ const TRANSPORT_CITIES = [
     },
     {
         city: 'Khambhat',
-        color: '#ec4899',
+        color: '#E2CEAA',
         operators: [
             {
                 name: 'Roshan Travels',
@@ -134,7 +134,7 @@ const TRANSPORT_CITIES = [
     },
     {
         city: 'Nadiad',
-        color: '#8b5cf6',
+        color: '#8FD3B5',
         operators: [
             {
                 name: 'Contact',
@@ -147,7 +147,7 @@ const TRANSPORT_CITIES = [
     },
     {
         city: 'Borsad & Anklav Taluka',
-        color: '#f97316',
+        color: '#D8B774',
         operators: [
             {
                 name: 'Baba Ramdev Travels',
@@ -168,7 +168,7 @@ const TRANSPORT_CITIES = [
     },
     {
         city: 'Dakor',
-        color: '#06b6d4',
+        color: '#6DC49E',
         operators: [
             {
                 name: 'Shri Jay Ranchhod Travels',
@@ -229,7 +229,7 @@ const Travel = () => {
                 {/* ── RAILWAY STATIONS ── */}
                 <section className="travel-section">
                     <div className="travel-section-header">
-                        <div className="travel-section-icon" style={{ background: 'rgba(34,197,94,0.1)', borderColor: 'rgba(34,197,94,0.25)', color: '#22c55e' }}>
+                        <div className="travel-section-icon" style={{ background: 'rgba(58,161,118,0.12)', borderColor: 'rgba(109,196,158,0.25)', color: '#6DC49E' }}>
                             <Train size={24} />
                         </div>
                         <div>
@@ -268,11 +268,11 @@ const Travel = () => {
                 {/* ── ACCOMMODATION ── */}
                 <section className="travel-section">
                     <div className="travel-section-header">
-                        <div className="travel-section-icon" style={{ background: 'rgba(245,158,11,0.1)', borderColor: 'rgba(245,158,11,0.25)', color: '#f59e0b' }}>
+                        <div className="travel-section-icon" style={{ background: 'rgba(216,183,116,0.1)', borderColor: 'rgba(216,183,116,0.25)', color: '#D8B774' }}>
                             <Hotel size={24} />
                         </div>
                         <div>
-                            <h2>Accommodation <span style={{ color: '#f59e0b' }}>Options</span></h2>
+                            <h2>Accommodation <span className="text-gradient">Options</span></h2>
                             <p className="travel-section-sub">Suggested places to stay near CHARUSAT. Participants make all bookings directly.</p>
                         </div>
                     </div>
@@ -331,11 +331,11 @@ const Travel = () => {
                 {/* ── TRANSPORTATION ── */}
                 <section className="travel-section">
                     <div className="travel-section-header">
-                        <div className="travel-section-icon" style={{ background: 'rgba(99,102,241,0.1)', borderColor: 'rgba(99,102,241,0.25)', color: '#818cf8' }}>
+                        <div className="travel-section-icon" style={{ background: 'rgba(58,161,118,0.12)', borderColor: 'rgba(109,196,158,0.25)', color: '#6DC49E' }}>
                             <Bus size={24} />
                         </div>
                         <div>
-                            <h2>Transportation <span style={{ color: '#818cf8' }}>by City</span></h2>
+                            <h2>Transportation <span className="text-gradient">by City</span></h2>
                             <p className="travel-section-sub">Private travel agencies operating routes to CHARUSAT. Contact them directly for schedules and booking.</p>
                         </div>
                     </div>

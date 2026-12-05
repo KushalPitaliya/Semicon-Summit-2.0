@@ -47,7 +47,7 @@ export const EVENTS_DATA = [
         time: '11:30 AM – 12:30 PM',
         venue: 'Seminar Hall, First Floor, Electronics and Communication Department (A6 Building)',
         category: 'Panel Discussion',
-        color: '#3b82f6',
+        color: '#6DC49E',
         highlights: [
             'Fabless semiconductor innovation insights',
             'RTL to ASIC / SoC implementation journeys',
@@ -74,7 +74,7 @@ export const EVENTS_DATA = [
         time: '01:30 PM – 04:30 PM',
         venue: 'Seminar Hall, First Floor, Electronics and Communication Department (A6 Building)',
         category: 'Hands-on Workshop',
-        color: '#8b5cf6',
+        color: '#8FD3B5',
         highlights: [
             'Writing clean, synthesizable, and modular RTL',
             'Parameterized and scalable design techniques',
@@ -101,7 +101,7 @@ export const EVENTS_DATA = [
         time: '01:30 PM – 04:30 PM',
         venue: 'Lab No: 231, First Floor, Electronics and Communication Department (A6 Building)',
         category: 'Hands-on Workshop',
-        color: '#8b5cf6',
+        color: '#8FD3B5',
         highlights: [
             'Verilog HDL fundamentals',
             'Combinational and sequential circuits',
@@ -128,7 +128,7 @@ export const EVENTS_DATA = [
         time: '09:45 AM – 11:00 AM',
         venue: 'Seminar Hall, EC Department (A6 Building)',
         category: 'Insight Session',
-        color: '#f59e0b',
+        color: '#D8B774',
         highlights: [
             'Career path comparison',
             'Industry demand and trends',
@@ -155,7 +155,7 @@ export const EVENTS_DATA = [
         time: '12:30 PM – 04:30 PM',
         venue: 'Seminar Hall, First Floor, Electronics and Communication Department (A6 Building)',
         category: 'Industry-Driven Idea Pitching',
-        color: '#ef4444',
+        color: '#D8B774',
         highlights: [
             'Pitch innovative semiconductor ideas to industry experts',
             'Real-world industry pitch simulation',
@@ -235,7 +235,7 @@ export const EVENTS_DATA = [
         time: '12:30 PM – 04:30 PM',
         venue: 'Left Side Lawn, Ground Floor, Electronics and Communication Department (A6 Building)',
         category: 'Stall Visit & Demo',
-        color: '#10b981',
+        color: '#6DC49E',
         highlights: [
             'Live chip manufacturing demonstration',
             'Wafer fabrication process explained',
@@ -262,7 +262,7 @@ export const EVENTS_DATA = [
         time: '12:30 PM – 04:30 PM',
         venue: 'Electronics and Communication Department (A6 Building)',
         category: 'Gallery Walk & Exhibition',
-        color: '#06b6d4',
+        color: '#A6DFC4',
         highlights: [
             'Technical Poster Presentation & Live Project Demonstration',
             'Student project exhibitions',
@@ -289,7 +289,7 @@ export const EVENTS_DATA = [
         time: '09:45 AM – 11:00 AM',
         venue: 'Seminar Hall, EC Department (A6 Building)',
         category: 'Insight Session',
-        color: '#f59e0b',
+        color: '#D8B774',
         highlights: [
             'AI-assisted verification and test generation',
             'Automated bug detection and coverage optimization',
@@ -317,7 +317,7 @@ export const EVENTS_DATA = [
         time: '12:10 PM – 03:30 PM',
         venue: 'Foyer, Electronics and Communication Department (A6 Building)',
         category: 'Technical Treasure Hunt',
-        color: '#ec4899',
+        color: '#E2CEAA',
         highlights: [
             'Multi-round semiconductor-themed challenges',
             'Technical aptitude and logical reasoning',
@@ -371,7 +371,7 @@ export const EVENTS_DATA = [
         time: '12:10 PM – 03:30 PM',
         venue: 'Activity Zones, Electronics and Communication Department (A6 Building)',
         category: 'Problem-Solving Challenges',
-        color: '#14b8a6',
+        color: '#6DC49E',
         highlights: [
             'Technical games and challenges',
             'Circuit debugging activities',
@@ -391,29 +391,29 @@ export const EVENTS_DATA = [
 // ─── FULL SCHEDULE WITH BREAKS ─────────────────────
 export const FULL_SCHEDULE = {
     'Day 1': [
-        { type: 'break', time: '09:15 AM – 10:30 AM', title: 'Welcome of Guests & Refreshments ☕', icon: Coffee, color: '#22c55e' },
-        { type: 'ceremony', time: '10:30 AM – 10:50 AM', title: 'Summit Inaugural Proceedings', icon: Mic, color: '#3b82f6', venue: 'Seminar Hall, First Floor, Electronics and Communication Department (A6 Building)', description: 'Official inaugural proceedings of Semiconductor Summit 2.0.' },
-        { type: 'ceremony', time: '10:50 AM – 11:30 AM', title: 'Inaugural Talk', icon: Mic, color: '#8b5cf6', venue: 'Seminar Hall, First Floor, Electronics and Communication Department (A6 Building)', description: 'The inaugural keynote talk of Semiconductor Summit 2.0.' },
+        { type: 'break', time: '09:15 AM – 10:30 AM', title: 'Welcome of Guests & Refreshments ☕', icon: Coffee, color: '#6DC49E' },
+        { type: 'ceremony', time: '10:30 AM – 10:50 AM', title: 'Summit Inaugural Proceedings', icon: Mic, color: '#D8B774', venue: 'Seminar Hall, First Floor, Electronics and Communication Department (A6 Building)', description: 'Official inaugural proceedings of Semiconductor Summit 2.0.' },
+        { type: 'ceremony', time: '10:50 AM – 11:30 AM', title: 'Inaugural Talk', icon: Mic, color: '#D8B774', venue: 'Seminar Hall, First Floor, Electronics and Communication Department (A6 Building)', description: 'The inaugural keynote talk of Semiconductor Summit 2.0.' },
         { type: 'event', eventId: 'panel-discussion' },
-        { type: 'break', time: '12:30 PM – 01:30 PM', title: 'Networking Break 🤝', icon: UtensilsCrossed, color: '#f97316' },
+        { type: 'break', time: '12:30 PM – 01:30 PM', title: 'Networking Break 🤝', icon: UtensilsCrossed, color: '#9CB0A5' },
         { type: 'event', eventId: 'rtl-gds-workshop' },
         { type: 'event', eventId: 'verilog-fpga-workshop' },
     ],
     'Day 2': [
-        { type: 'break', time: '09:00 AM – 09:30 AM', title: 'Refreshment ☕', icon: Coffee, color: '#a78bfa' },
+        { type: 'break', time: '09:00 AM – 09:30 AM', title: 'Refreshment ☕', icon: Coffee, color: '#9CB0A5' },
         { type: 'event', eventId: 'embedded-vlsi' },
-        { type: 'break', time: '11:00 AM – 12:10 PM', title: 'Networking Break 🤝', icon: UtensilsCrossed, color: '#f97316' },
+        { type: 'break', time: '11:00 AM – 12:10 PM', title: 'Networking Break 🤝', icon: UtensilsCrossed, color: '#9CB0A5' },
         { type: 'event', eventId: 'silicon-shark-tank' },
         { type: 'event', eventId: 'wafer-chip-demo' },
         { type: 'event', eventId: 'gallery-walk' },
     ],
     'Day 3': [
-        { type: 'break', time: '09:00 AM – 09:30 AM', title: 'Refreshment ☕', icon: Coffee, color: '#a78bfa' },
+        { type: 'break', time: '09:00 AM – 09:30 AM', title: 'Refreshment ☕', icon: Coffee, color: '#9CB0A5' },
         { type: 'event', eventId: 'ai-vlsi' },
-        { type: 'break', time: '11:00 AM – 12:00 Noon', title: 'Networking Break 🤝', icon: UtensilsCrossed, color: '#f97316' },
+        { type: 'break', time: '11:00 AM – 12:00 Noon', title: 'Networking Break 🤝', icon: UtensilsCrossed, color: '#9CB0A5' },
         { type: 'event', eventId: 'silicon-jackpot' },
         { type: 'event', eventId: 'tech-engagement' },
-        { type: 'ceremony', time: '03:30 PM – 04:30 PM', title: 'Awards & Closing Ceremony 🏆', icon: PartyPopper, color: '#f59e0b', venue: 'Seminar Hall, Electronics and Communication Department (A6 Building)', description: 'Closing ceremony with prize distribution, certificates and a summary of the summit.' },
+        { type: 'ceremony', time: '03:30 PM – 04:30 PM', title: 'Awards & Closing Ceremony 🏆', icon: PartyPopper, color: '#D8B774', venue: 'Seminar Hall, Electronics and Communication Department (A6 Building)', description: 'Closing ceremony with prize distribution, certificates and a summary of the summit.' },
     ],
 };
 
@@ -423,7 +423,7 @@ EVENTS_DATA.forEach(ev => { EVENTS_MAP[ev.id] = ev; });
 
 // ─── DAY INFO ──────────────────────────────────────
 export const DAYS = [
-    { id: 'Day 1', label: 'Day 1', date: 'March 17', weekday: 'Tuesday', color: '#3b82f6' },
-    { id: 'Day 2', label: 'Day 2', date: 'March 18', weekday: 'Wednesday', color: '#8b5cf6' },
-    { id: 'Day 3', label: 'Day 3', date: 'March 19', weekday: 'Thursday', color: '#ec4899' },
+    { id: 'Day 1', label: 'Day 1', date: 'March 17', weekday: 'Tuesday', color: '#6DC49E' },
+    { id: 'Day 2', label: 'Day 2', date: 'March 18', weekday: 'Wednesday', color: '#D8B774' },
+    { id: 'Day 3', label: 'Day 3', date: 'March 19', weekday: 'Thursday', color: '#A6DFC4' },
 ];

@@ -1,6 +1,5 @@
 /* ===================================
-   PAGE LOADER - SEMICONDUCTOR CHIP ANIMATION
-   Premium animated loader with IC chip visualization
+   PAGE LOADER - BOTTLE GREEN & GOLD PRECISION
    =================================== */
 
 .page-loader {
@@ -10,46 +9,47 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: #020617;
+    background: radial-gradient(ellipse at 50% 40%, rgba(24, 91, 64, 0.35) 0%, #061A12 70%);
+    background-color: #061A12;
     overflow: hidden;
-    transition: transform 0.5s cubic-bezier(0.77, 0, 0.175, 1);
+    transition: transform 0.55s cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 .page-loader.exiting {
     transform: translateY(-100%);
 }
 
-/* Grid background */
+/* Fine architectural grid */
 .loader-grid {
     position: absolute;
     inset: 0;
     background-image:
-        linear-gradient(rgba(34, 197, 94, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(34, 197, 94, 0.03) 1px, transparent 1px);
-    background-size: 50px 50px;
-    opacity: 0.5;
+        linear-gradient(rgba(247, 244, 237, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(247, 244, 237, 0.03) 1px, transparent 1px);
+    background-size: 56px 56px;
+    mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
+    -webkit-mask-image: radial-gradient(ellipse at center, black 20%, transparent 75%);
 }
 
-/* ===== ELECTRON FLOW LINES ===== */
+/* Electron flow lines — very subtle gold & emerald traces */
 .electron-flow {
     position: absolute;
     inset: 0;
-    opacity: 0.15;
+    opacity: 0.14;
     pointer-events: none;
 }
 
 .electron-line {
     position: absolute;
     height: 1px;
-    background: #22c55e;
-    animation: electron-move 3s linear infinite;
+    background: linear-gradient(90deg, transparent, #D8B774, transparent);
+    animation: electron-move 3.4s linear infinite;
 }
 
 @keyframes electron-move {
     0% {
         transform: translateX(-120%);
     }
-
     100% {
         transform: translateX(220%);
     }
@@ -60,14 +60,14 @@
     position: absolute;
     top: 2rem;
     left: 2rem;
-    border: 1px solid rgba(34, 197, 94, 0.4);
-    padding: 0.875rem 1.25rem;
-    border-radius: 10px;
-    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(247, 244, 237, 0.12);
+    padding: 0.75rem 1.15rem;
+    border-radius: 12px;
+    background: rgba(9, 32, 23, 0.75);
     backdrop-filter: blur(12px);
     opacity: 0;
-    transform: translateX(-30px);
-    transition: opacity 0.3s cubic-bezier(0.23, 1, 0.32, 1), transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    transform: translateX(-16px);
+    transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out);
 }
 
 .loader-brand.visible {
@@ -76,16 +76,17 @@
 }
 
 .brand-text {
-    font-family: 'Orbitron', 'Outfit', monospace;
-    font-size: 0.75rem;
-    color: #22c55e;
-    letter-spacing: 0.15em;
-    line-height: 1.4;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    color: var(--text-primary);
+    letter-spacing: 0.16em;
+    line-height: 1.45;
 }
 
 .brand-highlight {
-    font-size: 1rem;
+    font-size: 0.95rem;
     font-weight: 700;
+    color: var(--beige-300);
 }
 
 /* ===== EVENT BADGE (bottom-right) ===== */
@@ -93,50 +94,50 @@
     position: absolute;
     bottom: 1.5rem;
     right: 1.5rem;
-    border: 1px solid rgba(34, 197, 94, 0.4);
-    border-radius: 10px;
-    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(247, 244, 237, 0.12);
+    border-radius: 12px;
+    background: rgba(9, 32, 23, 0.75);
     backdrop-filter: blur(12px);
-    padding: 0.75rem 1rem;
-    width: 220px;
+    padding: 0.85rem 1.1rem;
+    width: 224px;
     text-align: center;
     opacity: 0;
-    transform: translateX(30px) scale(0.95);
-    transition: opacity 0.3s cubic-bezier(0.23, 1, 0.32, 1), transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+    transform: translateX(16px);
+    transition: opacity 0.3s var(--ease-out), transform 0.3s var(--ease-out);
 }
 
 .loader-event-badge.visible {
     opacity: 1;
-    transform: translateX(0) scale(1);
+    transform: translateX(0);
 }
 
 .event-date {
-    font-family: 'Orbitron', 'Outfit', monospace;
-    font-size: 1.75rem;
+    font-family: var(--font-display);
+    font-size: 1.6rem;
     font-weight: 700;
-    color: #22c55e;
+    color: var(--text-primary);
     line-height: 1;
 }
 
 .event-month {
-    font-family: 'Orbitron', 'Outfit', monospace;
-    font-size: 0.625rem;
-    letter-spacing: 0.25em;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    letter-spacing: 0.22em;
     text-transform: uppercase;
-    color: #22c55e;
-    margin-top: 0.25rem;
+    color: var(--beige-300);
+    margin-top: 0.35rem;
 }
 
 .event-divider {
     height: 1px;
-    background: rgba(34, 197, 94, 0.4);
-    margin: 0.5rem 0;
+    background: rgba(247, 244, 237, 0.1);
+    margin: 0.6rem 0;
 }
 
 .event-venue {
-    font-size: 0.5625rem;
-    letter-spacing: 0.03em;
-    color: rgba(255, 255, 255, 0.8);
+    font-size: 0.65rem;
+    letter-spacing: 0.02em;
+    color: var(--text-tertiary);
     line-height: 1.4;
 }
 
@@ -146,81 +147,53 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 2rem;
+    gap: 1.75rem;
     z-index: 2;
 }
 
 /* ===== CHIP WITH PINS ===== */
 .loader-chip {
     position: relative;
-    width: 140px;
-    height: 140px;
+    width: 132px;
+    height: 132px;
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
 .loader-chip-inner {
-    width: 80px;
-    height: 80px;
+    width: 82px;
+    height: 82px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border: 3px solid #22c55e;
-    border-radius: 12px;
-    background: rgba(2, 6, 23, 0.9);
-    animation: chip-glow 2s ease-in-out infinite;
+    border: 1.5px solid rgba(216, 183, 116, 0.55);
+    border-radius: 14px;
+    background: #082117;
+    box-shadow: 0 12px 32px rgba(2, 12, 8, 0.6), inset 0 1px 0 rgba(247, 244, 237, 0.08);
     z-index: 2;
 }
 
 .chip-progress {
-    font-family: 'Orbitron', 'Outfit', monospace;
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: #22c55e;
-    letter-spacing: 0.1em;
+    font-family: var(--font-mono);
+    font-size: 1.15rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    font-variant-numeric: tabular-nums;
 }
 
-@keyframes chip-glow {
-
-    0%,
-    100% {
-        box-shadow: 0 0 30px rgba(34, 197, 94, 0.4);
-    }
-
-    50% {
-        box-shadow: 0 0 60px rgba(34, 197, 94, 0.8), 0 0 100px rgba(34, 197, 94, 0.3);
-    }
-}
-
-/* Chip rings */
+/* Subtle concentric architectural rings */
 .chip-ring {
     position: absolute;
     inset: 10px;
-    border: 2px solid rgba(34, 197, 94, 0.25);
-    border-radius: 16px;
-    animation: ring-pulse 2s ease-in-out infinite;
+    border: 1px solid rgba(247, 244, 237, 0.12);
+    border-radius: 18px;
 }
 
 .chip-ring-2 {
     inset: 0;
-    border-radius: 20px;
-    animation-delay: 0.3s;
-    border-color: rgba(34, 197, 94, 0.12);
-}
-
-@keyframes ring-pulse {
-
-    0%,
-    100% {
-        opacity: 0.3;
-        transform: scale(1);
-    }
-
-    50% {
-        opacity: 0.7;
-        transform: scale(1.05);
-    }
+    border-radius: 22px;
+    border-color: rgba(216, 183, 116, 0.12);
 }
 
 /* Chip pins - horizontal rows */
@@ -242,11 +215,11 @@
 }
 
 .chip-pins-row .chip-pin {
-    width: 4px;
-    height: 18px;
-    background: #22c55e;
+    width: 3px;
+    height: 16px;
+    background: rgba(216, 183, 116, 0.45);
     border-radius: 1px;
-    animation: pin-glow 0.6s ease-in-out infinite alternate;
+    animation: pin-glow 0.7s ease-in-out infinite alternate;
 }
 
 /* Chip pins - vertical columns */
@@ -269,42 +242,38 @@
 }
 
 .chip-pins-col .chip-pin {
-    width: 18px;
-    height: 4px;
-    background: #22c55e;
+    width: 16px;
+    height: 3px;
+    background: rgba(216, 183, 116, 0.45);
     border-radius: 1px;
-    animation: pin-glow 0.6s ease-in-out infinite alternate;
+    animation: pin-glow 0.7s ease-in-out infinite alternate;
 }
 
 @keyframes pin-glow {
     from {
-        background: #15803d;
-        box-shadow: none;
+        background: rgba(109, 196, 158, 0.25);
     }
-
     to {
-        background: #4ade80;
-        box-shadow: 0 0 8px rgba(34, 197, 94, 0.6);
+        background: #D8B774;
     }
 }
 
 /* ===== BOOT STEP TEXT ===== */
 .loader-boot-text {
-    font-family: 'Orbitron', 'Outfit', monospace;
-    font-size: 0.8125rem;
-    color: #22c55e;
-    letter-spacing: 0.3em;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    letter-spacing: 0.22em;
     text-transform: uppercase;
     text-align: center;
-    animation: boot-fade 0.4s ease-out;
+    animation: boot-fade 0.3s var(--ease-out);
 }
 
 @keyframes boot-fade {
     from {
         opacity: 0;
-        transform: translateY(8px);
+        transform: translateY(6px);
     }
-
     to {
         opacity: 1;
         transform: translateY(0);
@@ -313,20 +282,19 @@
 
 /* ===== PROGRESS BAR ===== */
 .loader-progress {
-    width: 260px;
-    height: 4px;
-    background: rgba(34, 197, 94, 0.15);
+    width: 240px;
+    height: 3px;
+    background: rgba(247, 244, 237, 0.1);
     border-radius: 2px;
     overflow: hidden;
 }
 
 .loader-progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, #10b981, #00ff88);
+    background: linear-gradient(90deg, #3AA176, #D8B774);
     border-radius: 2px;
     transform-origin: left;
     transition: transform 0.08s ease-out;
-    box-shadow: 0 0 10px rgba(0, 255, 136, 0.5);
 }
 
 /* ===== RESPONSIVE ===== */
@@ -334,7 +302,7 @@
     .loader-brand {
         top: 1rem;
         left: 1rem;
-        padding: 0.625rem 0.875rem;
+        padding: 0.6rem 0.85rem;
     }
 
     .brand-text {
@@ -348,8 +316,8 @@
     .loader-event-badge {
         bottom: 1rem;
         right: 1rem;
-        width: 180px;
-        padding: 0.5rem 0.75rem;
+        width: 185px;
+        padding: 0.55rem 0.75rem;
     }
 
     .event-date {
@@ -361,9 +329,9 @@
         height: 110px;
     }
 
-    .chip-inner {
-        width: 60px;
-        height: 60px;
+    .loader-chip-inner {
+        width: 66px;
+        height: 66px;
     }
 
     .chip-progress {
@@ -372,7 +340,7 @@
 
     .loader-boot-text {
         font-size: 0.6875rem;
-        letter-spacing: 0.2em;
+        letter-spacing: 0.16em;
     }
 
     .loader-progress {

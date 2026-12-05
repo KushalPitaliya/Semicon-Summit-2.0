@@ -23,9 +23,9 @@
    so they never fight the per-frame position transform above. */
 .chip-cursor-inner {
     position: absolute;
-    width: 26px;
-    height: 26px;
-    margin: -13px 0 0 -13px;
+    width: 32px;
+    height: 32px;
+    margin: -16px 0 0 -16px;
     transition: scale 160ms var(--ease-out);
 }
 

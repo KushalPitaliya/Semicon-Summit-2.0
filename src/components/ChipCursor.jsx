@@ -1,9 +1,23 @@
 import { useEffect, useRef } from 'react';
 import './ChipCursor.css';
 
-// Pins per side: [position along the edge, length]. Outer pins are short,
-// inner pins long, each ending in a round pad — like a classic IC icon.
-const PINS = [[14.4, 4.2], [18.1, 7.2], [21.9, 7.2], [25.6, 4.2]];
+// A QFP-style package: an outlined body with notched corners, a solid die
+// inside, and six leads per side. Each lead has a wide shoulder at the body
+// and a narrow tip. Coordinates are in a 40×40 box centred on 20,20.
+const LEADS = [12, 15.2, 18.4, 21.6, 24.8, 28];
+const BODY = 9; // body edge (from 9 to 31)
+const NOTCH = 2.4; // radius of the concave corner notches
+const B0 = BODY;
+const B1 = 40 - BODY;
+
+// Body outline with concave quarter-circle notches at each corner
+const BODY_PATH = [
+    `M ${B0 + NOTCH} ${B0}`,
+    `H ${B1 - NOTCH} A ${NOTCH} ${NOTCH} 0 0 0 ${B1} ${B0 + NOTCH}`,
+    `V ${B1 - NOTCH} A ${NOTCH} ${NOTCH} 0 0 0 ${B1 - NOTCH} ${B1}`,
+    `H ${B0 + NOTCH} A ${NOTCH} ${NOTCH} 0 0 0 ${B0} ${B1 - NOTCH}`,
+    `V ${B0 + NOTCH} A ${NOTCH} ${NOTCH} 0 0 0 ${B0 + NOTCH} ${B0} Z`,
+].join(' ');
 
 const ChipShape = () => (
     <svg className="chip-cursor-svg" viewBox="0 0 40 40" aria-hidden="true">
@@ -14,18 +28,21 @@ const ChipShape = () => (
                 <stop offset="1" stopColor="#B8955A" />
             </linearGradient>
         </defs>
-        <g fill="url(#chip-cursor-gold)" stroke="url(#chip-cursor-gold)">
+        <g fill="url(#chip-cursor-gold)">
             {[0, 90, 180, 270].map((angle) => (
                 <g key={angle} transform={`rotate(${angle} 20 20)`}>
-                    {PINS.map(([x, len]) => (
+                    {LEADS.map((x) => (
                         <g key={x}>
-                            <line x1={x} y1="11" x2={x} y2={11 - len} strokeWidth="1.3" strokeLinecap="round" />
-                            <circle cx={x} cy={11 - len} r="1.35" stroke="none" />
+                            {/* shoulder */}
+                            <rect x={x - 0.8} y={BODY - 2.6} width="1.6" height="2.8" />
+                            {/* tip */}
+                            <rect x={x - 0.42} y={BODY - 5.6} width="0.84" height="3.2" />
                         </g>
                     ))}
                 </g>
             ))}
-            <rect x="11" y="11" width="18" height="18" rx="4.5" stroke="none" />
+            <path d={BODY_PATH} fill="none" stroke="url(#chip-cursor-gold)" strokeWidth="1.5" strokeLinejoin="round" />
+            <rect x="13" y="13" width="14" height="14" rx="2" />
         </g>
     </svg>
 );

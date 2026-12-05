@@ -40,6 +40,7 @@ const ImageViewer = ({ src, alt, onClose }) => {
     return (
         <div
             className="image-viewer-overlay"
+            data-lenis-prevent
             ref={overlayRef}
             onClick={(e) => e.target === overlayRef.current && onClose()}
         >
@@ -89,7 +90,7 @@ const EventModal = ({ event, onClose }) => {
 
     return (
         <>
-            <div className="ev-modal-overlay" ref={overlayRef} onClick={handleOverlayClick}>
+            <div className="ev-modal-overlay" ref={overlayRef} onClick={handleOverlayClick} data-lenis-prevent>
                 <div className="ev-modal" role="dialog" aria-modal="true" aria-label={event.name}>
                     {/* Close */}
                     <button className="ev-modal-close" onClick={onClose} aria-label="Close">
@@ -288,7 +289,7 @@ const CeremonyModal = ({ item, onClose }) => {
     const IconComp = item.icon || Mic;
 
     return (
-        <div className="ev-modal-overlay" ref={overlayRef} onClick={(e) => e.target === overlayRef.current && onClose()}>
+        <div className="ev-modal-overlay" ref={overlayRef} onClick={(e) => e.target === overlayRef.current && onClose()} data-lenis-prevent>
             <div className="ev-modal ev-modal-compact" role="dialog" aria-modal="true" aria-label={item.title}>
                 <button className="ev-modal-close" onClick={onClose} aria-label="Close">
                     <X size={22} />

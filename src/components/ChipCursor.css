@@ -1,0 +1,80 @@
+/* Champagne-gold chip cursor (see ChipCursor.jsx) */
+
+.chip-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 2147483647;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 160ms var(--ease-out);
+    will-change: transform;
+}
+
+.chip-cursor.is-visible {
+    opacity: 1;
+}
+
+.chip-cursor.is-hidden {
+    opacity: 0;
+}
+
+/* Centered on the pointer; hover and press scale this layer only,
+   so they never fight the per-frame position transform above. */
+.chip-cursor-inner {
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    margin: -13px 0 0 -13px;
+    transition: scale 160ms var(--ease-out);
+}
+
+.chip-cursor.is-hover .chip-cursor-inner {
+    scale: 1.25;
+}
+
+.chip-cursor.is-pressed .chip-cursor-inner {
+    scale: 0.88;
+    transition-duration: 100ms;
+}
+
+.chip-cursor-svg {
+    position: relative;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    /* Thin dark edge keeps the gold legible on cream surfaces */
+    filter: drop-shadow(0 0 0.6px rgba(6, 26, 18, 0.9));
+    animation: chip-cursor-blink 1.8s ease-in-out infinite;
+}
+
+.chip-cursor-glow {
+    position: absolute;
+    inset: -7px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232, 204, 140, 0.55) 0%, rgba(216, 183, 116, 0.18) 45%, transparent 70%);
+    animation: chip-cursor-glow 1.8s ease-in-out infinite;
+}
+
+.chip-cursor.is-hover .chip-cursor-glow {
+    background: radial-gradient(circle, rgba(246, 230, 188, 0.7) 0%, rgba(216, 183, 116, 0.25) 45%, transparent 70%);
+}
+
+/* A light breathing blink in the cursor's own gold — never a hard on/off */
+@keyframes chip-cursor-blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.62; }
+}
+
+@keyframes chip-cursor-glow {
+    0%, 100% { opacity: 0.9; }
+    50% { opacity: 0.25; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .chip-cursor-svg,
+    .chip-cursor-glow {
+        animation: none;
+    }
+}

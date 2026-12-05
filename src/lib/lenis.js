@@ -15,6 +15,13 @@ export function initLenis() {
         easing: (t) => 1 - Math.pow(1 - t, 4),
         smoothWheel: true,
         anchors: { offset: -100 },
+        // Popups (event details, lightboxes, dashboard modals) scroll on their own.
+        // Lenis pauses while a popup is open and would otherwise swallow the wheel,
+        // leaving long details cut off with no way to scroll.
+        prevent: (node) => !!node.closest?.(
+            '[role="dialog"], [aria-modal="true"], .ev-modal-overlay, .modal-overlay, '
+            + '.image-viewer-overlay, .lightbox-overlay, .gallery-lightbox',
+        ),
     });
 
     const raf = (time) => {

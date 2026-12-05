@@ -46,7 +46,7 @@
     overflow: visible;
     /* Thin dark edge keeps the gold legible on cream surfaces */
     filter: drop-shadow(0 0 0.6px rgba(6, 26, 18, 0.9));
-    animation: chip-cursor-blink 1.8s ease-in-out infinite;
+    animation: chip-cursor-blink 1s ease-in-out infinite;
 }
 
 .chip-cursor-glow {
@@ -54,7 +54,7 @@
     inset: -7px;
     border-radius: 50%;
     background: radial-gradient(circle, rgba(232, 204, 140, 0.55) 0%, rgba(216, 183, 116, 0.18) 45%, transparent 70%);
-    animation: chip-cursor-glow 1.8s ease-in-out infinite;
+    animation: chip-cursor-glow 1s ease-in-out infinite;
 }
 
 .chip-cursor.is-hover .chip-cursor-glow {
@@ -64,12 +64,12 @@
 /* A light breathing blink in the cursor's own gold — never a hard on/off */
 @keyframes chip-cursor-blink {
     0%, 100% { opacity: 1; }
-    50% { opacity: 0.62; }
+    50% { opacity: 0.5; }
 }
 
 @keyframes chip-cursor-glow {
-    0%, 100% { opacity: 0.9; }
-    50% { opacity: 0.25; }
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.15; }
 }
 
 @media (prefers-reduced-motion: reduce) {

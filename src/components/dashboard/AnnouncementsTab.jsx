@@ -95,7 +95,7 @@ const AnnouncementsTab = ({
                         onChange={(e) => setNewAnnouncement(prev => ({ ...prev, sendEmail: e.target.checked }))}
                         style={{ width: 16, height: 16, accentColor: '#00e5ff' }}
                     />
-                    <label htmlFor="sendEmail" style={{ margin: 0, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
+                    <label htmlFor="sendEmail" style={{ margin: 0, cursor: 'var(--cursor-chip-hover)', display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
                         <Mail size={15} />
                         <span>Send email notification to participants now</span>
                     </label>
@@ -151,7 +151,7 @@ const AnnouncementsTab = ({
                                             </span>
                                             <button
                                                 className="delete-btn"
-                                                style={{ marginLeft: '0.5rem', background: 'none', border: 'none', cursor: 'pointer', color: '#94a3b8' }}
+                                                style={{ marginLeft: '0.5rem', background: 'none', border: 'none', cursor: 'var(--cursor-chip-hover)', color: '#94a3b8' }}
                                                 onClick={() => startEdit(announcement)}
                                                 title="Edit announcement"
                                             >

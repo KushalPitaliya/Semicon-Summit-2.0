@@ -108,8 +108,10 @@
     transition: opacity 0.25s var(--ease-out), transform 0.25s var(--ease-out);
 }
 
-.hero-university-logo img:hover {
-    opacity: 0.94;
+@media (hover: hover) and (pointer: fine) {
+ .hero-university-logo img:hover {
+     opacity: 0.94;
+ }
 }
 
 .hero-logo-img {
@@ -454,22 +456,30 @@
     background: linear-gradient(90deg, transparent, rgba(109, 196, 158, 0.45), transparent);
 }
 
-.featured-event-card:hover {
-    transform: translateY(-3px);
-    background: rgba(12, 40, 29, 0.92);
-    box-shadow: var(--shadow-inset-top), var(--shadow-lg);
+@media (hover: hover) and (pointer: fine) {
+ .featured-event-card:hover {
+     transform: translateY(-3px);
+     background: rgba(12, 40, 29, 0.92);
+     box-shadow: var(--shadow-inset-top), var(--shadow-lg);
+ }
 }
 
-.featured-event-card--shark:hover {
-    border-color: var(--beige-border);
+@media (hover: hover) and (pointer: fine) {
+ .featured-event-card--shark:hover {
+     border-color: var(--beige-border);
+ }
 }
 
-.featured-event-card--gallery:hover {
-    border-color: var(--border-emerald);
+@media (hover: hover) and (pointer: fine) {
+ .featured-event-card--gallery:hover {
+     border-color: var(--border-emerald);
+ }
 }
 
-.featured-event-card:hover::before {
-    opacity: 1;
+@media (hover: hover) and (pointer: fine) {
+ .featured-event-card:hover::before {
+     opacity: 1;
+ }
 }
 
 .fec-header {
@@ -595,14 +605,16 @@
     color: var(--text-primary);
     background: rgba(11, 42, 30, 0.5);
     text-decoration: none;
-    transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.15s var(--ease-out);
-    cursor: pointer;
+    transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.15s var(--ease-out), scale var(--duration-press) var(--ease-out);
+    cursor: var(--cursor-chip-hover);
 }
 
-.fec-btn-outline:hover {
-    border-color: var(--beige-border);
-    color: var(--text-primary);
-    background: rgba(17, 64, 45, 0.75);
+@media (hover: hover) and (pointer: fine) {
+ .fec-btn-outline:hover {
+     border-color: var(--beige-border);
+     color: var(--text-primary);
+     background: rgba(17, 64, 45, 0.75);
+ }
 }
 
 .fec-btn-primary {
@@ -619,9 +631,11 @@
     transition: transform 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
 }
 
-.fec-btn-primary:hover {
-    background: var(--surface-cream-hover);
-    transform: translateY(-1px);
+@media (hover: hover) and (pointer: fine) {
+ .fec-btn-primary:hover {
+     background: var(--surface-cream-hover);
+     transform: translateY(-1px);
+ }
 }
 
 /* ====== ABOUT SUMMIT SECTION ====== */
@@ -681,11 +695,13 @@
     transition: transform 0.22s var(--ease-out), border-color 0.22s var(--ease-out), background-color 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out);
 }
 
-.about-feature-card:hover {
-    border-color: var(--border-default);
-    background: rgba(12, 40, 29, 0.9);
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-inset-top), var(--shadow-md);
+@media (hover: hover) and (pointer: fine) {
+ .about-feature-card:hover {
+     border-color: var(--border-default);
+     background: rgba(12, 40, 29, 0.9);
+     transform: translateY(-2px);
+     box-shadow: var(--shadow-inset-top), var(--shadow-md);
+ }
 }
 
 .about-feature-icon {
@@ -741,7 +757,7 @@
     color: var(--beige-300);
     text-transform: uppercase;
     letter-spacing: 0.14em;
-    cursor: default;
+    cursor: var(--cursor-chip);
     user-select: none;
 }
 
@@ -794,11 +810,13 @@
     transition: transform 0.22s var(--ease-out), border-color 0.22s var(--ease-out), background-color 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out);
 }
 
-.vision-card:hover {
-    transform: translateY(-2px);
-    border-color: var(--border-default);
-    background: rgba(12, 40, 29, 0.9);
-    box-shadow: var(--shadow-inset-top), var(--shadow-md);
+@media (hover: hover) and (pointer: fine) {
+ .vision-card:hover {
+     transform: translateY(-2px);
+     border-color: var(--border-default);
+     background: rgba(12, 40, 29, 0.9);
+     box-shadow: var(--shadow-inset-top), var(--shadow-md);
+ }
 }
 
 .vision-icon {
@@ -863,11 +881,13 @@
     min-height: 196px;
 }
 
-.partner-card:hover {
-    border-color: var(--beige-border);
-    background: rgba(12, 40, 29, 0.92);
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-inset-top), var(--shadow-lg);
+@media (hover: hover) and (pointer: fine) {
+ .partner-card:hover {
+     border-color: var(--beige-border);
+     background: rgba(12, 40, 29, 0.92);
+     transform: translateY(-3px);
+     box-shadow: var(--shadow-inset-top), var(--shadow-lg);
+ }
 }
 
 .partner-logo {
@@ -890,8 +910,10 @@
     transition: transform 0.25s var(--ease-out), opacity 0.25s var(--ease-out);
 }
 
-.partner-card:hover .partner-logo img {
-    transform: scale(1.03);
+@media (hover: hover) and (pointer: fine) {
+ .partner-card:hover .partner-logo img {
+     transform: scale(1.03);
+ }
 }
 
 .partner-name {
@@ -906,8 +928,10 @@
     transition: color 0.2s var(--ease-out);
 }
 
-.partner-card:hover .partner-name {
-    color: var(--beige-200);
+@media (hover: hover) and (pointer: fine) {
+ .partner-card:hover .partner-name {
+     color: var(--beige-200);
+ }
 }
 
 /* ====== LOCATION SECTION ====== */
@@ -1136,7 +1160,9 @@
         background: var(--bg-card-solid);
     }
 
-    .about-feature-card:hover {
-        transform: none;
+    @media (hover: hover) and (pointer: fine) {
+     .about-feature-card:hover {
+         transform: none;
+     }
     }
 }

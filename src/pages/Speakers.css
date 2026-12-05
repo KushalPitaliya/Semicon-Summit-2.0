@@ -224,10 +224,12 @@
     --theme-hex: #A6DFC4;
 }
 
-.speaker-profile-card:hover {
-    transform: translateY(-3px);
-    border-color: rgba(var(--theme-color), 0.42);
-    box-shadow: var(--shadow-inset-top), var(--shadow-lg);
+@media (hover: hover) and (pointer: fine) {
+    .speaker-profile-card:hover {
+        transform: translateY(-3px);
+        border-color: rgba(var(--theme-color), 0.42);
+        box-shadow: var(--shadow-inset-top), var(--shadow-lg);
+    }
 }
 
 .speaker-profile-photo-wrap {
@@ -247,8 +249,10 @@
     transition: transform 0.4s var(--ease-out);
 }
 
-.speaker-profile-card:hover .speaker-profile-photo {
-    transform: scale(1.03);
+@media (hover: hover) and (pointer: fine) {
+    .speaker-profile-card:hover .speaker-profile-photo {
+        transform: scale(1.03);
+    }
 }
 
 .speaker-profile-glow {
@@ -376,8 +380,10 @@
     transition: transform 0.4s var(--ease-out);
 }
 
-.expert-photo-wrap:hover .expert-photo {
-    transform: scale(1.03);
+@media (hover: hover) and (pointer: fine) {
+    .expert-photo-wrap:hover .expert-photo {
+        transform: scale(1.03);
+    }
 }
 
 .expert-photo-ring {
@@ -474,9 +480,9 @@
     border-radius: 10px;
     font-size: 0.85rem;
     font-weight: 600;
-    cursor: pointer;
+    cursor: var(--cursor-chip-hover);
     text-decoration: none;
-    transition: transform 0.15s var(--ease-out), background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+    transition: transform 0.15s var(--ease-out), background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), scale var(--duration-press) var(--ease-out);
     border: 1px solid transparent;
 }
 
@@ -486,10 +492,12 @@
     color: var(--text-primary);
 }
 
-.expert-btn-linkedin:hover {
-    background: rgba(17, 64, 45, 0.9);
-    border-color: var(--beige-border);
-    transform: translateY(-1px);
+@media (hover: hover) and (pointer: fine) {
+    .expert-btn-linkedin:hover {
+        background: rgba(17, 64, 45, 0.9);
+        border-color: var(--beige-border);
+        transform: translateY(-1px);
+    }
 }
 
 .expert-btn-email {
@@ -498,9 +506,11 @@
     color: var(--beige-100);
 }
 
-.expert-btn-email:hover {
-    background: rgba(216, 183, 116, 0.16);
-    transform: translateY(-1px);
+@media (hover: hover) and (pointer: fine) {
+    .expert-btn-email:hover {
+        background: rgba(216, 183, 116, 0.16);
+        transform: translateY(-1px);
+    }
 }
 
 .keynote-outline {

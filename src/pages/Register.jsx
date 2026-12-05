@@ -264,7 +264,7 @@ const _RegisterFormUnused = () => {
                                     });
                                 }}
                                 title="Copy password"
-                                style={{ background: 'none', border: '1px solid rgba(34,197,94,0.4)', borderRadius: '6px', cursor: 'pointer', padding: '4px 8px', color: copiedPwd ? '#22c55e' : 'rgba(148,163,184,0.8)', display: 'inline-flex', alignItems: 'center', gap: 4, flexShrink: 0 }}
+                                style={{ background: 'none', border: '1px solid rgba(34,197,94,0.4)', borderRadius: '6px', cursor: 'var(--cursor-chip-hover)', padding: '4px 8px', color: copiedPwd ? '#22c55e' : 'rgba(148,163,184,0.8)', display: 'inline-flex', alignItems: 'center', gap: 4, flexShrink: 0 }}
                             >
                                 {copiedPwd ? <CheckIcon size={15} /> : <Copy size={15} />}
                                 {copiedPwd ? 'Copied' : 'Copy'}

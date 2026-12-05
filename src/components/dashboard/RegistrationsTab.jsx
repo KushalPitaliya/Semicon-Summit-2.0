@@ -79,7 +79,7 @@ const RegistrationsTab = ({
                                     color: '#a5b4fc',
                                     fontSize: '0.78rem',
                                     fontWeight: 600,
-                                    cursor: resendingId === p.id ? 'not-allowed' : 'pointer',
+                                    cursor: resendingId === p.id ? 'not-allowed' : 'var(--cursor-chip-hover)',
                                     opacity: resendingId === p.id ? 0.6 : 1,
                                 }}
                             >
@@ -164,7 +164,7 @@ const RegistrationsTab = ({
                             color: '#93c5fd',
                             borderRadius: '8px',
                             padding: '8px 14px',
-                            cursor: 'pointer',
+                            cursor: 'var(--cursor-chip-hover)',
                             fontSize: '0.85rem',
                             display: 'flex',
                             alignItems: 'center',
@@ -187,7 +187,7 @@ const RegistrationsTab = ({
                             color: '#22c55e',
                             borderRadius: '8px',
                             padding: '8px 14px',
-                            cursor: 'pointer',
+                            cursor: 'var(--cursor-chip-hover)',
                             fontSize: '0.85rem',
                             display: 'flex',
                             alignItems: 'center',

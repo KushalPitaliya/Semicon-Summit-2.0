@@ -8,6 +8,8 @@ const ParticleField = ({ count = 40 }) => {
         if (!canvas) return;
 
         const isMobile = window.matchMedia('(max-width: 768px)').matches;
+        // With reduced motion, draw one still frame instead of animating
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
         const particleCount = isMobile ? Math.min(count, 10) : Math.min(count, 32);
         const dpr = Math.min(window.devicePixelRatio || 1, 2);
 
@@ -24,7 +26,10 @@ const ParticleField = ({ count = 40 }) => {
         };
         resize();
 
-        const onResize = () => resize();
+        const onResize = () => {
+            resize();
+            if (reduceMotion) draw(0);
+        };
         window.addEventListener('resize', onResize, { passive: true });
 
         // Calm, refined particles: soft emerald-sage with occasional warm beige-gold glints
@@ -47,7 +52,7 @@ const ParticleField = ({ count = 40 }) => {
         const CONNECTION_DIST = isMobile ? 0 : 110;
 
         const draw = (time) => {
-            if (!isVisible) {
+            if (!isVisible && !reduceMotion) {
                 animationId = requestAnimationFrame(draw);
                 return;
             }
@@ -58,8 +63,10 @@ const ParticleField = ({ count = 40 }) => {
 
             for (let i = 0; i < particles.length; i++) {
                 const p = particles[i];
-                p.x += p.vx;
-                p.y += p.vy;
+                if (!reduceMotion) {
+                    p.x += p.vx;
+                    p.y += p.vy;
+                }
                 if (p.x < 0) p.x = w;
                 if (p.x > w) p.x = 0;
                 if (p.y < 0) p.y = h;
@@ -91,7 +98,7 @@ const ParticleField = ({ count = 40 }) => {
                 }
             }
 
-            animationId = requestAnimationFrame(draw);
+            if (!reduceMotion) animationId = requestAnimationFrame(draw);
         };
 
         const observer = new IntersectionObserver(

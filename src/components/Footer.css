@@ -108,11 +108,13 @@
     transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
 }
 
-.social-link:hover {
-    background: var(--surface-cream);
-    border-color: var(--surface-cream);
-    color: var(--text-on-cream);
-    transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+    .social-link:hover {
+        background: var(--surface-cream);
+        border-color: var(--surface-cream);
+        color: var(--text-on-cream);
+        transform: translateY(-2px);
+    }
 }
 
 .footer-section {
@@ -143,8 +145,10 @@
     transition: color var(--transition-fast);
 }
 
-.footer-links a:hover {
-    color: var(--beige-200);
+@media (hover: hover) and (pointer: fine) {
+    .footer-links a:hover {
+        color: var(--beige-200);
+    }
 }
 
 .footer-contact {
@@ -168,8 +172,10 @@
     margin-top: 3px;
 }
 
-.footer-contact a:hover {
-    color: var(--text-primary);
+@media (hover: hover) and (pointer: fine) {
+    .footer-contact a:hover {
+        color: var(--text-primary);
+    }
 }
 
 .footer-bottom {
@@ -200,8 +206,10 @@
     transition: color var(--transition-fast);
 }
 
-.footer-bottom-links a:hover {
-    color: var(--beige-200);
+@media (hover: hover) and (pointer: fine) {
+    .footer-bottom-links a:hover {
+        color: var(--beige-200);
+    }
 }
 
 @media (max-width: 768px) {

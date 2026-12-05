@@ -362,7 +362,7 @@ const ParticipantDashboard = () => {
                                         const isOpen = expandedEvent === index
                                         const details = EVENT_DETAILS[event.key]
                                         return (
-                                            <div key={index} className="event-item card" style={{ flexDirection: 'column', alignItems: 'stretch', cursor: details ? 'pointer' : 'default', padding: 0, overflow: 'hidden' }}>
+                                            <div key={index} className="event-item card" style={{ flexDirection: 'column', alignItems: 'stretch', cursor: details ? 'var(--cursor-chip-hover)' : 'var(--cursor-chip)', padding: 0, overflow: 'hidden' }}>
                                                 {/* Header row — always visible */}
                                                 <div
                                                     onClick={() => details && setExpandedEvent(isOpen ? null : index)}
@@ -485,7 +485,7 @@ const ParticipantDashboard = () => {
                                                     onChange={e => setEventDraft(prev => ({ ...prev, [ev.key]: e.target.checked }))}
                                                     style={{ width: 16, height: 16, accentColor: '#00e5ff', flexShrink: 0 }}
                                                 />
-                                                <label htmlFor={`ev-${ev.key}`} style={{ flex: 1, cursor: enrolled || restricted ? 'default' : 'pointer', margin: 0 }}>
+                                                <label htmlFor={`ev-${ev.key}`} style={{ flex: 1, cursor: enrolled || restricted ? 'var(--cursor-chip)' : 'var(--cursor-chip-hover)', margin: 0 }}>
                                                     <span style={{ fontWeight: 500, color: enrolled ? '#22c55e' : 'inherit' }}>{ev.label}</span>
                                                     <span style={{ display: 'block', fontSize: '0.75rem', color: 'rgba(148,163,184,0.65)' }}>{ev.day}</span>
                                                 </label>
@@ -518,7 +518,7 @@ const ParticipantDashboard = () => {
                                                             { value: 'rtl-gds', label: 'RTL & Self-Checking Testbench Workshop' },
                                                             { value: 'fpga', label: 'FPGA Interfacing Workshop' },
                                                         ].map(opt => (
-                                                            <label key={opt.value} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontSize: '0.875rem' }}>
+                                                            <label key={opt.value} style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'var(--cursor-chip-hover)', fontSize: '0.875rem' }}>
                                                                 <input
                                                                     type="radio"
                                                                     name="day1WorkshopDraft"
@@ -530,7 +530,7 @@ const ParticipantDashboard = () => {
                                                                 {opt.label}
                                                             </label>
                                                         ))}
-                                                        <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'pointer', fontSize: '0.875rem', color: 'rgba(148,163,184,0.65)' }}>
+                                                        <label style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', cursor: 'var(--cursor-chip-hover)', fontSize: '0.875rem', color: 'rgba(148,163,184,0.65)' }}>
                                                             <input
                                                                 type="radio"
                                                                 name="day1WorkshopDraft"

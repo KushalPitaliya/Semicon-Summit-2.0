@@ -274,8 +274,10 @@ a {
   transition: color var(--transition-fast);
 }
 
-a:hover {
-  color: var(--beige-200);
+@media (hover: hover) and (pointer: fine) {
+  a:hover {
+    color: var(--beige-200);
+  }
 }
 
 /* Selection */
@@ -308,17 +310,44 @@ a:hover {
   text-decoration: none;
   position: relative;
   overflow: hidden;
-  cursor: pointer;
+  cursor: var(--cursor-chip-hover);
   user-select: none;
   transition: transform var(--duration-press) var(--ease-out),
     box-shadow var(--duration-normal) var(--ease-out),
     background-color var(--duration-normal) var(--ease-out),
     border-color var(--duration-normal) var(--ease-out),
-    color var(--duration-normal) var(--ease-out);
+    color var(--duration-normal) var(--ease-out),
+    scale var(--duration-press) var(--ease-out);
 }
 
-.btn:active {
-  transform: scale(0.975);
+/* ===================================
+   PRESS FEEDBACK
+   Uses the independent `scale` property so it stacks on top of any
+   transform an element already has (hover lifts, centering) instead
+   of replacing it. Large surfaces press less than small controls.
+   =================================== */
+
+:where(button, [role="button"], .btn, .team-tab, .nav-item, .logout-btn, .upload-zone,
+  .sidebar-mobile-toggle, .btn-icon, .filter-tab, .ev-btn-view-full, .ev-modal-close-btn,
+  .ev-btn-outline, .gallery-day-pill, .glb-btn, .fec-btn-outline, .nf-btn, .file-upload-label,
+  .option-card, .rules-checkbox, .day-tab, .ev-modal-close, .image-viewer-close, .expert-btn,
+  .transport-toggle, .contact-chip, .mobile-menu-btn, .lightbox-close, .modal-close,
+  .delete-btn, .password-toggle) {
+  transition: scale var(--duration-press) var(--ease-out);
+}
+
+:where(button, [role="button"], .btn, .team-tab, .nav-item, .logout-btn, .upload-zone,
+  .sidebar-mobile-toggle, .btn-icon, .filter-tab, .ev-btn-view-full, .ev-modal-close-btn,
+  .ev-btn-outline, .gallery-day-pill, .glb-btn, .fec-btn-outline, .nf-btn, .file-upload-label,
+  .option-card, .rules-checkbox, .day-tab, .ev-modal-close, .image-viewer-close, .expert-btn,
+  .transport-toggle, .contact-chip, .mobile-menu-btn, .lightbox-close, .modal-close,
+  .delete-btn, .password-toggle):not(:disabled):active {
+  scale: 0.97;
+}
+
+:where(.ev-card-modern, .option-card-lg, .schedule-item, .schedule-ceremony, .gallery-item,
+  .about-glimpse-card, .event-card, .featured-event-card):active {
+  scale: 0.99;
 }
 
 /* Primary Button: Crisp Off-White Cream on Bottle Green */
@@ -445,8 +474,10 @@ a:hover {
   background: var(--bg-elevated);
 }
 
-.input:hover:not(:focus) {
-  border-color: var(--border-default);
+@media (hover: hover) and (pointer: fine) {
+  .input:hover:not(:focus) {
+    border-color: var(--border-default);
+  }
 }
 
 .label {
@@ -512,8 +543,10 @@ a:hover {
   border-radius: var(--radius-full);
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: var(--emerald-500);
+@media (hover: hover) and (pointer: fine) {
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--emerald-500);
+  }
 }
 
 /* ===================================
@@ -672,8 +705,8 @@ a:hover {
 
 .section {
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+  transform: translateY(8px);
+  transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out);
 }
 
 .section.visible {
@@ -687,8 +720,8 @@ a:hover {
 
 .reveal {
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+  transform: translateY(8px);
+  transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out);
 }
 
 .reveal.revealed {
@@ -705,8 +738,8 @@ a:hover {
 
 .reveal-left {
   opacity: 0;
-  transform: translateX(-14px);
-  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+  transform: translateX(-8px);
+  transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out);
 }
 
 .reveal-left.revealed {
@@ -716,8 +749,8 @@ a:hover {
 
 .reveal-scale {
   opacity: 0;
-  transform: scale(0.97);
-  transition: opacity 0.5s var(--ease-out), transform 0.5s var(--ease-out);
+  transform: scale(0.98);
+  transition: opacity 0.4s var(--ease-out), transform 0.4s var(--ease-out);
 }
 
 .reveal-scale.revealed {
@@ -819,9 +852,11 @@ a:hover {
     padding: 1.25rem;
   }
 
-  .card:hover {
-    transform: none;
-    box-shadow: var(--shadow-inset-top), var(--shadow-md);
+  @media (hover: hover) and (pointer: fine) {
+    .card:hover {
+      transform: none;
+      box-shadow: var(--shadow-inset-top), var(--shadow-md);
+    }
   }
 
   .hero-glow {
@@ -848,9 +883,11 @@ a:hover {
     scroll-behavior: auto !important;
   }
 
+  .section,
   .reveal,
   .reveal-left,
-  .reveal-scale {
+  .reveal-scale,
+  .hero-animate {
     opacity: 1;
     transform: none;
   }

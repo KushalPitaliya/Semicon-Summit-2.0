@@ -238,13 +238,13 @@ const CoordinatorDashboard = () => {
                         <span style={{ display: 'flex', gap: '0.5rem' }}>
                             <button
                                 onClick={() => handleDelete(confirmDelete.type, confirmDelete.id)}
-                                style={{ padding: '0.3rem 1rem', background: '#ef4444', color: '#fff', border: 'none', borderRadius: '6px', cursor: 'pointer', fontWeight: 600 }}
+                                style={{ padding: '0.3rem 1rem', background: '#ef4444', color: '#fff', border: 'none', borderRadius: '6px', cursor: 'var(--cursor-chip-hover)', fontWeight: 600 }}
                             >
                                 Yes, Delete
                             </button>
                             <button
                                 onClick={() => setConfirmDelete(null)}
-                                style={{ padding: '0.3rem 1rem', background: 'rgba(255,255,255,0.1)', color: '#fff', border: '1px solid rgba(255,255,255,0.2)', borderRadius: '6px', cursor: 'pointer' }}
+                                style={{ padding: '0.3rem 1rem', background: 'rgba(255,255,255,0.1)', color: '#fff', border: '1px solid rgba(255,255,255,0.2)', borderRadius: '6px', cursor: 'var(--cursor-chip-hover)' }}
                             >
                                 Cancel
                             </button>

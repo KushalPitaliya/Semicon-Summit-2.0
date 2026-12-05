@@ -64,8 +64,10 @@
     transition: opacity var(--duration-fast) var(--ease-out), transform var(--duration-fast) var(--ease-out);
 }
 
-.navbar-logo:hover .navbar-logo-img {
-    opacity: 0.92;
+@media (hover: hover) and (pointer: fine) {
+    .navbar-logo:hover .navbar-logo-img {
+        opacity: 0.92;
+    }
 }
 
 /* ===== NAV LINKS ===== */
@@ -128,9 +130,11 @@
     transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.15s var(--ease-out);
 }
 
-.nav-register-btn:hover {
-    background: rgba(247, 244, 237, 0.06);
-    border-color: var(--beige-border);
+@media (hover: hover) and (pointer: fine) {
+    .nav-register-btn:hover {
+        background: rgba(247, 244, 237, 0.06);
+        border-color: var(--beige-border);
+    }
 }
 
 .nav-login-btn {
@@ -146,20 +150,18 @@
     border: 1px solid var(--border-subtle);
     border-radius: 10px;
     color: var(--text-primary);
-    cursor: pointer;
+    cursor: var(--cursor-chip-hover);
     padding: 0.5rem;
-    transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), transform var(--duration-press) var(--ease-out);
+    transition: background-color var(--duration-fast) var(--ease-out), border-color var(--duration-fast) var(--ease-out), transform var(--duration-press) var(--ease-out), scale var(--duration-press) var(--ease-out);
     position: relative;
     z-index: 1000000;
 }
 
-.mobile-menu-btn:hover {
-    background: rgba(17, 64, 45, 0.8);
-    border-color: var(--border-default);
-}
-
-.mobile-menu-btn:active {
-    transform: scale(0.94);
+@media (hover: hover) and (pointer: fine) {
+    .mobile-menu-btn:hover {
+        background: rgba(17, 64, 45, 0.8);
+        border-color: var(--border-default);
+    }
 }
 
 /* ===== RESPONSIVE ===== */

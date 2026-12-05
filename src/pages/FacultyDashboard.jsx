@@ -537,7 +537,7 @@ const FacultyDashboard = () => {
                         <span>{error}</span>
                         <button
                             onClick={() => { setError(null); fetchData() }}
-                            style={{ marginLeft: 'auto', background: 'transparent', border: '1px solid rgba(239,68,68,0.5)', color: '#fca5a5', borderRadius: '6px', padding: '4px 12px', cursor: 'pointer' }}
+                            style={{ marginLeft: 'auto', background: 'transparent', border: '1px solid rgba(239,68,68,0.5)', color: '#fca5a5', borderRadius: '6px', padding: '4px 12px', cursor: 'var(--cursor-chip-hover)' }}
                         >
                             Retry
                         </button>
@@ -674,7 +674,7 @@ const FacultyDashboard = () => {
                                     <button
                                         onClick={() => copyToClipboard(value, key)}
                                         title="Copy to clipboard"
-                                        style={{ flexShrink: 0, background: copied[key] ? 'rgba(34,197,94,0.15)' : 'rgba(99,102,241,0.12)', border: `1px solid ${copied[key] ? 'rgba(34,197,94,0.4)' : 'rgba(99,102,241,0.3)'}`, borderRadius: '6px', padding: '5px 8px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', color: copied[key] ? '#22c55e' : '#818cf8', fontSize: '0.75rem', fontWeight: 600, transition: 'all 0.2s' }}
+                                        style={{ flexShrink: 0, background: copied[key] ? 'rgba(34,197,94,0.15)' : 'rgba(99,102,241,0.12)', border: `1px solid ${copied[key] ? 'rgba(34,197,94,0.4)' : 'rgba(99,102,241,0.3)'}`, borderRadius: '6px', padding: '5px 8px', cursor: 'var(--cursor-chip-hover)', display: 'flex', alignItems: 'center', gap: '4px', color: copied[key] ? '#22c55e' : '#818cf8', fontSize: '0.75rem', fontWeight: 600, transition: 'all 0.2s' }}
                                     >
                                         {copied[key] ? <><Check size={13} /> Copied!</> : <><Copy size={13} /> Copy</>}
                                     </button>
@@ -810,7 +810,7 @@ const FacultyDashboard = () => {
                                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', padding: '10px 14px', background: 'var(--bg-tertiary)', border: '1px solid var(--border-default)', borderRadius: '8px' }}>
                                             <span style={{ flex: 1, fontFamily: mono ? "'SF Mono', Monaco, monospace" : 'inherit', fontSize: mono ? '1rem' : '0.9rem', fontWeight: 600, color: 'var(--text-primary)', wordBreak: 'break-all' }}>{value}</span>
                                             <button onClick={() => copyToClipboard(value, key)} title="Copy"
-                                                style={{ flexShrink: 0, background: copied[key] ? 'rgba(34,197,94,0.15)' : 'rgba(99,102,241,0.12)', border: `1px solid ${copied[key] ? 'rgba(34,197,94,0.4)' : 'rgba(99,102,241,0.3)'}`, borderRadius: '6px', padding: '5px 8px', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '4px', color: copied[key] ? '#22c55e' : '#818cf8', fontSize: '0.75rem', fontWeight: 600, transition: 'all 0.2s' }}>
+                                                style={{ flexShrink: 0, background: copied[key] ? 'rgba(34,197,94,0.15)' : 'rgba(99,102,241,0.12)', border: `1px solid ${copied[key] ? 'rgba(34,197,94,0.4)' : 'rgba(99,102,241,0.3)'}`, borderRadius: '6px', padding: '5px 8px', cursor: 'var(--cursor-chip-hover)', display: 'flex', alignItems: 'center', gap: '4px', color: copied[key] ? '#22c55e' : '#818cf8', fontSize: '0.75rem', fontWeight: 600, transition: 'all 0.2s' }}>
                                                 {copied[key] ? <><Check size={13} /> Copied!</> : <><Copy size={13} /> Copy</>}
                                             </button>
                                         </div>
@@ -914,7 +914,7 @@ const FacultyDashboard = () => {
                                         {[{ v: '', l: 'None' }, { v: 'rtl-gds', l: 'RTL & Testbench' }, { v: 'fpga', l: 'FPGA Interfacing' }].map(({ v, l }) => (
                                             <button type="button" key={v}
                                                 onClick={() => setAddForm(p => ({ ...p, eventChoices: { ...p.eventChoices, day1Workshop: v } }))}
-                                                style={{ padding: '5px 12px', borderRadius: '6px', fontSize: '0.8rem', fontWeight: 600, cursor: 'pointer', transition: 'all 0.15s', border: addForm.eventChoices.day1Workshop === v ? '1px solid #818cf8' : '1px solid var(--border-default)', background: addForm.eventChoices.day1Workshop === v ? 'rgba(99,102,241,0.18)' : 'transparent', color: addForm.eventChoices.day1Workshop === v ? '#818cf8' : 'var(--text-tertiary)' }}>
+                                                style={{ padding: '5px 12px', borderRadius: '6px', fontSize: '0.8rem', fontWeight: 600, cursor: 'var(--cursor-chip-hover)', transition: 'all 0.15s', border: addForm.eventChoices.day1Workshop === v ? '1px solid #818cf8' : '1px solid var(--border-default)', background: addForm.eventChoices.day1Workshop === v ? 'rgba(99,102,241,0.18)' : 'transparent', color: addForm.eventChoices.day1Workshop === v ? '#818cf8' : 'var(--text-tertiary)' }}>
                                                 {l}
                                             </button>
                                         ))}
@@ -930,10 +930,10 @@ const FacultyDashboard = () => {
                                         { key: 'treasureHunt', label: 'Silicon Jackpot / Treasure Hunt (D3)' },
                                         { key: 'silentGallery', label: 'Silicon Silent Gallery (D3)' },
                                     ].map(({ key, label }) => (
-                                        <label key={key} style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'pointer', fontSize: '0.82rem', color: 'var(--text-secondary)', userSelect: 'none' }}>
+                                        <label key={key} style={{ display: 'flex', alignItems: 'center', gap: '8px', cursor: 'var(--cursor-chip-hover)', fontSize: '0.82rem', color: 'var(--text-secondary)', userSelect: 'none' }}>
                                             <input type="checkbox" checked={!!addForm.eventChoices[key]}
                                                 onChange={e => setAddForm(p => ({ ...p, eventChoices: { ...p.eventChoices, [key]: e.target.checked } }))}
-                                                style={{ width: '15px', height: '15px', accentColor: '#D8B774', cursor: 'pointer' }} />
+                                                style={{ width: '15px', height: '15px', accentColor: '#D8B774', cursor: 'var(--cursor-chip-hover)' }} />
                                             {label}
                                         </label>
                                     ))}

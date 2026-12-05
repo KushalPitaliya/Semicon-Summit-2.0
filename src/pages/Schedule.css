@@ -148,21 +148,19 @@
     border: 1px solid var(--border-subtle);
     border-radius: 14px;
     color: var(--text-tertiary);
-    cursor: pointer;
+    cursor: var(--cursor-chip-hover);
     box-shadow: var(--shadow-inset-top);
-    transition: transform 0.2s var(--ease-out), background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+    transition: transform 0.2s var(--ease-out), background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), color 0.2s var(--ease-out), scale var(--duration-press) var(--ease-out);
     flex: 1;
 }
 
-.day-tab:hover {
-    background: rgba(12, 40, 29, 0.9);
-    border-color: var(--border-default);
-    color: var(--text-primary);
-    transform: translateY(-1px);
-}
-
-.day-tab:active {
-    transform: scale(0.98);
+@media (hover: hover) and (pointer: fine) {
+    .day-tab:hover {
+        background: rgba(12, 40, 29, 0.9);
+        border-color: var(--border-default);
+        color: var(--text-primary);
+        transform: translateY(-1px);
+    }
 }
 
 .day-tab.active {
@@ -265,7 +263,7 @@
     display: grid;
     grid-template-columns: 185px 40px 1fr;
     gap: 0;
-    cursor: pointer;
+    cursor: var(--cursor-chip-hover);
     animation: sched-enter 0.45s var(--ease-out) both;
     position: relative;
 }
@@ -321,9 +319,11 @@
     z-index: 1;
 }
 
-.schedule-item:hover .schedule-dot {
-    background: var(--item-color, var(--beige-300));
-    color: var(--text-on-cream);
+@media (hover: hover) and (pointer: fine) {
+    .schedule-item:hover .schedule-dot {
+        background: var(--item-color, var(--beige-300));
+        color: var(--text-on-cream);
+    }
 }
 
 .schedule-line {
@@ -335,12 +335,14 @@
 
 /* ── BREAK ITEMS ───────────────── */
 .schedule-break {
-    cursor: default;
+    cursor: var(--cursor-chip);
 }
 
-.schedule-break:hover .schedule-dot {
-    background: var(--bg-secondary);
-    color: var(--text-muted);
+@media (hover: hover) and (pointer: fine) {
+    .schedule-break:hover .schedule-dot {
+        background: var(--bg-secondary);
+        color: var(--text-muted);
+    }
 }
 
 .schedule-dot-break {
@@ -371,7 +373,7 @@
 
 /* ── CEREMONY ITEMS ───────────── */
 .schedule-ceremony {
-    cursor: pointer;
+    cursor: var(--cursor-chip-hover);
 }
 
 .ceremony-modal-icon {
@@ -396,12 +398,16 @@
     transition: transform 0.22s var(--ease-out);
 }
 
-.schedule-item:hover .schedule-content {
-    transform: translateX(4px);
+@media (hover: hover) and (pointer: fine) {
+    .schedule-item:hover .schedule-content {
+        transform: translateX(4px);
+    }
 }
 
-.schedule-break:hover .schedule-content {
-    transform: none;
+@media (hover: hover) and (pointer: fine) {
+    .schedule-break:hover .schedule-content {
+        transform: none;
+    }
 }
 
 .schedule-category {
@@ -428,8 +434,10 @@
     transition: color 0.2s var(--ease-out);
 }
 
-.schedule-item:hover .schedule-event-name {
-    color: var(--beige-100);
+@media (hover: hover) and (pointer: fine) {
+    .schedule-item:hover .schedule-event-name {
+        color: var(--beige-100);
+    }
 }
 
 .schedule-tagline {
@@ -472,16 +480,20 @@
     transition: color 0.2s var(--ease-out);
 }
 
-.schedule-item:hover .schedule-view-btn {
-    color: var(--beige-200);
+@media (hover: hover) and (pointer: fine) {
+    .schedule-item:hover .schedule-view-btn {
+        color: var(--beige-200);
+    }
 }
 
 .schedule-view-btn svg {
     transition: transform 0.2s var(--ease-out);
 }
 
-.schedule-item:hover .schedule-view-btn svg {
-    transform: translateX(3px);
+@media (hover: hover) and (pointer: fine) {
+    .schedule-item:hover .schedule-view-btn svg {
+        transform: translateX(3px);
+    }
 }
 
 /* ── CTA SECTION ─────────────────── */
@@ -586,17 +598,19 @@
     backdrop-filter: blur(12px);
     border: 1px solid var(--border-default);
     color: var(--text-primary);
-    cursor: pointer;
+    cursor: var(--cursor-chip-hover);
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+    transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), scale var(--duration-press) var(--ease-out);
 }
 
-.ev-modal-close:hover {
-    background: var(--surface-cream);
-    border-color: var(--surface-cream);
-    color: var(--text-on-cream);
+@media (hover: hover) and (pointer: fine) {
+    .ev-modal-close:hover {
+        background: var(--surface-cream);
+        border-color: var(--surface-cream);
+        color: var(--text-on-cream);
+    }
 }
 
 .ev-modal-poster {
@@ -616,8 +630,10 @@
     transition: transform 0.45s var(--ease-out);
 }
 
-.ev-modal-poster:hover img {
-    transform: scale(1.03);
+@media (hover: hover) and (pointer: fine) {
+    .ev-modal-poster:hover img {
+        transform: scale(1.03);
+    }
 }
 
 .ev-modal-poster-fade {
@@ -662,9 +678,11 @@
     pointer-events: none;
 }
 
-.ev-modal-poster:hover .ev-modal-poster-zoom {
-    opacity: 1;
-    transform: translate(-50%, -50%) scale(1);
+@media (hover: hover) and (pointer: fine) {
+    .ev-modal-poster:hover .ev-modal-poster-zoom {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
 }
 
 .ev-modal-body {
@@ -965,10 +983,12 @@
     transition: transform 0.15s var(--ease-out), background-color 0.2s var(--ease-out);
 }
 
-.ev-modal-cta:hover {
-    background: var(--surface-cream-hover);
-    color: var(--text-on-cream);
-    transform: translateY(-1px);
+@media (hover: hover) and (pointer: fine) {
+    .ev-modal-cta:hover {
+        background: var(--surface-cream-hover);
+        color: var(--text-on-cream);
+        transform: translateY(-1px);
+    }
 }
 
 /* ═══════════════════════════════════
@@ -1006,16 +1026,18 @@
     background: rgba(247, 244, 237, 0.08);
     border: 1px solid var(--border-default);
     color: var(--text-primary);
-    cursor: pointer;
+    cursor: var(--cursor-chip-hover);
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out);
+    transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out), scale var(--duration-press) var(--ease-out);
 }
 
-.image-viewer-close:hover {
-    background: var(--surface-cream);
-    color: var(--text-on-cream);
+@media (hover: hover) and (pointer: fine) {
+    .image-viewer-close:hover {
+        background: var(--surface-cream);
+        color: var(--text-on-cream);
+    }
 }
 
 .image-viewer-container {
@@ -1044,7 +1066,7 @@
     object-fit: contain;
     border-radius: 12px;
     box-shadow: var(--shadow-xl);
-    cursor: default;
+    cursor: var(--cursor-chip);
 }
 
 /* ═══════════════════════════════════
@@ -1102,8 +1124,10 @@
         padding-left: 1rem;
     }
 
-    .schedule-item:hover .schedule-content {
-        transform: none;
+    @media (hover: hover) and (pointer: fine) {
+        .schedule-item:hover .schedule-content {
+            transform: none;
+        }
     }
 
     .schedule-day-header {

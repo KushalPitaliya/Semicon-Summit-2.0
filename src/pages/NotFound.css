@@ -136,8 +136,8 @@
     border-radius: 12px;
     font-size: 0.95rem;
     font-weight: 600;
-    cursor: pointer;
-    transition: transform 0.15s var(--ease-out), background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+    cursor: var(--cursor-chip-hover);
+    transition: transform 0.15s var(--ease-out), background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), scale var(--duration-press) var(--ease-out);
     text-decoration: none;
 }
 
@@ -147,10 +147,12 @@
     border: none;
 }
 
-.nf-btn-primary:hover {
-    background: var(--surface-cream-hover);
-    color: var(--text-on-cream);
-    transform: translateY(-1px);
+@media (hover: hover) and (pointer: fine) {
+    .nf-btn-primary:hover {
+        background: var(--surface-cream-hover);
+        color: var(--text-on-cream);
+        transform: translateY(-1px);
+    }
 }
 
 .nf-btn-outline {
@@ -159,10 +161,12 @@
     border: 1px solid var(--border-default);
 }
 
-.nf-btn-outline:hover {
-    background: rgba(17, 64, 45, 0.85);
-    border-color: var(--beige-border);
-    transform: translateY(-1px);
+@media (hover: hover) and (pointer: fine) {
+    .nf-btn-outline:hover {
+        background: rgba(17, 64, 45, 0.85);
+        border-color: var(--beige-border);
+        transform: translateY(-1px);
+    }
 }
 
 @media (max-width: 600px) {

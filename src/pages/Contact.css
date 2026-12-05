@@ -72,10 +72,12 @@
     transition: transform 0.2s var(--ease-out), border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
 }
 
-.contact-card:hover {
-    border-color: var(--beige-border);
-    box-shadow: var(--shadow-inset-top), var(--shadow-md);
-    transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+    .contact-card:hover {
+        border-color: var(--beige-border);
+        box-shadow: var(--shadow-inset-top), var(--shadow-md);
+        transform: translateY(-2px);
+    }
 }
 
 .contact-icon {
@@ -104,8 +106,10 @@
     transition: color var(--transition-fast);
 }
 
-.contact-card a:hover {
-    color: var(--beige-200);
+@media (hover: hover) and (pointer: fine) {
+    .contact-card a:hover {
+        color: var(--beige-200);
+    }
 }
 
 .contact-card p {

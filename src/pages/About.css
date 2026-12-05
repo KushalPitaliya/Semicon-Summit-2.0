@@ -50,10 +50,12 @@
     transition: transform 0.24s var(--ease-out), border-color 0.24s var(--ease-out), box-shadow 0.24s var(--ease-out);
 }
 
-.premium-content-block:hover {
-    border-color: var(--border-default);
-    box-shadow: var(--shadow-inset-top), var(--shadow-lg);
-    transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+ .premium-content-block:hover {
+     border-color: var(--border-default);
+     box-shadow: var(--shadow-inset-top), var(--shadow-lg);
+     transform: translateY(-2px);
+ }
 }
 
 .premium-text {
@@ -87,11 +89,13 @@
     transition: background-color 0.2s var(--ease-out), border-color 0.2s var(--ease-out), transform 0.15s var(--ease-out);
 }
 
-.styled-link:hover {
-    background: rgba(17, 64, 45, 0.85);
-    border-color: var(--beige-border);
-    color: var(--beige-100);
-    transform: translateY(-1px);
+@media (hover: hover) and (pointer: fine) {
+ .styled-link:hover {
+     background: rgba(17, 64, 45, 0.85);
+     border-color: var(--beige-border);
+     color: var(--beige-100);
+     transform: translateY(-1px);
+ }
 }
 
 .styled-link svg {
@@ -99,8 +103,10 @@
     transition: transform 0.2s var(--ease-out);
 }
 
-.styled-link:hover svg {
-    transform: translateX(2px);
+@media (hover: hover) and (pointer: fine) {
+ .styled-link:hover svg {
+     transform: translateX(2px);
+ }
 }
 
 /* Section Commons */
@@ -168,11 +174,13 @@ section h2 {
     transition: transform 0.22s var(--ease-out), border-color 0.22s var(--ease-out), background-color 0.22s var(--ease-out), box-shadow 0.22s var(--ease-out);
 }
 
-.audience-card:hover {
-    border-color: var(--border-default);
-    background: rgba(12, 40, 29, 0.92);
-    box-shadow: var(--shadow-inset-top), var(--shadow-md);
-    transform: translateY(-2px);
+@media (hover: hover) and (pointer: fine) {
+ .audience-card:hover {
+     border-color: var(--border-default);
+     background: rgba(12, 40, 29, 0.92);
+     box-shadow: var(--shadow-inset-top), var(--shadow-md);
+     transform: translateY(-2px);
+ }
 }
 
 .audience-card h3 {
@@ -287,9 +295,11 @@ section h2 {
     transition: border-color 0.2s var(--ease-out), background-color 0.2s var(--ease-out);
 }
 
-.hosted-card:hover {
-    border-color: var(--beige-border);
-    background: rgba(247, 244, 237, 0.05);
+@media (hover: hover) and (pointer: fine) {
+ .hosted-card:hover {
+     border-color: var(--beige-border);
+     background: rgba(247, 244, 237, 0.05);
+ }
 }
 
 .hosted-card p {
@@ -389,7 +399,7 @@ section h2 {
     overflow: hidden;
     background: var(--bg-tertiary);
     border: 1px solid var(--border-subtle);
-    transition: transform 0.25s var(--ease-out), border-color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out);
+    transition: transform 0.25s var(--ease-out), border-color 0.25s var(--ease-out), box-shadow 0.25s var(--ease-out), scale var(--duration-press) var(--ease-out);
     cursor: zoom-in;
     display: block;
     padding: 0;
@@ -397,10 +407,12 @@ section h2 {
     color: inherit;
 }
 
-.about-glimpse-card:hover {
-    border-color: var(--beige-border);
-    box-shadow: var(--shadow-lg);
-    transform: translateY(-3px);
+@media (hover: hover) and (pointer: fine) {
+ .about-glimpse-card:hover {
+     border-color: var(--beige-border);
+     box-shadow: var(--shadow-lg);
+     transform: translateY(-3px);
+ }
 }
 
 .about-glimpse-image {
@@ -416,8 +428,10 @@ section h2 {
     transition: transform 0.45s var(--ease-out);
 }
 
-.about-glimpse-card:hover .about-glimpse-image img {
-    transform: scale(1.04);
+@media (hover: hover) and (pointer: fine) {
+ .about-glimpse-card:hover .about-glimpse-image img {
+     transform: scale(1.04);
+ }
 }
 
 .about-glimpse-overlay {
@@ -432,8 +446,10 @@ section h2 {
     color: var(--text-primary);
 }
 
-.about-glimpse-card:hover .about-glimpse-overlay {
-    opacity: 1;
+@media (hover: hover) and (pointer: fine) {
+ .about-glimpse-card:hover .about-glimpse-overlay {
+     opacity: 1;
+ }
 }
 
 /* Lightbox Modal */
@@ -474,14 +490,16 @@ section h2 {
     border: none;
     color: var(--text-primary);
     font-size: 2rem;
-    cursor: pointer;
+    cursor: var(--cursor-chip-hover);
     opacity: 0.8;
-    transition: opacity 0.2s;
+    transition: opacity 0.2s, scale var(--duration-press) var(--ease-out);
     line-height: 1;
 }
 
-.lightbox-close:hover {
-    opacity: 1;
+@media (hover: hover) and (pointer: fine) {
+ .lightbox-close:hover {
+     opacity: 1;
+ }
 }
 
 /* Responsive */
@@ -532,5 +550,12 @@ section h2 {
 
     .about-cta h2 {
         font-size: 1.5rem;
+    }
+}
+
+/* Touch screens have no hover: show the caption overlay */
+@media (hover: none) {
+    .about-glimpse-overlay {
+        opacity: 1;
     }
 }

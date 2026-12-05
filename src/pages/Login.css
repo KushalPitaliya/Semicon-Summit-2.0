@@ -175,16 +175,18 @@
     background: none;
     border: none;
     color: var(--text-muted);
-    cursor: pointer;
+    cursor: var(--cursor-chip-hover);
     padding: 0.5rem;
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: color var(--transition-fast);
+    transition: color var(--transition-fast), scale var(--duration-press) var(--ease-out);
 }
 
-.password-toggle:hover {
-    color: var(--text-primary);
+@media (hover: hover) and (pointer: fine) {
+    .password-toggle:hover {
+        color: var(--text-primary);
+    }
 }
 
 .login-btn {
@@ -226,8 +228,10 @@
     transition: color var(--transition-fast);
 }
 
-.login-footer a:hover {
-    color: var(--text-primary);
+@media (hover: hover) and (pointer: fine) {
+    .login-footer a:hover {
+        color: var(--text-primary);
+    }
 }
 
 .back-to-home {
@@ -239,8 +243,10 @@
     transition: color 0.2s var(--ease-out);
 }
 
-.back-to-home:hover {
-    color: var(--text-primary);
+@media (hover: hover) and (pointer: fine) {
+    .back-to-home:hover {
+        color: var(--text-primary);
+    }
 }
 
 /* ===== RESPONSIVE ===== */
@@ -271,14 +277,16 @@
     border: none;
     color: var(--beige-300);
     font-size: 0.8rem;
-    cursor: pointer;
+    cursor: var(--cursor-chip-hover);
     transition: color 0.2s var(--ease-out);
     padding: 0;
 }
 
-.forgot-password-link:hover {
-    color: var(--beige-100);
-    text-decoration: underline;
+@media (hover: hover) and (pointer: fine) {
+    .forgot-password-link:hover {
+        color: var(--beige-100);
+        text-decoration: underline;
+    }
 }
 
 .modal-overlay {
@@ -316,14 +324,16 @@
     border: none;
     color: var(--text-muted);
     font-size: 1.5rem;
-    cursor: pointer;
-    transition: color 0.2s;
+    cursor: var(--cursor-chip-hover);
+    transition: color 0.2s, scale var(--duration-press) var(--ease-out);
     line-height: 1;
     z-index: 10;
 }
 
-.modal-close:hover {
-    color: var(--text-primary);
+@media (hover: hover) and (pointer: fine) {
+    .modal-close:hover {
+        color: var(--text-primary);
+    }
 }
 
 .modal-header {

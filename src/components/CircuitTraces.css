@@ -9,9 +9,22 @@
     overflow: hidden;
 }
 
-.circuit-traces svg {
+/* Each pattern is its own layer, drifted by JS as the page scrolls */
+.circuit-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    will-change: transform;
+}
+
+.circuit-layer svg {
     display: block;
 }
+
+/* Depth: the slow back layer is faintest, the fast front layer is crispest */
+.circuit-layer--buses { opacity: 0.9; }
+.circuit-layer--fanouts { opacity: 1; }
+.circuit-layer--rails { opacity: 0.85; }
 
 .circuit-traces-lines path {
     fill: none;
@@ -34,6 +47,21 @@
     animation-iteration-count: infinite;
 }
 
+/* Chip footprint at the centre of each fan-out */
+.circuit-chip rect {
+    fill: rgba(6, 26, 18, 0.9);
+    stroke: #D8B774;
+    stroke-width: 1.2;
+    opacity: 0.42;
+}
+
+.circuit-chip .circuit-chip-die {
+    fill: #D8B774;
+    stroke: none;
+    opacity: 0.16;
+}
+
+/* Single travelling pulse */
 .circuit-pulse,
 .circuit-pulse-glow {
     fill: none;
@@ -59,10 +87,38 @@
     opacity: 0.14;
 }
 
+/* Continuous stream of pulses along the long rails */
+.circuit-stream,
+.circuit-stream-glow {
+    fill: none;
+    stroke-linecap: round;
+    stroke-dasharray: 26 380;
+    animation-name: circuit-stream;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+.circuit-stream {
+    stroke: #F6E3AE;
+    stroke-width: 1.5;
+    opacity: 0.7;
+}
+
+.circuit-stream-glow {
+    stroke: #D8B774;
+    stroke-width: 6;
+    opacity: 0.12;
+}
+
 /* Travel along the trace for most of the cycle, then rest off the end */
 @keyframes circuit-flow {
     0% { stroke-dashoffset: var(--from); }
     72%, 100% { stroke-dashoffset: var(--to); }
+}
+
+@keyframes circuit-stream {
+    from { stroke-dashoffset: 0; }
+    to { stroke-dashoffset: -406px; }
 }
 
 @keyframes circuit-via {
@@ -78,7 +134,7 @@
     }
 }
 
-/* Reduced motion: keep the wiring, stop the flow */
+/* Reduced motion: keep the wiring, stop the flow (JS also stops the drift) */
 @media (prefers-reduced-motion: reduce) {
     .circuit-traces-pulses {
         display: none;

@@ -1,8 +1,8 @@
 import './SummitWordmark.css';
 
 /**
- * Semiconductor Summit 3.0 wordmark, set as live text in Bodoni Moda:
- * SEMICONDUCTOR in warm ivory, SUMMIT 3.0 in champagne gold.
+ * Semiconductor Summit 3.0 wordmark, set as live text in Audiowide:
+ * SEMICONDUCTOR in Buttercream, SUMMIT 3.0 in Daffodil Gold.
  *
  * variant: 'hero' | 'navbar' | 'footer' | 'login' | 'loader' — sets the size so it
  * fills the same space the old logo image did. `tagline` adds the strapline.

@@ -1,0 +1,90 @@
+/* PCB wiring behind every page (see CircuitTraces.jsx).
+   Sits with the body's grid and vignette layers, under #root. */
+
+.circuit-traces {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.circuit-traces svg {
+    display: block;
+}
+
+.circuit-traces-lines path {
+    fill: none;
+    stroke-width: 1.2;
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    opacity: 0.2;
+}
+
+.circuit-traces-vias circle {
+    fill: var(--bg-primary);
+    stroke-width: 1.2;
+    opacity: 0.32;
+}
+
+/* The via at the end of a live trace lights up as each pulse arrives */
+.circuit-traces-vias circle.is-live {
+    animation-name: circuit-via;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+.circuit-pulse,
+.circuit-pulse-glow {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dashoffset: var(--from);
+    animation-name: circuit-flow;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+}
+
+.circuit-pulse {
+    stroke: #F6E3AE;
+    stroke-width: 1.6;
+    opacity: 0.85;
+}
+
+/* A wider, faint copy under each pulse gives it a soft gold glow
+   without an expensive blur filter */
+.circuit-pulse-glow {
+    stroke: #D8B774;
+    stroke-width: 6;
+    opacity: 0.14;
+}
+
+/* Travel along the trace for most of the cycle, then rest off the end */
+@keyframes circuit-flow {
+    0% { stroke-dashoffset: var(--from); }
+    72%, 100% { stroke-dashoffset: var(--to); }
+}
+
+@keyframes circuit-via {
+    0%, 62% { opacity: 0.32; }
+    72% { opacity: 0.95; }
+    90%, 100% { opacity: 0.32; }
+}
+
+/* Small screens: quieter, so content stays the focus */
+@media (max-width: 768px) {
+    .circuit-traces {
+        opacity: 0.7;
+    }
+}
+
+/* Reduced motion: keep the wiring, stop the flow */
+@media (prefers-reduced-motion: reduce) {
+    .circuit-traces-pulses {
+        display: none;
+    }
+
+    .circuit-traces-vias circle.is-live {
+        animation: none;
+    }
+}

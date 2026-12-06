@@ -8,7 +8,8 @@
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background: var(--bg-primary);
+    /* transparent so the circuit traces behind every page show through */
+    background: transparent;
 }
 
 /* ====== HERO SECTION ====== */

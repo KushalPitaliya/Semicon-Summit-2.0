@@ -11,7 +11,8 @@
     padding: 2rem;
     position: relative;
     overflow: hidden;
-    background: var(--bg-primary);
+    /* transparent so the circuit traces behind every page show through */
+    background: transparent;
 }
 
 /* ===== BACKGROUND ===== */

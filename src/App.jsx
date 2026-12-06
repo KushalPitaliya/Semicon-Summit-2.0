@@ -4,6 +4,7 @@ import { AuthProvider } from './context/AuthContext'
 import ProtectedRoute from './components/ProtectedRoute'
 import ScrollToTop from './components/ScrollToTop'
 import ChipCursor from './components/ChipCursor'
+import CircuitTraces from './components/CircuitTraces'
 import { useCircuitRipple } from './hooks/useSemiconductorEffects'
 
 // ── Eagerly loaded (above the fold, needed instantly) ──
@@ -38,6 +39,7 @@ function App() {
     <AuthProvider>
       <ScrollToTop />
       <ChipCursor />
+      <CircuitTraces />
       <Suspense fallback={<PageShell />}>
         <Routes>
           {/* Public Routes */}

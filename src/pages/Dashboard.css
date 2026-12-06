@@ -5,7 +5,8 @@
 .dashboard-page {
     display: flex;
     min-height: 100vh;
-    background: var(--bg-primary);
+    /* transparent so the circuit traces behind every page show through */
+    background: transparent;
 }
 
 /* ===================================

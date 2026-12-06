@@ -5,7 +5,8 @@
 
 .events-page-new {
     min-height: 100vh;
-    background: var(--bg-primary);
+    /* transparent so the circuit traces behind every page show through */
+    background: transparent;
     color: var(--text-primary);
     font-family: var(--font-body);
     overflow-x: hidden;

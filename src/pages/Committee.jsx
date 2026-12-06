@@ -193,7 +193,7 @@ const Committee = () => {
                         <span className="section-tag">The Organizers</span>
                         <h1>Organizing <span className="text-gradient">Committee</span></h1>
                         <p>
-                            The faculty and students who planned and ran Semiconductor Summit 3.0.
+                            The faculty and students who planned and ran Semiconductor Summit 2.0.
                         </p>
                     </div>
                 </div>

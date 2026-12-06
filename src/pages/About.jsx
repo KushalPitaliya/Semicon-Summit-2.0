@@ -54,7 +54,7 @@ const About = () => {
                 <header className="about-hero">
                     <h1>About the <span className="text-gradient">Summit</span></h1>
                     <p className="about-hero-subtitle">
-                        Semiconductor Summit 3.0 was hosted by the V. T. Patel Department of Electronics &amp; Communication Engineering, CSPIT, CHARUSAT on March 18-20, 2027.
+                        Semiconductor Summit 2.0 was hosted by the V. T. Patel Department of Electronics &amp; Communication Engineering, CSPIT, CHARUSAT on March 17-19, 2026.
                     </p>
                 </header>
 
@@ -220,8 +220,8 @@ const About = () => {
 
                 {/* Call to Action */}
                 <section className="about-cta">
-                    <h2>See Summit 3.0 in Photos</h2>
-                    <p>Moments from all three days, March 18-20, 2027.</p>
+                    <h2>See Summit 2.0 in Photos</h2>
+                    <p>Moments from all three days, March 17-19, 2026.</p>
                     <Link to="/gallery" className="btn btn-primary btn-large">
                         View Gallery <ArrowRight size={18} />
                     </Link>

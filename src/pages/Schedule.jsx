@@ -363,7 +363,7 @@ const Schedule = () => {
                         <Sparkles size={14} /> 3 DAYS • {EVENTS_DATA.length} EVENTS
                     </span>
                     <h1>Event <span className="text-gradient">Schedule</span></h1>
-                    <p>Semiconductor Summit 3.0 · March 18–20, 2027 · CHARUSAT</p>
+                    <p>Semiconductor Summit 2.0 · March 17–19, 2026 · CHARUSAT</p>
                 </div>
             </section>
 
@@ -418,7 +418,7 @@ const Schedule = () => {
                                         <Calendar size={18} />
                                         <span className="schedule-day-label">{day.label}</span>
                                     </div>
-                                    <span className="schedule-day-date">{day.date}, 2027 · {day.weekday}</span>
+                                    <span className="schedule-day-date">{day.date}, 2026 · {day.weekday}</span>
                                     <span className="schedule-day-count">
                                         {getEventCount(day.id)} events · {getTotalItems(day.id)} sessions
                                     </span>
@@ -545,7 +545,7 @@ const Schedule = () => {
                         <div className="cta-glass">
                             <Sparkles size={32} className="cta-icon" />
                             <h2>See How It Went</h2>
-                            <p>Photos from all three days of Semiconductor Summit 3.0.</p>
+                            <p>Photos from all three days of Semiconductor Summit 2.0.</p>
                             <Link to="/gallery" className="btn btn-primary btn-large cta-btn">
                                 View Gallery <ArrowRight size={20} />
                             </Link>

@@ -91,8 +91,8 @@ const PageLoader = ({ onLoadComplete }) => {
 
             {/* Event badge - appears at 50% */}
             <div className={`loader-event-badge ${progress >= 50 ? 'visible' : ''}`}>
-                <div className="event-date">18–20</div>
-                <div className="event-month">March 2027</div>
+                <div className="event-date">17–19</div>
+                <div className="event-month">March 2026</div>
                 <div className="event-divider" />
                 <div className="event-venue">
                     Dept. of Electronics & Communication

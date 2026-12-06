@@ -209,7 +209,7 @@ const Travel = () => {
                         <span>Getting Here</span>
                     </div>
                     <h1>Travel <span className="text-gradient">&amp; Stay</span></h1>
-                    <p>Everything you need to plan your trip to Semiconductor Summit 3.0 at CHARUSAT, Changa.</p>
+                    <p>Everything you need to plan your trip to Semiconductor Summit 2.0 at CHARUSAT, Changa.</p>
                 </div>
             </section>
 
@@ -222,7 +222,7 @@ const Travel = () => {
                     </div>
                     <div>
                         <strong>Kept for reference</strong>
-                        <p>This guide was prepared for Summit 3.0 attendees in March 2027. CHARUSAT did <strong>not</strong> provide accommodation, and prices and contacts below may have changed since, so confirm with each provider directly.</p>
+                        <p>This guide was prepared for Summit 2.0 attendees in March 2026. CHARUSAT did <strong>not</strong> provide accommodation, and prices and contacts below may have changed since, so confirm with each provider directly.</p>
                     </div>
                 </div>
 
@@ -411,7 +411,7 @@ const Travel = () => {
                 <div className="travel-cta">
                     <Sparkles size={28} className="travel-cta-icon" />
                     <h3>Missed the Summit?</h3>
-                    <p>See photos from all three days of Semiconductor Summit 3.0.</p>
+                    <p>See photos from all three days of Semiconductor Summit 2.0.</p>
                     <div className="travel-cta-btns">
                         <Link to="/gallery" className="btn btn-primary">
                             View Gallery <ArrowRight size={18} />

@@ -44,7 +44,7 @@ const Register = () => {
                 </div>
                 <h1 style={{ color: '#f97316' }}>Registration Closed</h1>
                 <p className="success-message">
-                    Registration for <strong>Semiconductor Summit 3.0</strong> is now closed.<br />
+                    Registration for <strong>Semiconductor Summit 2.0</strong> is now closed.<br />
                     If you have already registered, please <Link to="/login" style={{ color: '#22c55e' }}>login to your dashboard</Link>.
                 </p>
                 <p style={{ fontSize: '0.9rem', color: 'rgba(148,163,184,0.7)', marginTop: '0.5rem' }}>
@@ -295,8 +295,8 @@ const _RegisterFormUnused = () => {
                 <Link to="/" className="back-link"><ArrowLeft size={20} />Back to Home</Link>
 
                 <div className="register-header">
-                    <h1>Register for <span className="text-gradient">Semiconductor Summit 3.0</span></h1>
-                    <p>CHARUSAT Campus · 18–20 March 2027</p>
+                    <h1>Register for <span className="text-gradient">Semiconductor Summit 2.0</span></h1>
+                    <p>CHARUSAT Campus · 17–19 March 2026</p>
                 </div>
 
                 {/* Progress Steps */}
@@ -419,7 +419,7 @@ const _RegisterFormUnused = () => {
                     <div className="form-step">
                         <div className="step-heading">
                             <Calendar size={22} />
-                            <div><h2>Day 1 Events</h2><p className="step-description">Thursday, 18 March 2027</p></div>
+                            <div><h2>Day 1 Events</h2><p className="step-description">Tuesday, 17 March 2026</p></div>
                         </div>
 
                         <div className="schedule-summary">
@@ -506,7 +506,7 @@ const _RegisterFormUnused = () => {
                     <div className="form-step">
                         <div className="step-heading">
                             <Target size={22} />
-                            <div><h2>Day 2 Events</h2><p className="step-description">Friday, 19 March 2027</p></div>
+                            <div><h2>Day 2 Events</h2><p className="step-description">Wednesday, 18 March 2026</p></div>
                         </div>
 
                         <div className="schedule-summary">
@@ -615,7 +615,7 @@ const _RegisterFormUnused = () => {
                     <div className="form-step">
                         <div className="step-heading">
                             <Zap size={22} />
-                            <div><h2>Day 3 Events</h2><p className="step-description">Saturday, 20 March 2027</p></div>
+                            <div><h2>Day 3 Events</h2><p className="step-description">Thursday, 19 March 2026</p></div>
                         </div>
 
                         <div className="schedule-summary">

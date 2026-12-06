@@ -19,7 +19,7 @@ const SummitWordmark = ({ variant = 'navbar', tagline = false, as = 'span', clas
         <span className="summit-wordmark-top" aria-hidden="true">SEMICONDUCTOR</span>
         <span className="summit-wordmark-bottom" aria-hidden="true">SUMMIT 3.0</span>
         {tagline && (
-            <span className="summit-wordmark-tag" aria-hidden="true">Architecting the future of chips</span>
+            <span className="summit-wordmark-tag" aria-hidden="true">Architecting the future of semiconductor</span>
         )}
     </Tag>
     );

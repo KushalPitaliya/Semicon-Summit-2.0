@@ -454,7 +454,7 @@ const FacultyDashboard = () => {
                 <div className="sidebar-header">
                     <div className="sidebar-logo">
                         <div className="logo-icon-small">SS</div>
-                        <span>Summit 3.0</span>
+                        <span>Summit 2.0</span>
                     </div>
                 </div>
 

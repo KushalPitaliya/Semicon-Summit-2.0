@@ -243,7 +243,7 @@ const Login = () => {
 
                     <div className="login-footer">
                         <p>
-                            Registration for Summit 3.0 has closed. Need help?{' '}
+                            Registration for Summit 2.0 has closed. Need help?{' '}
                             <Link to="/contact">
                                 Contact us
                             </Link>

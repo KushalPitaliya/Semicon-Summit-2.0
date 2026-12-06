@@ -174,7 +174,7 @@ const ParticipantDashboard = () => {
                 <div className="sidebar-header">
                     <div className="sidebar-logo">
                         <div className="logo-icon-small">SS</div>
-                        <span>Summit 3.0</span>
+                        <span>Summit 2.0</span>
                     </div>
                 </div>
 
@@ -324,23 +324,23 @@ const ParticipantDashboard = () => {
                                     const derived = []
                                     // Day 1
                                     if (ec.panelDiscussion)
-                                        derived.push({ key: 'panelDiscussion', name: 'Inaugural Talk & Panel Discussion', day: 'Day 1 — 18 Mar', note: '10:00 – 11:30 AM' })
+                                        derived.push({ key: 'panelDiscussion', name: 'Inaugural Talk & Panel Discussion', day: 'Day 1 — 17 Mar', note: '10:00 – 11:30 AM' })
                                     if (ec.day1Workshop === 'rtl-gds')
-                                        derived.push({ key: 'rtl-gds', name: 'RTL & Self-Checking Testbench Workshop', day: 'Day 1 — 18 Mar', note: 'Full-day technical workshop · 1:30 – 4:30 PM' })
+                                        derived.push({ key: 'rtl-gds', name: 'RTL & Self-Checking Testbench Workshop', day: 'Day 1 — 17 Mar', note: 'Full-day technical workshop · 1:30 – 4:30 PM' })
                                     else if (ec.day1Workshop === 'fpga')
-                                        derived.push({ key: 'fpga', name: 'FPGA Interfacing Workshop', day: 'Day 1 — 18 Mar', note: 'Full-day technical workshop · 1:30 – 4:30 PM' })
+                                        derived.push({ key: 'fpga', name: 'FPGA Interfacing Workshop', day: 'Day 1 — 17 Mar', note: 'Full-day technical workshop · 1:30 – 4:30 PM' })
                                     // Day 2
                                     if (ec.expertInsights)
-                                        derived.push({ key: 'expertInsights', name: 'Expert Insights: VLSI vs Embedded', day: 'Day 2 — 19 Mar', note: '9:30 – 11:30 AM' })
+                                        derived.push({ key: 'expertInsights', name: 'Expert Insights: VLSI vs Embedded', day: 'Day 2 — 18 Mar', note: '9:30 – 11:30 AM' })
                                     if (ec.sharkTank)
-                                        derived.push({ key: 'sharkTank', name: 'Silicon Shark Tank', day: 'Day 2 — 19 Mar', note: 'Business pitch competition · 12:30 – 4:30 PM' })
+                                        derived.push({ key: 'sharkTank', name: 'Silicon Shark Tank', day: 'Day 2 — 18 Mar', note: 'Business pitch competition · 12:30 – 4:30 PM' })
                                     // Day 3
                                     if (ec.aiInVlsi)
-                                        derived.push({ key: 'aiInVlsi', name: 'AI-Powered VLSI: Next-Gen Design Verification', day: 'Day 3 — 20 Mar', note: '9:30 – 11:00 AM' })
+                                        derived.push({ key: 'aiInVlsi', name: 'AI-Powered VLSI: Next-Gen Design Verification', day: 'Day 3 — 19 Mar', note: '9:30 – 11:00 AM' })
                                     if (ec.treasureHunt)
-                                        derived.push({ key: 'treasureHunt', name: 'Silicon Jackpot (Treasure Hunt)', day: 'Day 3 — 20 Mar', note: 'Team-based treasure hunt' })
+                                        derived.push({ key: 'treasureHunt', name: 'Silicon Jackpot (Treasure Hunt)', day: 'Day 3 — 19 Mar', note: 'Team-based treasure hunt' })
                                     if (ec.silentGallery)
-                                        derived.push({ key: 'silentGallery', name: 'Silicon Silent Gallery', day: 'Day 3 — 20 Mar', note: 'Poster presentation' })
+                                        derived.push({ key: 'silentGallery', name: 'Silicon Silent Gallery', day: 'Day 3 — 19 Mar', note: 'Poster presentation' })
 
                                     // Fallback for legacy users with selectedEvents array
                                     const legacy = (user?.selectedEvents || []).filter(e =>
@@ -457,12 +457,12 @@ const ParticipantDashboard = () => {
 
                                     {/* Boolean toggle events */}
                                     {[
-                                        { key: 'panelDiscussion', label: 'Inaugural Talk & Panel Discussion', day: 'Day 1 — 18 Mar' },
-                                        { key: 'expertInsights', label: 'Expert Insights: VLSI vs Embedded', day: 'Day 2 — 19 Mar' },
-                                        { key: 'aiInVlsi', label: 'AI-Powered VLSI: Next-Gen Design Verification', day: 'Day 3 — 20 Mar' },
-                                        { key: 'sharkTank', label: 'Silicon Shark Tank', day: 'Day 2 — 19 Mar' },
-                                        { key: 'treasureHunt', label: 'Silicon Jackpot (Treasure Hunt)', day: 'Day 3 — 20 Mar' },
-                                        { key: 'silentGallery', label: 'Silicon Silent Gallery', day: 'Day 3 — 20 Mar' },
+                                        { key: 'panelDiscussion', label: 'Inaugural Talk & Panel Discussion', day: 'Day 1 — 17 Mar' },
+                                        { key: 'expertInsights', label: 'Expert Insights: VLSI vs Embedded', day: 'Day 2 — 18 Mar' },
+                                        { key: 'aiInVlsi', label: 'AI-Powered VLSI: Next-Gen Design Verification', day: 'Day 3 — 19 Mar' },
+                                        { key: 'sharkTank', label: 'Silicon Shark Tank', day: 'Day 2 — 18 Mar' },
+                                        { key: 'treasureHunt', label: 'Silicon Jackpot (Treasure Hunt)', day: 'Day 3 — 19 Mar' },
+                                        { key: 'silentGallery', label: 'Silicon Silent Gallery', day: 'Day 3 — 19 Mar' },
                                     ].map(ev => {
                                         const enrolled = user?.eventChoices?.[ev.key] === true
                                         const restricted = ev.key === 'treasureHunt' && !isTreasureHuntEligible

@@ -34,7 +34,7 @@ const buildRawEmail = ({ to, subject, html }) => {
   // Encode HTML as base64, split into 76-char lines per RFC 2045
   const htmlBase64 = Buffer.from(html, 'utf-8').toString('base64').replace(/(.{76})/g, '$1\r\n');
   const raw = [
-    `From: "Semiconductor Summit 3.0" <${EMAIL_USER}>`,
+    `From: "Semiconductor Summit 2.0" <${EMAIL_USER}>`,
     `To: ${to}`,
     `Subject: ${encodeSubject(subject)}`,
     `MIME-Version: 1.0`,
@@ -99,7 +99,7 @@ const baseTemplate = ({ accentColor, contentHtml }) => `
   <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="color-scheme" content="light" />
-  <title>Semiconductor Summit 3.0</title>
+  <title>Semiconductor Summit 2.0</title>
   <style type="text/css">
     /* Reset */
     body, table, td, a { -webkit-text-size-adjust: 100%; -ms-text-size-adjust: 100%; }
@@ -151,11 +151,11 @@ const baseTemplate = ({ accentColor, contentHtml }) => `
                     <p style="margin:0;font-family:Arial,sans-serif;font-size:18px;font-weight:700;
                       color:#ffffff;letter-spacing:0.06em;text-transform:uppercase;line-height:1.2;">
                       Semiconductor Summit
-                      <span style="color:${accentColor};">&nbsp;3.0</span>
+                      <span style="color:${accentColor};">&nbsp;2.0</span>
                     </p>
                     <p style="margin:4px 0 0;font-family:Arial,sans-serif;font-size:11px;
                       color:#64748b;letter-spacing:0.14em;text-transform:uppercase;">
-                      CHARUSAT University &nbsp;|&nbsp; March 2027
+                      CHARUSAT University &nbsp;|&nbsp; March 2026
                     </p>
                   </td>
                 </tr>
@@ -179,7 +179,7 @@ const baseTemplate = ({ accentColor, contentHtml }) => `
           <tr>
             <td style="background:#f8fafc;border-top:1px solid #e2e8f0;padding:24px 40px;text-align:center;">
               <p style="margin:0 0 6px;font-family:Arial,sans-serif;font-size:12px;color:#94a3b8;">
-                This email was sent by the Semiconductor Summit 3.0 team.
+                This email was sent by the Semiconductor Summit 2.0 team.
               </p>
               <p style="margin:0;font-family:Arial,sans-serif;font-size:11px;color:#cbd5e1;">
                 Electronics &amp; Communication Dept &nbsp;&bull;&nbsp; CHARUSAT University, Changa, Gujarat
@@ -312,7 +312,7 @@ const sendCredentialsEmail = async (user, password) => {
 
   const contentHtml = `
       ${greeting(user.name)}
-      ${bodyText('Your registration for <strong>Semiconductor Summit 3.0</strong> has been verified. Your participant account is now active — use the credentials below to sign in.')}
+      ${bodyText('Your registration for <strong>Semiconductor Summit 2.0</strong> has been verified. Your participant account is now active — use the credentials below to sign in.')}
 
       ${sectionCard('Your Login Credentials', `
         ${credentialBox('Email / Username', user.email)}
@@ -334,7 +334,7 @@ const sendCredentialsEmail = async (user, password) => {
 
   const sent = await sendWithRetry({
     to: user.email,
-    subject: 'Your Semiconductor Summit 3.0 Login Credentials',
+    subject: 'Your Semiconductor Summit 2.0 Login Credentials',
     html
   });
   if (sent) {
@@ -351,7 +351,7 @@ const sendCredentialsEmail = async (user, password) => {
 const sendRejectionEmail = async (user, reason) => {
   const contentHtml = `
       ${greeting(user.name)}
-      ${bodyText('Thank you for registering for <strong>Semiconductor Summit 3.0</strong>. Unfortunately, we were unable to verify your payment details and could not activate your account at this time.')}
+      ${bodyText('Thank you for registering for <strong>Semiconductor Summit 2.0</strong>. Unfortunately, we were unable to verify your payment details and could not activate your account at this time.')}
 
       ${sectionCard('Reason for Rejection', `
         <p style="margin:0;font-family:Arial,sans-serif;font-size:15px;color:#991b1b;line-height:1.7;">
@@ -372,7 +372,7 @@ const sendRejectionEmail = async (user, reason) => {
 
   const sent = await sendWithRetry({
     to: user.email,
-    subject: 'Semiconductor Summit 3.0 - Registration Status Update',
+    subject: 'Semiconductor Summit 2.0 - Registration Status Update',
     html
   });
   if (sent) console.log(`✅ Rejection email sent to ${user.email}`);
@@ -386,7 +386,7 @@ const sendRejectionEmail = async (user, reason) => {
 const sendPasswordResetEmail = async (user, newPassword) => {
   const contentHtml = `
       ${greeting(user.name)}
-      ${bodyText('Your password for <strong>Semiconductor Summit 3.0</strong> has been reset. Use the new credentials below to sign in to your participant dashboard.')}
+      ${bodyText('Your password for <strong>Semiconductor Summit 2.0</strong> has been reset. Use the new credentials below to sign in to your participant dashboard.')}
 
       ${sectionCard('New Login Credentials', `
         ${credentialBox('Email / Username', user.email)}
@@ -404,7 +404,7 @@ const sendPasswordResetEmail = async (user, newPassword) => {
 
   const sent = await sendWithRetry({
     to: user.email,
-    subject: 'Semiconductor Summit 3.0 - Your Password Has Been Reset',
+    subject: 'Semiconductor Summit 2.0 - Your Password Has Been Reset',
     html
   });
   if (sent) console.log(`✅ Password reset email sent to ${user.email}`);
@@ -420,7 +420,7 @@ const sendPasswordResetEmail = async (user, newPassword) => {
 const sendPasswordChangedEmail = async (user) => {
   const contentHtml = `
       ${greeting(user.name)}
-      ${bodyText('Your password for <strong>Semiconductor Summit 3.0</strong> has been successfully changed. You can now sign in with your new password.')}
+      ${bodyText('Your password for <strong>Semiconductor Summit 2.0</strong> has been successfully changed. You can now sign in with your new password.')}
 
       <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation" style="margin-bottom:28px;">
         <tr><td align="center">${ctaButton(LOGIN_URL, 'Sign In Now', '#7c3aed')}</td></tr>
@@ -433,7 +433,7 @@ const sendPasswordChangedEmail = async (user) => {
 
   const sent = await sendWithRetry({
     to: user.email,
-    subject: 'Semiconductor Summit 3.0 \u2014 Password Changed Successfully',
+    subject: 'Semiconductor Summit 2.0 \u2014 Password Changed Successfully',
     html
   });
   if (sent) console.log(`\u2705 Password-changed confirmation email sent to ${user.email}`);
@@ -455,7 +455,7 @@ const sendAnnouncementEmail = async (user, { title, content, targetEvent }) => {
   const contentHtml = `
       ${greeting(user.name)}
       ${audienceNote}
-      ${bodyText(`You have a new announcement from <strong>Semiconductor Summit 3.0</strong>:`)}
+      ${bodyText(`You have a new announcement from <strong>Semiconductor Summit 2.0</strong>:`)}
 
       ${sectionCard(title, `
         <table border="0" cellpadding="0" cellspacing="0" width="100%" role="presentation">
@@ -477,7 +477,7 @@ const sendAnnouncementEmail = async (user, { title, content, targetEvent }) => {
 
   return sendWithRetry({
     to: user.email,
-    subject: `[SS 3.0] ${title}`,
+    subject: `[SS 2.0] ${title}`,
     html
   });
 };
@@ -490,7 +490,7 @@ const sendContactEmail = async ({ name, email, subject, message }) => {
       📩 New Contact Form Submission
     </h2>
     <p style="margin:0 0 24px;font-family:Arial,sans-serif;font-size:14px;color:#64748b;">
-      Someone submitted the contact form on the Semiconductor Summit 3.0 website.
+      Someone submitted the contact form on the Semiconductor Summit 2.0 website.
     </p>
 
     ${sectionCard('Sender Details', `

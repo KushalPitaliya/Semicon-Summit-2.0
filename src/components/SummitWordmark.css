@@ -71,6 +71,8 @@
 @media (max-width: 768px) {
     .summit-wordmark--footer { font-size: 11.5px; }
     .summit-wordmark--login { font-size: 14px; }
-    /* Tagline stays readable on small screens */
-    .summit-wordmark--hero .summit-wordmark-tag { font-size: max(0.2em, 9px); letter-spacing: 0.22em; }
+    /* Tagline stays readable on small screens and within the logo's width */
+    .summit-wordmark--hero .summit-wordmark-tag { font-size: max(0.2em, 9px); letter-spacing: 0.12em; gap: 0.6em; }
+    .summit-wordmark--hero .summit-wordmark-tag::before,
+    .summit-wordmark--hero .summit-wordmark-tag::after { width: 1.6em; }
 }

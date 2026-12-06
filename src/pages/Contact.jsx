@@ -236,7 +236,7 @@ const Contact = () => {
                 {/* CTA */}
                 <div className="contact-cta">
                     <h2>See How It Went</h2>
-                    <p>Photos from all three days of Semiconductor Summit 3.0.</p>
+                    <p>Photos from all three days of Semiconductor Summit 2.0.</p>
                     <Link to="/gallery" className="btn btn-primary btn-large">
                         View Gallery
                     </Link>

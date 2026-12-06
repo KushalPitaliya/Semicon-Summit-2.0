@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { Menu, X } from 'lucide-react'
 import './Navbar.css'
+import SummitWordmark from './SummitWordmark'
 
 const Navbar = () => {
     const [isScrolled, setIsScrolled] = useState(false)
@@ -52,11 +53,7 @@ const Navbar = () => {
         <nav className={`navbar ${isScrolled ? 'navbar-scrolled' : ''} ${isMobileMenuOpen ? 'menu-open' : ''}`}>
             <div className="navbar-container">
                 <Link to="/" className="navbar-logo" style={{ textDecoration: 'none' }}>
-                    <img
-                        src="/images/Logo/Logo of SS.png"
-                        alt="Semiconductor Summit 2.0"
-                        className="navbar-logo-img"
-                    />
+                    <SummitWordmark variant="navbar" className="navbar-logo-img" />
                 </Link>
 
                 <div id="primary-navigation" className={`navbar-links ${isMobileMenuOpen ? 'active' : ''}`} data-lenis-prevent>

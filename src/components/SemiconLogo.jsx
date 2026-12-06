@@ -11,7 +11,7 @@ const SemiconLogo = ({ scale = 1, variant = 'navbar' }) => {
             </div>
             <div className="logo-sub-wrapper">
                 <div className="logo-bar logo-bar-left" />
-                <span className="logo-sub-text">Summit 2.0</span>
+                <span className="logo-sub-text">Summit 3.0</span>
                 <div className="logo-bar logo-bar-right" />
             </div>
         </div>

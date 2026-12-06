@@ -8,6 +8,7 @@ import {
 import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import ParticleField from '../components/ParticleField'
+import SummitWordmark from '../components/SummitWordmark'
 import useScrollReveal from '../hooks/useScrollReveal'
 
 import './Landing.css'
@@ -76,17 +77,13 @@ const Landing = () => {
                     </div>
 
                     <div className="hero-title-wrapper hero-animate hero-animate-delay-1" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', marginTop: '0.5rem' }}>
-                        <img
-                            src="/images/Logo/Logo of SS.png"
-                            alt="Semiconductor Summit 2.0"
-                            className="hero-logo-img"
-                        />
+                        <SummitWordmark variant="hero" tagline as="h1" />
                     </div>
 
                     <div className="hero-info hero-animate hero-animate-delay-3">
                         <div className="hero-info-item">
                             <Calendar size={20} />
-                            <span>March 17-19, 2026</span>
+                            <span>March 18-20, 2027</span>
                         </div>
                         <div className="hero-info-divider" />
                         <div className="hero-info-item">
@@ -139,7 +136,7 @@ const Landing = () => {
                     <div className="hero-cta-card" style={{ maxWidth: '900px', margin: '0 auto' }}>
                         <div className="cta-card-inner">
                             <h3>That&apos;s a <span className="text-gradient">Wrap</span></h3>
-                            <p>Semiconductor Summit 2.0 took place on March 17-19, 2026 at CHARUSAT. Browse photos from all three days, or log in to your dashboard.</p>
+                            <p>Semiconductor Summit 3.0 took place on March 18-20, 2027 at CHARUSAT. Browse photos from all three days, or log in to your dashboard.</p>
 
                             <div className="cta-buttons">
                                 <Link to="/gallery" className="btn btn-primary cta-events-btn">
@@ -239,13 +236,13 @@ const Landing = () => {
                 <div className="container">
                     <div className="section-header section-header-center">
                         <span className="section-tag">About The Summit</span>
-                        <h2>Semiconductor <span className="text-gradient">Summit 2.0</span></h2>
+                        <h2>Semiconductor <span className="text-gradient">Summit 3.0</span></h2>
                     </div>
 
                     <div className="about-summit-content">
                         <div className="about-summit-text" style={{ textAlign: 'justify' }}>
                             <p className="about-lead" style={{ textAlign: 'justify' }}>
-                                Semiconductor Summit 2.0 brought academia and the semiconductor industry together at CHARUSAT.
+                                Semiconductor Summit 3.0 brought academia and the semiconductor industry together at CHARUSAT.
                             </p>
                             <p style={{ textAlign: 'justify' }}>
                                 Over three days, industry leaders, technical experts, researchers and students explored chip design, manufacturing, verification and emerging semiconductor technologies.
@@ -304,7 +301,7 @@ const Landing = () => {
                     <div className="section-header section-header-center">
                         <span className="section-tag">Our Partners</span>
                         <h2>Industry <span className="text-gradient">Partners</span></h2>
-                        <p>Companies that took part in Semiconductor Summit 2.0.</p>
+                        <p>Companies that took part in Semiconductor Summit 3.0.</p>
                     </div>
 
                     <div className="partners-grid">

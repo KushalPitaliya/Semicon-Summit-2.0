@@ -72,7 +72,7 @@ This panel discussion explores:
 • Policy support and talent requirements
 
 Participants will gain insights directly from industry experts shaping India's semiconductor future.`,
-        date: 'Tuesday, March 17, 2026',
+        date: 'Thursday, March 18, 2027',
         time: '11:30 AM – 12:30 PM',
         venue: 'Seminar Hall, First Floor, EC Dept., A6 Building, CHARUSAT',
         fee: 'Included',
@@ -101,7 +101,7 @@ This talk addresses:
 • Skills required for next-generation VLSI engineers
 
 Participants will understand how AI is redefining semiconductor design productivity and verification efficiency.`,
-        date: 'Thursday, March 19, 2026',
+        date: 'Saturday, March 20, 2027',
         time: '09:45 AM – 11:00 AM',
         venue: 'Seminar Hall, First Floor, EC Dept., A6 Building, CHARUSAT',
         fee: 'Included',
@@ -127,7 +127,7 @@ Key discussion points include:
 • Career progression opportunities
 
 This session aims to provide clarity for students at early academic stages.`,
-        date: 'Wednesday, March 18, 2026',
+        date: 'Friday, March 19, 2027',
         time: '09:45 AM – 11:00 AM',
         venue: 'Seminar Hall, First Floor, EC Dept., A6 Building, CHARUSAT',
         fee: 'Included',
@@ -158,7 +158,7 @@ The session covers:
 Participants will gain practical exposure to real-world RTL design and verification strategies aligned with current industry expectations.
 
 Recommended For: 3rd and 4th year students only.`,
-        date: 'Tuesday, March 17, 2026',
+        date: 'Thursday, March 18, 2027',
         time: '01:30 PM – 04:30 PM',
         venue: 'Seminar Hall, First Floor, EC Dept., A6 Building, CHARUSAT',
         fee: 'Included',
@@ -188,7 +188,7 @@ Workshop Coverage:
 • Running and testing simple hardware designs
 
 Recommended For: 1st and 2nd year students.`,
-        date: 'Tuesday, March 17, 2026',
+        date: 'Thursday, March 18, 2027',
         time: '01:30 PM – 04:30 PM',
         venue: 'Lab No. 231, First Floor, EC Dept., A6 Building, CHARUSAT',
         fee: 'Included',
@@ -209,7 +209,7 @@ Recommended For: 1st and 2nd year students.`,
         description: 'Industry-driven idea pitching. Winners receive a free industry internship.',
         fullDescription: `This competition is open to undergraduate engineering students, with a maximum of two members per team. Cross-department participation is encouraged, and each team must nominate one Team Leader for official communication. Teams are required to pitch original, innovation-driven ideas related to Semiconductor Design & Technology, VLSI (RTL to GDS, Physical Design, Verification), Embedded Systems & FPGA-based solutions, Hardware–Software Co-Design, AI/ML Accelerators & Edge Computing, Low-Power and High-Performance Design, Semiconductor Manufacturing Challenges, EDA Tools & Automation, or Smart Electronic/System-Level solutions. AI-generated or plagiarized content is strictly prohibited and may lead to disqualification.
 The event consists of two rounds. In Round 1 (Idea Screening), teams must submit an original idea (maximum 200 words) clearly outlining the problem statement, existing system loopholes, proposed solution, application/use-case, innovation aspect, technical domain (VLSI-focused), and a supporting visual such as a block diagram, mind map, or execution flow. Shortlisted teams will advance to Round 2, where they will deliver a 10-minute live pitch (7-minute presentation + 3-minute Q&A) before an expert jury; slides and system architecture diagrams are allowed, while a working demo is not mandatory. Final evaluation will be conducted solely by the expert jury, and their decision will be final and binding. Selected teams will receive internship opportunities (per team), industry mentorship, and technical feedback for idea refinement; however, no cash prize or financial funding will be provided. All eligible participants will receive participation certificates and digital badges, and winners will be awarded a free industry internship. Professional conduct, strict adherence to time limits, and originality are mandatory throughout the competition, and organizers reserve the right to modify rules if required.`,
-        date: 'Wednesday, March 18, 2026',
+        date: 'Friday, March 19, 2027',
         time: '12:30 PM – 04:30 PM',
         venue: 'Semiconductor Design Excellence Hub, EC Dept., A6 Building, CHARUSAT',
         fee: 'Prize Pool',
@@ -241,7 +241,7 @@ A clue-based technical hunt that tests Digital Electronics skills.
 
 Round 3: Kaun Banega Summit Samrat (The FPGA FaceOff)
 No Verilog coding, just press and play on the FPGA. Participants will compete using hands-on FPGA-based challenges focused on logic implementation and hardware interaction.`,
-        date: 'Thursday, March 19, 2026',
+        date: 'Saturday, March 20, 2027',
         time: '12:10 PM – 03:30 PM',
         venue: 'EC Department, A6 Building, CHARUSAT',
         fee: 'Prize Pool',
@@ -264,7 +264,7 @@ Activities include:
 • Truth or Dare: electronics edition
 • Join the Circuit: rapid connection logic challenge
 • Mini hardware-based problem-solving tasks`,
-        date: 'Thursday, March 19, 2026',
+        date: 'Saturday, March 20, 2027',
         time: '12:10 PM – 03:30 PM',
         venue: 'EC Department, A6 Building, CHARUSAT',
         fee: 'Included',
@@ -290,7 +290,7 @@ Each poster includes a QR code enabling attendees to:
 • Access detailed technical explanations
 • Submit questions digitally
 • Provide structured feedback`,
-        date: 'March 17–19, 2026 (All Days)',
+        date: 'March 18–20, 2027 (All Days)',
         time: '09:30 AM – 04:30 PM',
         venue: 'EC Square, EC Dept., A6 Building, CHARUSAT',
         fee: 'Included',
@@ -323,7 +323,7 @@ Conducted by industry experts from Monk9, this session provides participants wit
 • Semiconductor fabrication fundamentals
 • Chip design and verification workflow
 • Industry toolchains and development stages`,
-        date: 'March 17–19, 2026 (All Days)',
+        date: 'March 18–20, 2027 (All Days)',
         time: '09:30 AM – 04:30 PM',
         venue: 'CSPIT Lawn, Ground Floor, CHARUSAT',
         fee: 'Included',
@@ -555,7 +555,7 @@ const Events = () => {
                 <div className="events-cta-container">
                     <div className="events-cta-content">
                         <h2>See How It <span className="text-gradient">Went</span></h2>
-                        <p>Semiconductor Summit 2.0 took place on March 17-19, 2026. Browse photos from all three days.</p>
+                        <p>Semiconductor Summit 3.0 took place on March 18-20, 2027. Browse photos from all three days.</p>
                         <div className="events-cta-features">
                             <div className="events-cta-feature">
                                 <div className="events-cta-icon">

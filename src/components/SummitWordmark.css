@@ -1,0 +1,80 @@
+/* Semiconductor Summit 3.0 wordmark — Bodoni Moda, Ivory & Champagne */
+
+.summit-wordmark {
+    --wordmark-ivory: #F7ECD4;
+    --wordmark-gold: linear-gradient(180deg, #F3DC97 0%, #D4AF37 100%);
+    --wordmark-tag: #E2CEAA;
+    --wordmark-rule: rgba(212, 175, 55, 0.6);
+
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    font-family: 'Bodoni Moda', 'Playfair Display', Georgia, serif;
+    font-optical-sizing: auto;
+    line-height: 1;
+    text-align: center;
+    white-space: nowrap;
+    /* Full-height numerals so "3.0" lines up with SUMMIT */
+    font-variant-numeric: lining-nums;
+    font-feature-settings: "lnum" 1;
+    user-select: none;
+}
+
+.summit-wordmark-top {
+    font-size: 1em;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--wordmark-ivory);
+}
+
+.summit-wordmark-bottom {
+    margin-top: 0.12em;
+    font-size: 0.77em;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    background: var(--wordmark-gold);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+.summit-wordmark-tag {
+    display: flex;
+    align-items: center;
+    gap: 0.9em;
+    margin-top: 1.5em;
+    font-family: var(--font-body);
+    font-size: 0.21em;
+    font-weight: 500;
+    letter-spacing: 0.32em;
+    text-transform: uppercase;
+    color: var(--wordmark-tag);
+}
+
+.summit-wordmark-tag::before,
+.summit-wordmark-tag::after {
+    content: '';
+    width: 3em;
+    height: 1px;
+    background: var(--wordmark-rule);
+}
+
+/* Sizes: "SEMICONDUCTOR" is ~9.2em wide, so these match the old logo's footprint */
+.summit-wordmark--navbar { font-size: 14px; }
+.summit-wordmark--footer { font-size: 16px; }
+.summit-wordmark--login { font-size: 18px; }
+.summit-wordmark--loader { font-size: 13px; }
+
+.summit-wordmark--hero {
+    font-size: min(61px, 9.4vw);
+    filter: drop-shadow(0 8px 28px rgba(2, 12, 8, 0.55));
+}
+
+@media (max-width: 768px) {
+    .summit-wordmark--footer { font-size: 13px; }
+    .summit-wordmark--login { font-size: 16px; }
+    /* Tagline stays readable on small screens */
+    .summit-wordmark--hero .summit-wordmark-tag { font-size: max(0.21em, 9px); letter-spacing: 0.22em; }
+}

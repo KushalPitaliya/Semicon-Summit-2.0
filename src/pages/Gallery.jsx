@@ -13,7 +13,7 @@ const GALLERY_DAYS = [
     {
         id: 'day-1',
         label: 'Day 1',
-        date: 'Tuesday, March 17, 2026',
+        date: 'Thursday, March 18, 2027',
         color: '#6DC49E',
         title: 'Panel discussion and workshops',
         description: 'Day 1 opened with the lamp lighting and an industry panel on fabless semiconductor innovation, from RTL to ASIC and SoC implementation. In the afternoon, two hands-on workshops ran in parallel: industry-ready RTL with self-checking testbenches, and getting started with Verilog and FPGA.',
@@ -35,7 +35,7 @@ const GALLERY_DAYS = [
     {
         id: 'day-2',
         label: 'Day 2',
-        date: 'Wednesday, March 18, 2026',
+        date: 'Friday, March 19, 2027',
         color: '#D8B774',
         title: 'Career talk, pitching and live demos',
         description: 'Day 2 began with an insight session on Embedded Systems vs VLSI. Students then pitched their ideas to industry at Silicon Shark Tank, saw how sand becomes a chip at the Monk9 stall, and presented posters and projects at the Silent Silicon Gallery.',
@@ -57,7 +57,7 @@ const GALLERY_DAYS = [
     {
         id: 'day-3',
         label: 'Day 3',
-        date: 'Thursday, March 19, 2026',
+        date: 'Saturday, March 20, 2027',
         color: '#A6DFC4',
         title: 'AI in VLSI and the competitions',
         description: 'Day 3 started with a deep-dive session on AI-powered VLSI and the next generation of design verification engineers. The afternoon belonged to The Silicon Jackpot treasure hunt, ending in its FPGA round, Kaun Banega Summit Samrat, alongside the Silicon PlayZone games.',
@@ -175,10 +175,10 @@ const Gallery = () => {
                 <div className="gallery-hero-content">
                     <div className="gallery-hero-badge">
                         <Camera size={16} />
-                        <span>March 17–19, 2026</span>
+                        <span>March 18–20, 2027</span>
                     </div>
                     <h1>Summit <span className="text-gradient">Gallery</span></h1>
-                    <p>Photos from three days of panels, workshops, expert talks, pitching and competitions at Semiconductor Summit 2.0.</p>
+                    <p>Photos from three days of panels, workshops, expert talks, pitching and competitions at Semiconductor Summit 3.0.</p>
                     <div className="gallery-hero-stats">
                         <div><strong>{GALLERY_DAYS.length}</strong><span>Days</span></div>
                         <div><strong>{TOTAL_EVENTS}</strong><span>Events</span></div>

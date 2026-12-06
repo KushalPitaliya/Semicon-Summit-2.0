@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import { Mail, Phone, MapPin, Linkedin, Twitter, Instagram, Youtube, Facebook } from 'lucide-react'
 import './Footer.css'
+import SummitWordmark from './SummitWordmark'
 
 const Footer = () => {
     const currentYear = new Date().getFullYear()
@@ -32,11 +33,11 @@ const Footer = () => {
                     {/* Brand Column */}
                     <div className="footer-brand">
                         <Link to="/" className="footer-logo">
-                            <img src="/images/Logo/Logo of SS.png" alt="Semiconductor Summit Logo" className="footer-logo-img" />
+                            <SummitWordmark variant="footer" />
                             <img src="/images/Logo/Charusat logo.png" alt="CHARUSAT Logo" className="footer-logo-charusat" />
                         </Link>
                         <p className="footer-description">
-                            A three-day semiconductor summit at CHARUSAT, March 17-19, 2026, with
+                            A three-day semiconductor summit at CHARUSAT, March 18-20, 2027, with
                             workshops, a panel discussion, expert talks and technical competitions.
                         </p>
                         <div className="social-links">
@@ -96,7 +97,7 @@ const Footer = () => {
                 </div>
 
                 <div className="footer-bottom">
-                    <p>&copy; {currentYear} Semiconductor Summit 2.0. All rights reserved.</p>
+                    <p>&copy; {currentYear} Semiconductor Summit 3.0. All rights reserved.</p>
                 </div>
             </div>
         </footer>

@@ -4,6 +4,7 @@ import { Cpu, Mail, Lock, ArrowRight, AlertCircle, Eye, EyeOff, CheckCircle } fr
 import { useAuth } from '../context/AuthContext'
 import api from '../services/api'
 import ParticleField from '../components/ParticleField'
+import SummitWordmark from '../components/SummitWordmark'
 import './Login.css'
 
 const Login = () => {
@@ -150,11 +151,7 @@ const Login = () => {
                 <div className="login-card">
                     <div className="login-header">
                         <Link to="/" className="login-logo">
-                            <img 
-                                src="/images/Logo/Logo of SS.png" 
-                                alt="Semiconductor Summit 2.0" 
-                                className="login-logo-img"
-                            />
+                            <SummitWordmark variant="login" />
                         </Link>
                         <h1>Welcome Back</h1>
                         <p>Enter your credentials to access your dashboard</p>
@@ -246,7 +243,7 @@ const Login = () => {
 
                     <div className="login-footer">
                         <p>
-                            Registration for Summit 2.0 has closed. Need help?{' '}
+                            Registration for Summit 3.0 has closed. Need help?{' '}
                             <Link to="/contact">
                                 Contact us
                             </Link>

@@ -25,7 +25,7 @@ const Speakers = () => {
                         <span>Speaker Lineup</span>
                     </div>
                     <h1>Meet Our <span className="text-gradient">Speakers</span></h1>
-                    <p>The industry leaders, jury members and workshop experts who spoke at Semiconductor Summit 2.0.</p>
+                    <p>The industry leaders, jury members and workshop experts who spoke at Semiconductor Summit 3.0.</p>
                 </div>
             </section>
 

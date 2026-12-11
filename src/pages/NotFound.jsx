@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Home, ArrowLeft, Cpu, CircuitBoard, Zap } from 'lucide-react';
-import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import ParticleField from '../components/ParticleField';
 import './NotFound.css';
@@ -9,7 +8,6 @@ import './NotFound.css';
 const NotFound = () => {
     return (
         <div className="not-found-page">
-            <Navbar />
 
             <section className="not-found-hero">
                 <div className="hero-bg">

@@ -1,4 +1,3 @@
-import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import ParticleField from '../components/ParticleField';
 import {
@@ -6,12 +5,12 @@ import {
     Zap, Target, GraduationCap, Mail, ExternalLink,
     PlayCircle, BookOpen, Award, MapPin, Linkedin
 } from 'lucide-react';
+import SpeakerCard from '../components/SpeakerCard';
 import './Speakers.css';
 
 const Speakers = () => {
     return (
         <div className="speakers-page">
-            <Navbar />
 
             {/* Hero */}
             <section className="speakers-hero">
@@ -62,21 +61,7 @@ const Speakers = () => {
                                     { name: 'Mr. Marmik Bhatt', role: 'Founder & CEO, Monk9 Tech Private Limited', photo: '/images/panelists/panelist/marmik_bhatt.jpg' },
                                     { name: 'Mr. Nikul Shah', role: 'CEO, IndiSemic', photo: '/images/panelists/panelist/nikul_shah.jpg' }
                                 ].map((shark, i) => (
-                                    <div key={i} className="speaker-profile-card theme-amber" style={{ animationDelay: `${i * 0.2}s` }}>
-                                        <div className="speaker-profile-photo-wrap">
-                                            <img
-                                                src={shark.photo}
-                                                alt={shark.name}
-                                                className="speaker-profile-photo"
-                                                onError={e => { e.currentTarget.src = ''; e.currentTarget.parentElement.style.background = 'rgba(216, 183, 116, 0.08)'; }}
-                                            />
-                                            <div className="speaker-profile-glow" />
-                                        </div>
-                                        <div className="speaker-profile-info">
-                                            <div className="speaker-profile-name">{shark.name}</div>
-                                            <div className="speaker-profile-role">{shark.role}</div>
-                                        </div>
-                                    </div>
+                                    <SpeakerCard key={i} name={shark.name} role={shark.role} photo={shark.photo} />
                                 ))}
                             </div>
                         </div>
@@ -111,21 +96,7 @@ const Speakers = () => {
                                     { name: 'Mr. Mufaddal Saifee', role: 'Technical Director, SiFive', photo: '/images/panelists/panelist/mufaddal_saifee.jpg' },
                                     { name: 'Mr. Marmik Bhatt', role: 'Founder & CEO, Monk9 Tech Private Limited', photo: '/images/panelists/panelist/marmik_bhatt.jpg' }
                                 ].map((panelist, i) => (
-                                    <div key={i} className="speaker-profile-card theme-green" style={{ animationDelay: `${i * 0.15}s` }}>
-                                        <div className="speaker-profile-photo-wrap">
-                                            <img
-                                                src={panelist.photo}
-                                                alt={panelist.name}
-                                                className="speaker-profile-photo"
-                                                onError={e => { e.currentTarget.src = ''; e.currentTarget.parentElement.style.background = 'rgba(58, 161, 118, 0.1)'; }}
-                                            />
-                                            <div className="speaker-profile-glow" />
-                                        </div>
-                                        <div className="speaker-profile-info">
-                                            <div className="speaker-profile-name">{panelist.name}</div>
-                                            <div className="speaker-profile-role">{panelist.role}</div>
-                                        </div>
-                                    </div>
+                                    <SpeakerCard key={i} name={panelist.name} role={panelist.role} photo={panelist.photo} />
                                 ))}
                             </div>
                         </div>
@@ -157,15 +128,7 @@ const Speakers = () => {
                             <div className="expert-profile-layout">
                                 {/* Photo Column */}
                                 <div className="expert-photo-col">
-                                    <div className="expert-photo-wrap">
-                                        <img
-                                            src="/images/panelists/panelist/krunal_patel.jpeg"
-                                            alt="Krunal Patel"
-                                            className="expert-photo"
-                                            onError={e => { e.currentTarget.style.display = 'none'; e.currentTarget.parentElement.classList.add('expert-photo-fallback'); }}
-                                        />
-                                        <div className="expert-photo-ring" />
-                                    </div>
+                                    <SpeakerCard photo="/images/panelists/panelist/krunal_patel.jpeg" size="lg" />
                                     <div className="expert-memberships">
                                         {['Forbes Tech Council', 'IEEE Senior Member', 'Sigma Xi', 'SCRS Distinguished'].map(m => (
                                             <span key={m} className="expert-membership-badge">{m}</span>
@@ -260,21 +223,7 @@ const Speakers = () => {
                                     { name: 'Kaushal Modi', role: 'Associate Director (Design Verification) · eInfochips (An Arrow Company)', photo: '/images/panelists/Kausal_Modi.jpeg' },
                                     { name: 'Ashish Christain', role: 'Senior Design Verification Engineer · eInfochips (An Arrow Company)', photo: '/images/panelists/Ashish_Christain.jpeg' }
                                 ].map((instructor, i) => (
-                                    <div key={i} className="speaker-profile-card" style={{ animationDelay: `${i * 0.2}s` }}>
-                                        <div className="speaker-profile-photo-wrap">
-                                            <img
-                                                src={instructor.photo}
-                                                alt={instructor.name}
-                                                className="speaker-profile-photo"
-                                                onError={e => { e.currentTarget.src = ''; e.currentTarget.parentElement.style.background = 'rgba(58, 161, 118, 0.1)'; }}
-                                            />
-                                            <div className="speaker-profile-glow" />
-                                        </div>
-                                        <div className="speaker-profile-info">
-                                            <div className="speaker-profile-name">{instructor.name}</div>
-                                            <div className="speaker-profile-role">{instructor.role}</div>
-                                        </div>
-                                    </div>
+                                    <SpeakerCard key={i} name={instructor.name} role={instructor.role} photo={instructor.photo} />
                                 ))}
                             </div>
                         </div>

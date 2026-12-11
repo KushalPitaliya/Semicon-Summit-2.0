@@ -1,10 +1,12 @@
-import { Suspense, lazy } from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { Suspense, lazy, useEffect } from 'react'
+import { Routes, Route, useLocation } from 'react-router-dom'
 import { AuthProvider } from './context/AuthContext'
 import ProtectedRoute from './components/ProtectedRoute'
 import ScrollToTop from './components/ScrollToTop'
 import ChipCursor from './components/ChipCursor'
 import CircuitTraces from './components/CircuitTraces'
+import Navbar from './components/Navbar'
+import { basePath, editionFromPath, EDITIONS } from './lib/edition'
 import { useCircuitRipple } from './hooks/useSemiconductorEffects'
 
 // ── Eagerly loaded (above the fold, needed instantly) ──
@@ -25,21 +27,44 @@ const ParticipantDashboard = lazy(() => import('./pages/ParticipantDashboard'))
 const CoordinatorDashboard = lazy(() => import('./pages/CoordinatorDashboard'))
 const FacultyDashboard = lazy(() => import('./pages/FacultyDashboard'))
 const NotFound = lazy(() => import('./pages/NotFound'))
+// Local test environment only: one-click sign-in (see TESTING.md)
+const TEST_MODE = import.meta.env.VITE_TEST_MODE === 'true'
+// Only in the test environment: in the live build TEST_MODE is false, so this page isn't even bundled
+const TestLogin = TEST_MODE ? lazy(() => import('./pages/TestLogin')) : null
+
+// ── Semiconductor Summit 3.0 (upcoming edition, under /summit-3) ──
+const Landing3 = lazy(() => import('./pages/summit3/Landing3'))
+const Speakers3 = lazy(() => import('./pages/summit3/Speakers3'))
+const ComingSoon3 = lazy(() => import('./pages/summit3/ComingSoon3'))
 
 // Minimal fallback — no spinner, just calm bottle-green shell so there's no flash
 const PageShell = () => (
   <div style={{ minHeight: '100vh', background: '#061A12' }} />
 )
 
+// Pages that never showed the site navbar keep their own full-screen layout
+const NO_NAVBAR = ['/login', '/register']
+const showsNavbar = (pathname) => {
+  const page = basePath(pathname)
+  return !NO_NAVBAR.includes(page) && !page.startsWith('/dashboard') && !(TEST_MODE && page.startsWith('/__test'))
+}
+
 function App() {
   // Enable semiconductor-themed click ripples
   useCircuitRipple();
+  const { pathname } = useLocation();
+
+  // The browser tab names the edition being viewed
+  useEffect(() => {
+    document.title = EDITIONS[editionFromPath(pathname)].name;
+  }, [pathname]);
 
   return (
     <AuthProvider>
       <ScrollToTop />
       <ChipCursor />
       <CircuitTraces />
+      {showsNavbar(pathname) && <Navbar />}
       <Suspense fallback={<PageShell />}>
         <Routes>
           {/* Public Routes */}
@@ -54,6 +79,19 @@ function App() {
           <Route path="/committee" element={<Committee />} />
           <Route path="/travel" element={<Travel />} />
           <Route path="/gallery" element={<Gallery />} />
+
+          {/* Semiconductor Summit 3.0 */}
+          <Route path="/summit-3" element={<Landing3 />} />
+          <Route path="/summit-3/about" element={<About edition="3.0" />} />
+          <Route path="/summit-3/events" element={<ComingSoon3 kind="events" />} />
+          <Route path="/summit-3/schedule" element={<ComingSoon3 kind="schedule" />} />
+          <Route path="/summit-3/speakers" element={<Speakers3 />} />
+          <Route path="/summit-3/gallery" element={<ComingSoon3 kind="gallery" />} />
+          <Route path="/summit-3/travel" element={<Travel edition="3.0" />} />
+          <Route path="/summit-3/committee" element={<Committee edition="3.0" />} />
+          <Route path="/summit-3/contact" element={<Contact edition="3.0" />} />
+          <Route path="/summit-3/login" element={<Login />} />
+          <Route path="/summit-3/register" element={<Register />} />
 
           {/* Protected Routes */}
           <Route
@@ -82,6 +120,7 @@ function App() {
           />
 
           {/* 404 Catch-all */}
+          {TEST_MODE && <Route path="/__test/login-as/:who" element={<TestLogin />} />}
           <Route path="*" element={<NotFound />} />
         </Routes>
       </Suspense>

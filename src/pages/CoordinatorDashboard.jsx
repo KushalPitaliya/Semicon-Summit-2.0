@@ -5,6 +5,7 @@ import {
     Plus, Trash2, CheckCircle, X, AlertCircle
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import GooeyTabs from '../components/GooeyTabs'
 import api from '../services/api'
 import './Dashboard.css'
 
@@ -186,18 +187,15 @@ const CoordinatorDashboard = () => {
                     </div>
                 </div>
 
-                <nav className="sidebar-nav">
-                    {tabs.map(tab => (
-                        <button
-                            key={tab.id}
-                            onClick={() => setActiveTab(tab.id)}
-                            className={`nav-item ${activeTab === tab.id ? 'active' : ''}`}
-                        >
-                            <tab.icon size={20} />
-                            <span>{tab.label}</span>
-                        </button>
-                    ))}
-                </nav>
+                <div className="sidebar-nav">
+                    <GooeyTabs
+                        vertical
+                        items={tabs.map(tab => ({ label: tab.label, icon: <tab.icon size={20} /> }))}
+                        activeIndex={tabs.findIndex(tab => tab.id === activeTab)}
+                        onSelect={(i) => setActiveTab(tabs[i].id)}
+                        ariaLabel="Dashboard sections"
+                    />
+                </div>
 
                 <div className="sidebar-footer">
                     <button onClick={handleLogout} className="logout-btn">

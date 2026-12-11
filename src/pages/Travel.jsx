@@ -5,7 +5,6 @@ import {
     ChevronDown, ExternalLink, Navigation, ArrowRight,
     Sparkles, Info, Building2
 } from 'lucide-react';
-import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import ParticleField from '../components/ParticleField';
 import './Travel.css';
@@ -184,7 +183,7 @@ const TRANSPORT_CITIES = [
 
 // ── Component ─────────────────────────────────────────────────────────────────
 
-const Travel = () => {
+const Travel = ({ edition = '2.0' }) => {
     const [openCity, setOpenCity] = useState(0); // first city open by default
 
     const toggleCity = (idx) => {
@@ -193,7 +192,6 @@ const Travel = () => {
 
     return (
         <div className="travel-page">
-            <Navbar />
 
             {/* ── HERO ── */}
             <section className="travel-hero">
@@ -209,7 +207,7 @@ const Travel = () => {
                         <span>Getting Here</span>
                     </div>
                     <h1>Travel <span className="text-gradient">&amp; Stay</span></h1>
-                    <p>Everything you need to plan your trip to Semiconductor Summit 2.0 at CHARUSAT, Changa.</p>
+                    <p>Everything you need to plan your trip to Semiconductor Summit {edition} at CHARUSAT, Changa.</p>
                 </div>
             </section>
 

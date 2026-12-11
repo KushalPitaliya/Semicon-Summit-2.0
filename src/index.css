@@ -892,3 +892,13 @@ a {
     transform: none;
   }
 }
+
+/* Native dropdown lists follow the dark theme (browsers default to white) */
+select {
+    color-scheme: dark;
+}
+
+select option {
+    background-color: #0B2318;
+    color: #F4EFE4;
+}

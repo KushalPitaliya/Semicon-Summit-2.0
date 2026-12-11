@@ -67,6 +67,12 @@ const userSchema = new mongoose.Schema({
         type: String,
         enum: ['1st Year', '2nd Year', '3rd Year', '4th Year', '']
     },
+    // Only used to pick a matching dashboard avatar
+    gender: {
+        type: String,
+        enum: ['male', 'female', 'other', ''],
+        default: ''
+    },
     eventChoices: {
         day1Workshop: {
             type: String,

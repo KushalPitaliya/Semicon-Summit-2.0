@@ -1,12 +1,12 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Target, ArrowRight, Image, ExternalLink } from 'lucide-react';
-import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import ParticleField from '../components/ParticleField';
 import './About.css';
 
-const About = () => {
+const About = ({ edition = '2.0' }) => {
+    const is3 = edition === '3.0';
     const [selectedImage, setSelectedImage] = useState(null); // { image, title } of the open photo
 
     // Lock page scroll and allow Escape to close while the photo is open
@@ -48,13 +48,14 @@ const About = () => {
                 <div className="hero-glow hero-glow-2" />
                 <ParticleField count={40} />
             </div>
-            <Navbar />
 
             <div className="about-container" style={{ position: 'relative', zIndex: 1 }}>
                 <header className="about-hero">
                     <h1>About the <span className="text-gradient">Summit</span></h1>
                     <p className="about-hero-subtitle">
-                        Semiconductor Summit 2.0 was hosted by the V. T. Patel Department of Electronics &amp; Communication Engineering, CSPIT, CHARUSAT on March 17-19, 2026.
+                        {is3
+                            ? 'Semiconductor Summit 3.0 will be hosted by the V. T. Patel Department of Electronics & Communication Engineering, CSPIT, CHARUSAT on March 18-20, 2027.'
+                            : 'Semiconductor Summit 2.0 was hosted by the V. T. Patel Department of Electronics & Communication Engineering, CSPIT, CHARUSAT on March 17-19, 2026.'}
                     </p>
                 </header>
 
@@ -103,7 +104,8 @@ const About = () => {
                     <p>To empower the next generation of semiconductor engineers by integrating academic excellence with industry exposure and innovation-led learning.</p>
                 </section>
 
-                {/* ====== GLIMPSES SECTION ====== */}
+                {/* ====== GLIMPSES SECTION (2.0 only: 3.0 has no photos yet) ====== */}
+                {!is3 && (
                 <section className="glimpse-section">
                     <h2>Glimpse of <span className="text-gradient">Summit 1.0</span></h2>
                     <p className="glimpse-subtitle">Relive the moments from our previous summit.</p>
@@ -125,10 +127,11 @@ const About = () => {
                         ))}
                     </div>
                 </section>
+                )}
 
-                {/* Who It Was For */}
+                {/* Who It Is For */}
                 <section className="audience-section">
-                    <h2>Who It Was For</h2>
+                    <h2>{is3 ? 'Who It Is For' : 'Who It Was For'}</h2>
                     <div className="audience-grid">
                         <div className="audience-card">
                             <h3>Engineering Students</h3>
@@ -145,7 +148,8 @@ const About = () => {
                     </div>
                 </section>
 
-                {/* Stats Section */}
+                {/* Stats Section (2.0 only) */}
+                {!is3 && (
                 <section className="stats-section">
                     <div className="stat-item">
                         <h3>15+</h3>
@@ -164,6 +168,7 @@ const About = () => {
                         <p>Internship Opportunities</p>
                     </div>
                 </section>
+                )}
 
                 {/* Hosted By / Supported By */}
                 <section className="about-hosted-section">
@@ -173,7 +178,7 @@ const About = () => {
                             <div className="hosted-card">
                                 <div className="hosted-logo-box">
                                     <img
-                                        src="/images/logos/vtpatel-logo.jpg"
+                                        src="/images/logos/vtpatel-ec-logo.png"
                                         alt="V. T. Patel Dept. of EC Engineering"
                                         className="hosted-logo-img"
                                         onError={e => { e.currentTarget.style.display = 'none'; e.currentTarget.nextSibling.style.display = 'flex'; }}
@@ -219,13 +224,23 @@ const About = () => {
                 </section>
 
                 {/* Call to Action */}
-                <section className="about-cta">
-                    <h2>See Summit 2.0 in Photos</h2>
-                    <p>Moments from all three days, March 17-19, 2026.</p>
-                    <Link to="/gallery" className="btn btn-primary btn-large">
-                        View Gallery <ArrowRight size={18} />
-                    </Link>
-                </section>
+                {is3 ? (
+                    <section className="about-cta">
+                        <h2>Details Coming Soon</h2>
+                        <p>Events, speakers and the schedule for March 18-20, 2027 will be announced here.</p>
+                        <Link to="/summit-3/contact" className="btn btn-primary btn-large">
+                            Contact Us <ArrowRight size={18} />
+                        </Link>
+                    </section>
+                ) : (
+                    <section className="about-cta">
+                        <h2>See Summit 2.0 in Photos</h2>
+                        <p>Moments from all three days, March 17-19, 2026.</p>
+                        <Link to="/gallery" className="btn btn-primary btn-large">
+                            View Gallery <ArrowRight size={18} />
+                        </Link>
+                    </section>
+                )}
             </div>
 
             {/* Lightbox Modal */}

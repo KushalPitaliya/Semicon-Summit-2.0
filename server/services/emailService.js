@@ -1,4 +1,6 @@
 const { google } = require('googleapis');
+const fs = require('fs');
+const path = require('path');
 
 // Strip any surrounding quotes from env vars (common .env mistake)
 const clean = (v) => (v || '').replace(/^"|"$/g, '').trim();
@@ -71,6 +73,16 @@ const sendMail = async ({ to, subject, html }) => {
 // ── Retry wrapper — up to 3 attempts with exponential back-off ───────────────
 // Delays: 1 s → 2 s → 4 s  (covers transient Gmail API / network blips)
 const sendWithRetry = async (mailOpts, maxAttempts = 3) => {
+  // Local test environment: save the email as an HTML file instead of sending it
+  if (process.env.EMAIL_DRY_RUN === 'true') {
+    const outbox = process.env.EMAIL_OUTBOX_DIR || path.join(__dirname, '..', 'dev', 'outbox');
+    fs.mkdirSync(outbox, { recursive: true });
+    const safeTo = String(mailOpts.to).replace(/[^a-z0-9@._-]/gi, '_');
+    const file = path.join(outbox, `${Date.now()}-${safeTo}.html`);
+    fs.writeFileSync(file, mailOpts.html || '');
+    console.log(`✉️  [test] Email "${mailOpts.subject}" to ${mailOpts.to} saved to ${file}`);
+    return true;
+  }
   let lastErr;
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
     try {
@@ -273,6 +285,10 @@ const generatePassword = () => {
 
 // ── Verify Gmail API ────────────────────────────────────────────────────────
 const verifyEmailTransporter = async () => {
+  if (process.env.EMAIL_DRY_RUN === 'true') {
+    console.log('✉️  Test mode — emails are saved as files, not sent');
+    return true;
+  }
   if (!EMAIL_USER || !GMAIL_CLIENT_ID || !GMAIL_CLIENT_SECRET || !GMAIL_REFRESH_TOKEN) {
     console.warn('⚠️  Gmail API credentials incomplete — emails will NOT be sent');
     return false;

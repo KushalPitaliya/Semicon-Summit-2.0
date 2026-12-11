@@ -1,6 +1,7 @@
 import { useEffect, useState, useRef } from 'react';
 import './PageLoader.css';
 import SummitWordmark from './SummitWordmark';
+import { EDITIONS, editionFromPath } from '../lib/edition';
 
 const FABRICATION_STEPS = [
     "Design & Simulation",
@@ -21,6 +22,8 @@ const ELECTRON_LINES = Array.from({ length: 20 }, (_, i) => ({
 }));
 
 const PageLoader = ({ onLoadComplete }) => {
+    // The loader shows before the router starts, so read the edition from the address bar
+    const edition = EDITIONS[editionFromPath(window.location.pathname)];
     const [progress, setProgress] = useState(0);
     const [isExiting, setIsExiting] = useState(false);
     const onCompleteRef = useRef(onLoadComplete);
@@ -86,13 +89,21 @@ const PageLoader = ({ onLoadComplete }) => {
 
             {/* Brand badge - appears at 20% */}
             <div className={`loader-brand ${progress >= 20 ? 'visible' : ''}`}>
-                <SummitWordmark variant="loader" />
+                {edition.id === '3.0' ? (
+                    <SummitWordmark variant="loader" />
+                ) : (
+                    <div className="brand-text">
+                        SEMICONDUCTOR
+                        <br />
+                        <span className="brand-highlight">SUMMIT 2.0</span>
+                    </div>
+                )}
             </div>
 
             {/* Event badge - appears at 50% */}
             <div className={`loader-event-badge ${progress >= 50 ? 'visible' : ''}`}>
-                <div className="event-date">17–19</div>
-                <div className="event-month">March 2026</div>
+                <div className="event-date">{edition.loaderDays}</div>
+                <div className="event-month">{edition.loaderMonth}</div>
                 <div className="event-divider" />
                 <div className="event-venue">
                     Dept. of Electronics & Communication

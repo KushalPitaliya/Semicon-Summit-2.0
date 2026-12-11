@@ -3,8 +3,8 @@ import { Link, useNavigate, useLocation } from 'react-router-dom'
 import { Cpu, Mail, Lock, ArrowRight, AlertCircle, Eye, EyeOff, CheckCircle } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
 import api from '../services/api'
-import ParticleField from '../components/ParticleField'
-import SummitWordmark from '../components/SummitWordmark'
+import AuthLayout from '../components/auth/AuthLayout'
+import { useEdition } from '../lib/edition'
 import './Login.css'
 
 const Login = () => {
@@ -41,6 +41,7 @@ const Login = () => {
     }, [])
 
     const { login } = useAuth()
+    const edition = useEdition()
     const navigate = useNavigate()
     const location = useLocation()
 
@@ -139,124 +140,109 @@ const Login = () => {
     }
 
     return (
-        <div className="login-page">
-            <div className="login-bg">
-                <div className="login-grid"></div>
-                <div className="login-glow login-glow-1"></div>
-                <div className="login-glow login-glow-2"></div>
-                <ParticleField count={40} />
-            </div>
+        <>
+            <AuthLayout
+                title="Sign in to your account"
+                subtitle="Enter your email below to sign in"
+                quote="Welcome back. The circuit continues."
+            >
+                <form onSubmit={handleSubmit} className="login-form">
+                    {error && (
+                        <div className="login-error">
+                            <AlertCircle size={18} />
+                            <span>{error}</span>
+                        </div>
+                    )}
 
-            <div className="login-container">
-                <div className="login-card">
-                    <div className="login-header">
-                        <Link to="/" className="login-logo">
-                            <SummitWordmark variant="login" />
-                        </Link>
-                        <h1>Welcome Back</h1>
-                        <p>Enter your credentials to access your dashboard</p>
+                    <div className="input-group">
+                        <label htmlFor="email">Email Address</label>
+                        <div className="input-wrapper">
+                            <Mail size={18} className="input-icon" />
+                            <input
+                                type="email"
+                                id="email"
+                                className="input"
+                                placeholder="Enter your email"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                autoComplete="email"
+                            />
+                        </div>
                     </div>
 
-                    <form onSubmit={handleSubmit} className="login-form">
-                        {error && (
-                            <div className="login-error">
-                                <AlertCircle size={18} />
-                                <span>{error}</span>
-                            </div>
-                        )}
-
-                        <div className="input-group">
-                            <label htmlFor="email">Email Address</label>
-                            <div className="input-wrapper">
-                                <Mail size={18} className="input-icon" />
-                                <input
-                                    type="email"
-                                    id="email"
-                                    className="input"
-                                    placeholder="Enter your email"
-                                    value={email}
-                                    onChange={(e) => setEmail(e.target.value)}
-                                    autoComplete="email"
-                                />
-                            </div>
+                    <div className="input-group">
+                        <div className="label-row">
+                            <label htmlFor="password">Password</label>
+                            <button
+                                type="button"
+                                className="forgot-password-link"
+                                onClick={() => setShowForgotModal(true)}
+                            >
+                                Forgot Password?
+                            </button>
                         </div>
-
-                        <div className="input-group">
-                            <div className="label-row">
-                                <label htmlFor="password">Password</label>
-                                <button
-                                    type="button"
-                                    className="forgot-password-link"
-                                    onClick={() => setShowForgotModal(true)}
-                                >
-                                    Forgot Password?
-                                </button>
-                            </div>
-                            <div className="input-wrapper">
-                                <Lock size={18} className="input-icon" />
-                                <input
-                                    type={showPassword ? 'text' : 'password'}
-                                    id="password"
-                                    className="input"
-                                    placeholder="Enter your password"
-                                    value={password}
-                                    onChange={(e) => setPassword(e.target.value)}
-                                    autoComplete="current-password"
-                                />
-                                <button
-                                    type="button"
-                                    className="password-toggle"
-                                    onClick={() => setShowPassword(!showPassword)}
-                                    aria-label={showPassword ? 'Hide password' : 'Show password'}
-                                >
-                                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                                </button>
-                            </div>
+                        <div className="input-wrapper">
+                            <Lock size={18} className="input-icon" />
+                            <input
+                                type={showPassword ? 'text' : 'password'}
+                                id="password"
+                                className="input"
+                                placeholder="Enter your password"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                autoComplete="current-password"
+                            />
+                            <button
+                                type="button"
+                                className="password-toggle"
+                                onClick={() => setShowPassword(!showPassword)}
+                                aria-label={showPassword ? 'Hide password' : 'Show password'}
+                            >
+                                {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                            </button>
                         </div>
+                    </div>
 
-                        <button
-                            type="submit"
-                            className="btn btn-primary btn-lg login-btn"
-                            disabled={loading}
-                        >
-                            {loading ? (
-                                <span className="loading-spinner-small"></span>
-                            ) : (
-                                <>
-                                    Sign In
-                                    <ArrowRight size={20} />
-                                </>
-                            )}
-                        </button>
-
-                        {/* Shown after 5 s — reassures users the server is just warming up */}
-                        {slowConnection && (
-                            <p style={{
-                                marginTop: '12px', fontSize: '13px', color: '#94a3b8',
-                                textAlign: 'center', lineHeight: 1.5
-                            }}>
-                                ⏳ The server is starting up. This happens after a period of inactivity.<br />
-                                <strong>Please wait, do not refresh the page.</strong>
-                            </p>
+                    <button
+                        type="submit"
+                        className="btn btn-primary btn-lg login-btn"
+                        disabled={loading}
+                    >
+                        {loading ? (
+                            <span className="loading-spinner-small"></span>
+                        ) : (
+                            <>
+                                Sign In
+                                <ArrowRight size={20} />
+                            </>
                         )}
-                    </form>
+                    </button>
 
-                    <div className="login-footer">
-                        <p>
-                            Registration for Summit 2.0 has closed. Need help?{' '}
-                            <Link to="/contact">
-                                Contact us
-                            </Link>
+                    {/* Shown after 5 s — reassures users the server is just warming up */}
+                    {slowConnection && (
+                        <p style={{
+                            marginTop: '12px', fontSize: '13px', color: '#94a3b8',
+                            textAlign: 'center', lineHeight: 1.5
+                        }}>
+                            ⏳ The server is starting up. This happens after a period of inactivity.<br />
+                            <strong>Please wait, do not refresh the page.</strong>
                         </p>
+                    )}
+                </form>
 
-                        <Link to="/" className="back-to-home">
-                            ← Back to Home
-                        </Link>
-                    </div>
+                <p className="auth-switch">
+                    Don&apos;t have an account?<Link to={edition.to('/register')}>Sign up</Link>
+                </p>
 
-
-                </div>
-            </div>
+                <div className="auth-divider">Need help?</div>
+                <p className="auth-note">
+                    {edition.is3
+                        ? 'Registration for Summit 3.0 opens soon.'
+                        : 'Registration for Summit 2.0 has closed.'}{' '}
+                    <Link to={edition.to('/contact')}>Contact us</Link>
+                </p>
+                <Link to={edition.to('/')} className="auth-back">← Back to Home</Link>
+            </AuthLayout>
 
             {/* Forgot Password Modal */}
             {showForgotModal && (
@@ -452,7 +438,7 @@ const Login = () => {
                     </div>
                 </div>
             )}
-        </div>
+        </>
     )
 }
 

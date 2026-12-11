@@ -4,8 +4,8 @@ import {
     Calendar, Clock, MapPin, Award, Zap, Trophy, X, ChevronRight, ArrowRight,
     CheckCircle, Star, Sparkles, AlertTriangle, BookOpen, Coffee, Mic, ZoomIn
 } from 'lucide-react';
-import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import GooeyTabs from '../components/GooeyTabs';
 import ParticleField from '../components/ParticleField';
 import './Schedule.css';
 import { EVENT_IMAGES, ICON_MAP, EVENTS_DATA, FULL_SCHEDULE, EVENTS_MAP, DAYS } from '../data/scheduleData';
@@ -348,7 +348,6 @@ const Schedule = () => {
 
     return (
         <div className="events-page">
-            <Navbar />
 
             {/* Hero */}
             <section className={`events-hero ${isLoaded ? 'loaded' : ''}`}>
@@ -377,32 +376,18 @@ const Schedule = () => {
                 <div className="events-container">
                     {/* Day Filter Tabs */}
                     <div className="day-tabs">
-                        <button
-                            type="button"
-                            className={`day-tab ${selectedDay === 'all' ? 'active' : ''}`}
-                            aria-pressed={selectedDay === 'all'}
-                            onClick={() => setSelectedDay('all')}
-                        >
-                            <span className="tab-label">All Days</span>
-                            <span className="tab-count">{EVENTS_DATA.length} events</span>
-                        </button>
-                        {DAYS.map(day => {
-                            const eventCount = getEventCount(day.id);
-                            return (
-                                <button
-                                    key={day.id}
-                                    type="button"
-                                    className={`day-tab ${selectedDay === day.id ? 'active' : ''}`}
-                                    aria-pressed={selectedDay === day.id}
-                                    onClick={() => setSelectedDay(day.id)}
-                                    style={{ '--tab-accent': day.color }}
-                                >
-                                    <span className="tab-label">{day.label}</span>
-                                    <span className="tab-date">{day.date} ({day.weekday})</span>
-                                    <span className="tab-count">{eventCount} {eventCount === 1 ? 'event' : 'events'}</span>
-                                </button>
-                            );
-                        })}
+                        <GooeyTabs
+                            items={[
+                                { label: <span className="gt-label">All Days<small>{EVENTS_DATA.length} events</small></span> },
+                                ...DAYS.map((day) => {
+                                    const count = getEventCount(day.id);
+                                    return { label: <span className="gt-label">{day.label}<small>{day.date} · {count} {count === 1 ? 'event' : 'events'}</small></span> };
+                                }),
+                            ]}
+                            activeIndex={selectedDay === 'all' ? 0 : DAYS.findIndex((day) => day.id === selectedDay) + 1}
+                            onSelect={(i) => setSelectedDay(i === 0 ? 'all' : DAYS[i - 1].id)}
+                            ariaLabel="Schedule days"
+                        />
                     </div>
 
                     {/* Schedule Timeline */}

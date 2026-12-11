@@ -375,6 +375,24 @@
     margin: 0 auto;
 }
 
+/* Dialog forms: room between fields so each label sits with its own box */
+.modal-content form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.35rem;
+}
+
+.modal-content form .input-group label {
+    margin-bottom: 0.55rem;
+    color: var(--text-secondary);
+}
+
+.modal-content form > .btn {
+    width: 100%;
+    justify-content: center;
+    margin-top: 0.4rem;
+}
+
 .forgot-success {
     text-align: center;
     padding: 1rem 0;

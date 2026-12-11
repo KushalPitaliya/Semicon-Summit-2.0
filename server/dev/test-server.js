@@ -1,0 +1,137 @@
+/**
+ * Local test server (started by `npm run test-env` in the project root).
+ *
+ * - Runs the real backend (index.js) against a temporary in-memory MongoDB,
+ *   created fresh on every start and deleted on exit. The live database is
+ *   never touched.
+ * - Registration is open (REGISTRATION_OPEN=true) — only here.
+ * - Emails are saved as HTML files in server/dev/outbox/ instead of being sent.
+ * - Seeds the test accounts from ./test-accounts.js.
+ */
+const http = require('http');
+const { MongoMemoryServer } = require('mongodb-memory-server');
+
+// One-click sign-in for the local site: http://localhost:5173/__test/login-as/<who>
+const LOGIN_AS = {
+    male: 'participant@test.local',
+    female: 'participant2@test.local',
+    faculty: 'faculty@test.local',
+    faculty2: 'faculty2@test.local',
+    coordinator: 'coordinator@test.local',
+};
+const HELPER_PORT = 3002;
+
+/** Tiny local-only helper that signs in as a test account and hands the session to the site. */
+const startLoginHelper = (users) => {
+    http.createServer(async (req, res) => {
+        res.setHeader('Access-Control-Allow-Origin', 'http://localhost:5173');
+        res.setHeader('Content-Type', 'application/json');
+        const who = decodeURIComponent((req.url || '').replace(/^\/login-as\//, '').split('?')[0]);
+        const account = users.find(u => u.email === LOGIN_AS[who]);
+        if (!account) {
+            res.statusCode = 404;
+            res.end(JSON.stringify({ error: `Unknown test account "${who}". Use: ${Object.keys(LOGIN_AS).join(', ')}` }));
+            return;
+        }
+        try {
+            const r = await fetch(`http://localhost:${process.env.PORT}/api/auth/login`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: account.email, password: account.password }),
+            });
+            res.statusCode = r.status;
+            res.end(await r.text());
+        } catch (err) {
+            res.statusCode = 500;
+            res.end(JSON.stringify({ error: err.message }));
+        }
+    }).listen(HELPER_PORT, '127.0.0.1');
+};
+
+const start = async () => {
+    console.log('⏳ Starting the temporary test database (first run downloads MongoDB once, ~1 min)…');
+    // Fresh, empty database each start, unless started with --keep
+    // (npm run test-env -- --keep), which reuses the database from last time.
+    const keepDir = process.env.TEST_DB_DIR;
+    if (keepDir) require('fs').mkdirSync(keepDir, { recursive: true });
+    const mongo = await MongoMemoryServer.create(keepDir
+        ? { instance: { dbPath: keepDir, storageEngine: 'wiredTiger' } }
+        : undefined);
+    if (keepDir) console.log(`💾 Keeping test data between restarts (${keepDir})`);
+
+    // Fixed test values, always applied (so this can never point at the live database)
+    const testEnv = {
+        MONGODB_URI: mongo.getUri('semiconductor_summit_test'),
+        PORT: '3001',
+        HOST: '127.0.0.1', // this computer only, not the network
+        NODE_ENV: 'development',
+        LOG_LEVEL: 'info',
+        JWT_SECRET: 'local-test-environment-only-not-a-real-secret',
+        JWT_EXPIRES_IN: '7d',
+        REGISTRATION_OPEN: 'true',
+        EMAIL_DRY_RUN: 'true',
+        REGISTRATION_FEE: '299',
+        FRONTEND_URL: 'http://localhost:5173',
+        CORS_ORIGIN: 'http://localhost:5173',
+    };
+    Object.assign(process.env, testEnv);
+
+    // Start the real server
+    require('../index.js');
+
+    const mongoose = require('mongoose');
+    await mongoose.connection.asPromise();
+
+    const User = require('../models/User');
+    const Announcement = require('../models/Announcement');
+    const { users, announcements } = require('./test-accounts');
+
+    // Add the test accounts that aren't there yet (all of them on a fresh database)
+    const created = [];
+    for (const data of users) {
+        created.push(await User.findOne({ email: data.email }) || await User.create(data));
+    }
+    const byRole = (role) => created.find(u => u.role === role);
+    const today = new Date().toISOString().slice(0, 10);
+    if (await Announcement.countDocuments() === 0) {
+        for (const a of announcements) {
+            await Announcement.create({ ...a, date: today, postedBy: byRole(a.role)._id });
+        }
+    }
+
+    startLoginHelper(users);
+
+    console.log('\n✅ Test environment ready');
+    if (keepDir) {
+        // Accounts made while testing (not the built-in test accounts) that are still here
+        const builtIn = users.map(u => u.email);
+        const kept = await User.find({ email: { $nin: builtIn } }).select('name email role').lean();
+        console.log('   Mode:     KEEP: accounts and changes are saved between restarts');
+        console.log(kept.length
+            ? `   Kept:     ${kept.length} account(s) you created: ${kept.map(u => `${u.name} <${u.email}>`).join(', ')}`
+            : '   Kept:     no accounts of your own yet. Register one now and it stays.');
+    } else {
+        console.log('   Mode:     FRESH: everything you create is deleted when you stop.');
+        console.log('             To keep accounts between restarts, use  npm run test-env:keep');
+    }
+    console.log('   Site:     http://localhost:5173');
+    console.log('   Accounts: see TESTING.md (faculty, coordinator, participant)');
+    console.log('   Emails:   saved to server/dev/outbox/ instead of being sent');
+    console.log('   Open a dashboard already signed in (in another terminal, from the project folder):');
+    for (const who of Object.keys(LOGIN_AS)) {
+        console.log(`     npm run dash:${who}`);
+    }
+    console.log('');
+
+    const stop = async () => {
+        await mongoose.connection.close().catch(() => {});
+        await mongo.stop({ doCleanup: !keepDir }).catch(() => {});
+        process.exit(0);
+    };
+    process.on('SIGTERM', stop);
+};
+
+start().catch((err) => {
+    console.error('❌ Test environment failed to start:', err);
+    process.exit(1);
+});

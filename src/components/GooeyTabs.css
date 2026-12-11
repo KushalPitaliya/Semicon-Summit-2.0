@@ -1,0 +1,64 @@
+/* Gooey tab bars across the site (see GooeyTabs.jsx) */
+
+/* Centre items, including when a bar wraps onto several rows. Safe because the
+   active-text copy uses exactly the same font, so both copies wrap identically. */
+.gooey-tabs .gooey-nav__list {
+    justify-content: center;
+}
+
+/* Two-line labels (e.g. "Day 1" over its date) */
+.gooey-tabs .gt-label {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    line-height: 1.15;
+}
+
+.gooey-tabs .gt-label small {
+    font-size: 0.74em;
+    font-weight: 500;
+    opacity: 0.75;
+    letter-spacing: 0.01em;
+}
+
+/* Vertical: dashboard sidebars */
+.gooey-tabs--vertical.gooey-nav {
+    display: flex;
+    width: 100%;
+}
+
+.gooey-tabs--vertical.gooey-nav--framed {
+    border-radius: 22px;
+}
+
+.gooey-tabs--vertical .gooey-nav__stage {
+    width: 100%;
+}
+
+.gooey-tabs--vertical .gooey-nav__list {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+}
+
+.gooey-tabs--vertical .gooey-nav__item,
+.gooey-tabs--vertical .gooey-nav__link {
+    width: 100%;
+}
+
+.gooey-tabs--vertical .gooey-nav__link {
+    justify-content: flex-start;
+    gap: 0.7rem;
+}
+
+/* On narrow screens, long horizontal bars wrap onto a second row within the screen */
+@media (max-width: 640px) {
+    .gooey-tabs:not(.gooey-tabs--vertical).gooey-nav {
+        max-width: calc(100vw - 2rem);
+    }
+
+    /* A wrapped bar is taller than it is round: soften the frame's corners */
+    .gooey-tabs:not(.gooey-tabs--vertical).gooey-nav--framed {
+        border-radius: 22px;
+    }
+}

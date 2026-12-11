@@ -2,12 +2,12 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import api from '../services/api';
 import { Mail, Phone, MapPin, Send, CheckCircle, ArrowRight, AlertCircle } from 'lucide-react';
-import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import ParticleField from '../components/ParticleField';
 import './Contact.css';
 
-const Contact = () => {
+const Contact = ({ edition = '2.0' }) => {
+    const is3 = edition === '3.0';
     const [formData, setFormData] = useState({
         name: '',
         email: '',
@@ -56,7 +56,6 @@ const Contact = () => {
                 <div className="hero-glow hero-glow-2" />
                 <ParticleField count={40} />
             </div>
-            <Navbar />
             <div className="contact-container" style={{ position: 'relative', zIndex: 1 }}>
                 {/* Header */}
                 <div className="contact-header">
@@ -87,9 +86,16 @@ const Contact = () => {
                                 </div>
                                 <div>
                                     <h3>Phone</h3>
-                                    <a href="tel:+916353933976">Dhruv Rupapara: +91 63539 33976</a>
-                                    <br />
-                                    <a href="tel:+918320166738">Man Bhimani: +91 83201 66738</a>
+                                    {is3 ? (
+                                        // Coordinator numbers for 3.0 are not decided yet
+                                        <p className="contact-tba">To be announced</p>
+                                    ) : (
+                                        <>
+                                            <a href="tel:+916353933976">Dhruv Rupapara: +91 63539 33976</a>
+                                            <br />
+                                            <a href="tel:+918320166738">Man Bhimani: +91 83201 66738</a>
+                                        </>
+                                    )}
                                 </div>
                             </div>
 

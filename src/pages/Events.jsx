@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import GooeyTabs from '../components/GooeyTabs';
 import ParticleField from '../components/ParticleField';
 import {
     Cpu, Code, Trophy, Zap, Users, Lightbulb, Target, Award,
@@ -500,7 +500,6 @@ const Events = () => {
 
     return (
         <div className="events-page-new">
-            <Navbar />
 
             <section className="events-hero-mini">
                 <ParticleField count={30} />
@@ -513,18 +512,12 @@ const Events = () => {
             {/* Filter Bar */}
             <div className="events-filter-bar-sticky">
                 <div className="events-filter-container">
-                    {CATEGORIES.map(cat => (
-                        <button
-                            key={cat.id}
-                            type="button"
-                            aria-pressed={activeCategory === cat.id}
-                            className={`filter-tab ${activeCategory === cat.id ? 'active' : ''}`}
-                            onClick={() => setActiveCategory(cat.id)}
-                        >
-                            <cat.icon size={16} />
-                            <span>{cat.title}</span>
-                        </button>
-                    ))}
+                    <GooeyTabs
+                        items={CATEGORIES.map(cat => ({ label: cat.title, icon: <cat.icon size={16} /> }))}
+                        activeIndex={CATEGORIES.findIndex(cat => cat.id === activeCategory)}
+                        onSelect={(i) => setActiveCategory(CATEGORIES[i].id)}
+                        ariaLabel="Event categories"
+                    />
                 </div>
             </div>
 

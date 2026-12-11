@@ -31,14 +31,14 @@
         inset 0 1px 0 rgba(247, 244, 237, 0.06);
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1180px) {
     .navbar.menu-open {
         z-index: 1000000;
     }
 }
 
 .navbar-container {
-    max-width: var(--container-max);
+    max-width: 1320px;
     margin: 0 auto;
     padding: 0 var(--container-padding);
     display: flex;
@@ -48,7 +48,27 @@
     gap: 1rem;
 }
 
-/* ===== LOGO ===== */
+/* ===== LOGO + EDITION TOGGLE ===== */
+.navbar-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    flex-shrink: 0;
+}
+
+/* ===== DESKTOP GOOEY NAV ===== */
+.navbar-gooey {
+    display: flex;
+    justify-content: center;
+    flex: 1;
+    min-width: 0;
+}
+
+/* The plain links only appear in the phone/tablet menu */
+.navbar-links .nav-link {
+    display: none;
+}
+
 .navbar-logo {
     display: flex;
     align-items: center;
@@ -172,11 +192,24 @@
     }
 }
 
-@media (max-width: 1100px) {
+@media (max-width: 1180px) {
     .mobile-menu-btn {
         display: flex;
         align-items: center;
         justify-content: center;
+    }
+
+    .navbar-gooey {
+        display: none;
+    }
+
+    /* The circle menu replaces the links and login button here */
+    .navbar-links {
+        display: none !important;
+    }
+
+    .navbar-links .nav-link {
+        display: inline-block;
     }
 
     .navbar-scrolled {

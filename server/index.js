@@ -182,11 +182,15 @@ const uploadReceipt = multer({
 
 app.post('/api/register', uploadReceipt.single('pdfReceipt'), async (req, res) => {
     // ── REGISTRATION CLOSED ──────────────────────────────────
-    return res.status(403).json({ error: 'Registration is now closed. No new registrations are being accepted.' });
+    // Closed on the live server. Only the local test environment (npm run test-env)
+    // sets REGISTRATION_OPEN=true so the full flow can be tried against a test database.
+    if (process.env.REGISTRATION_OPEN !== 'true') {
+        return res.status(403).json({ error: 'Registration is now closed. No new registrations are being accepted.' });
+    }
 
     try {
         const { name, email, phone, college, department, selectedEvents, paymentAmount, paymentId,
-            studentId, universityEmail, yearOfStudy, eventChoices } = req.body;
+            studentId, universityEmail, yearOfStudy, eventChoices, gender } = req.body;
         const pdfFile = req.file;
 
         if (!name || !email || !phone) {
@@ -283,6 +287,7 @@ app.post('/api/register', uploadReceipt.single('pdfReceipt'), async (req, res) =
             studentId: studentId || '',
             universityEmail: (universityEmail || '').toLowerCase(),
             yearOfStudy: yearOfStudy || '',
+            gender: ['male', 'female', 'other'].includes(gender) ? gender : '',
             eventChoices: typeof eventChoices === 'string' ? JSON.parse(eventChoices) : (eventChoices || {}),
             selectedEvents: Array.isArray(selectedEvents) ? selectedEvents :
                 (typeof selectedEvents === 'string' ? JSON.parse(selectedEvents) : []),
@@ -697,7 +702,9 @@ app.use((err, req, res, next) => { // eslint-disable-line no-unused-vars
 });
 
 // Start server
-app.listen(PORT, () => {
+// HOST is unset on the live server (listens normally); the local test environment
+// sets 127.0.0.1 so it is reachable from this computer only
+app.listen(PORT, process.env.HOST, () => {
     logger.info(`Server running on http://localhost:${PORT}`);
     logger.info(`Uploads directory: ${uploadsDir}`);
     logger.info('Database: MongoDB');

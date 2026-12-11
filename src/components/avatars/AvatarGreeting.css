@@ -1,0 +1,72 @@
+.avatar-greeting {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Fixed height so the avatar doesn't jump while greetings change */
+.avatar-greeting-bubble-slot {
+    min-height: 40px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+
+.avatar-greeting .avatar-greeting-bubble {
+    position: relative;
+    margin: 0;
+    padding: 8px 14px;
+    border-radius: 14px;
+    background: #F4EFE4;
+    color: #0B2318;
+    font-size: 0.85rem;
+    font-weight: 700;
+    white-space: nowrap;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+    transform-origin: 50% 100%;
+}
+
+/* Tail pointing down to the avatar */
+.avatar-greeting-bubble::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: -6px;
+    width: 12px;
+    height: 12px;
+    background: inherit;
+    border-radius: 2px;
+    transform: translateX(-50%) rotate(45deg);
+}
+
+.avatar-greeting-face {
+    display: block;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: none;
+    cursor: var(--cursor-chip-hover);
+    box-shadow: 0 0 0 4px rgba(244, 239, 228, 0.14), 0 10px 30px rgba(0, 0, 0, 0.35);
+    transition: transform 0.25s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.avatar-greeting-face svg {
+    display: block;
+    border-radius: 50%;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .avatar-greeting-face:hover {
+        transform: rotate(-6deg) scale(1.03);
+    }
+}
+
+.avatar-greeting-face:active {
+    transform: scale(0.96);
+}
+
+.avatar-greeting-face:focus-visible {
+    outline: 2px solid #F6CF4E;
+    outline-offset: 4px;
+}

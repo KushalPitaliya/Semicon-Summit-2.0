@@ -1,0 +1,116 @@
+/* Semiconductor Summit 3.0 template pages */
+
+.s3-page {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.s3-eyebrow {
+    display: inline-block;
+    margin-bottom: 0.75rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--beige-300);
+}
+
+.s3-hero {
+    position: relative;
+    z-index: 1;
+    padding: 9rem var(--container-padding) 2.5rem;
+    text-align: center;
+}
+
+.s3-hero h1 {
+    font-size: clamp(2.2rem, 5vw, 3.4rem);
+    margin-bottom: 0.6rem;
+}
+
+.s3-hero p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+}
+
+.s3-empty {
+    position: relative;
+    z-index: 1;
+    width: min(640px, calc(100% - 2 * var(--container-padding)));
+    margin: 0.5rem auto 6rem;
+    padding: 2.75rem 2.25rem;
+    text-align: center;
+    border: 1px dashed var(--beige-border);
+    border-radius: var(--radius-2xl);
+    background: rgba(9, 32, 23, 0.72);
+    box-shadow: var(--shadow-inset-top), var(--shadow-lg);
+}
+
+.s3-empty-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 1.1rem;
+    border-radius: 16px;
+    color: var(--beige-300);
+    background: rgba(216, 183, 116, 0.1);
+    border: 1px solid rgba(216, 183, 116, 0.24);
+}
+
+.s3-empty h2 {
+    font-size: 1.6rem;
+    margin-bottom: 0.6rem;
+}
+
+.s3-empty p {
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 460px;
+    margin: 0 auto;
+}
+
+.s3-empty-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+}
+
+/* Speakers 3.0: an empty section until names are confirmed */
+.s3-tba-slot {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.65rem;
+    width: 100%;
+    padding: 1.4rem 1rem;
+    border: 1px dashed var(--beige-border);
+    border-radius: var(--radius-xl);
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
+
+.s3-tba-slot::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--beige-300);
+    box-shadow: 0 0 0 4px rgba(216, 183, 116, 0.15);
+}
+
+@media (max-width: 640px) {
+    .s3-hero {
+        padding-top: 7.5rem;
+    }
+
+    .s3-empty {
+        padding: 2.25rem 1.35rem;
+    }
+}

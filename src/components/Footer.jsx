@@ -1,10 +1,12 @@
 import { Link } from 'react-router-dom'
 import { Mail, Phone, MapPin, Linkedin, Twitter, Instagram, Youtube, Facebook } from 'lucide-react'
 import './Footer.css'
-import SummitWordmark from './SummitWordmark'
+import SummitLogo from './SummitLogo'
+import { useEdition } from '../lib/edition'
 
 const Footer = () => {
     const currentYear = new Date().getFullYear()
+    const edition = useEdition()
 
     const quickLinks = [
         { name: 'Home', path: '/' },
@@ -32,13 +34,14 @@ const Footer = () => {
                 <div className="footer-grid">
                     {/* Brand Column */}
                     <div className="footer-brand">
-                        <Link to="/" className="footer-logo">
-                            <SummitWordmark variant="footer" />
-                            <img src="/images/Logo/Charusat logo.png" alt="CHARUSAT Logo" className="footer-logo-charusat" />
+                        <Link to={edition.to('/')} className="footer-logo">
+                            <SummitLogo edition={edition.id} variant="footer" />
+                            <img src="/images/Logo/charusat-banner-2026.png" alt="CHARUSAT, CSPIT and V.T. Patel Department of EC" className="footer-logo-charusat" />
                         </Link>
                         <p className="footer-description">
-                            A three-day semiconductor summit at CHARUSAT, March 17-19, 2026, with
-                            workshops, a panel discussion, expert talks and technical competitions.
+                            {edition.is3
+                                ? `A three-day semiconductor summit at CHARUSAT, ${edition.dates}. Workshops, talks and competitions will be announced soon.`
+                                : `A three-day semiconductor summit at CHARUSAT, ${edition.dates}, with workshops, a panel discussion, expert talks and technical competitions.`}
                         </p>
                         <div className="social-links">
                             {socialLinks.map((social) => (
@@ -65,7 +68,7 @@ const Footer = () => {
                                     {link.path.startsWith('/#') ? (
                                         <a href={link.path}>{link.name}</a>
                                     ) : (
-                                        <Link to={link.path}>{link.name}</Link>
+                                        <Link to={edition.to(link.path)}>{link.name}</Link>
                                     )}
                                 </li>
                             ))}
@@ -80,14 +83,19 @@ const Footer = () => {
                                 <Mail size={18} />
                                 <a href="mailto:semisummit.ec@charusat.ac.in">semisummit.ec@charusat.ac.in</a>
                             </li>
-                            <li>
-                                <Phone size={18} />
-                                <a href="tel:+916353933976">Dhruv Rupapara: +91 63539 33976</a>
-                            </li>
-                            <li>
-                                <Phone size={18} />
-                                <a href="tel:+918320166738">Man Bhimani: +91 83201 66738</a>
-                            </li>
+                            {/* Phone contacts for 3.0 are not decided yet */}
+                            {!edition.is3 && (
+                                <>
+                                    <li>
+                                        <Phone size={18} />
+                                        <a href="tel:+916353933976">Dhruv Rupapara: +91 63539 33976</a>
+                                    </li>
+                                    <li>
+                                        <Phone size={18} />
+                                        <a href="tel:+918320166738">Man Bhimani: +91 83201 66738</a>
+                                    </li>
+                                </>
+                            )}
                             <li>
                                 <MapPin size={18} />
                                 <span>Dept. of EC Engineering, CSPIT, CHARUSAT Campus, Changa-388421</span>
@@ -97,7 +105,7 @@ const Footer = () => {
                 </div>
 
                 <div className="footer-bottom">
-                    <p>&copy; {currentYear} Semiconductor Summit 2.0. All rights reserved.</p>
+                    <p>&copy; {currentYear} {edition.name}. All rights reserved.</p>
                 </div>
             </div>
         </footer>

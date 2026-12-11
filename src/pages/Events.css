@@ -847,3 +847,9 @@
         justify-content: center;
     }
 }
+
+/* Category filters are a gooey nav: centre it and let its droplets travel freely */
+.events-filter-container {
+    justify-content: center;
+    overflow: visible;
+}

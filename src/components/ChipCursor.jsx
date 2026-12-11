@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import './ChipCursor.css';
 
 // A QFP-style package: an outlined body with notched corners, a solid die
@@ -101,13 +102,16 @@ const ChipCursor = () => {
         };
     }, []);
 
-    return (
+    // Rendered at the top of <body>, above every layer (menus, popups), so it
+    // never disappears behind something that opens over the page
+    return createPortal(
         <div ref={rootRef} className="chip-cursor" aria-hidden="true">
             <div className="chip-cursor-inner">
                 <div className="chip-cursor-glow" />
                 <ChipShape />
             </div>
-        </div>
+        </div>,
+        document.body,
     );
 };
 

@@ -1,0 +1,37 @@
+/* Speaker cards: sizes that fit the speakers grid */
+
+.speaker-card.profile-card {
+    width: 260px;
+}
+
+.speaker-card--lg.profile-card {
+    width: 300px;
+}
+
+.speaker-card .profile-card__name {
+    font-family: var(--font-display);
+    font-size: 17px;
+}
+
+.speaker-card .profile-card__title {
+    font-size: 12.5px;
+    line-height: 1.4;
+}
+
+.speaker-card .profile-card__info {
+    left: 16px;
+    right: 16px;
+    bottom: 14px;
+}
+
+/* Many portraits are framed head-and-shoulders: keep faces in view */
+.speaker-card .profile-card__photo {
+    object-position: center 20%;
+}
+
+@media (max-width: 600px) {
+    .speaker-card.profile-card,
+    .speaker-card--lg.profile-card {
+        width: min(300px, 86vw);
+    }
+}

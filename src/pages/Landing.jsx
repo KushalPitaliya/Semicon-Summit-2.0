@@ -5,10 +5,9 @@ import {
     ArrowRight, Sparkles, CircuitBoard, ChevronRight,
     Target, BookOpen, Mic2, Trophy, Handshake, Eye, ExternalLink, Images
 } from 'lucide-react'
-import Navbar from '../components/Navbar'
 import Footer from '../components/Footer'
 import ParticleField from '../components/ParticleField'
-import SummitWordmark from '../components/SummitWordmark'
+import SummitLogo from '../components/SummitLogo'
 import useScrollReveal from '../hooks/useScrollReveal'
 
 import './Landing.css'
@@ -45,7 +44,6 @@ const Landing = () => {
 
     return (
         <div className="landing-page">
-            <Navbar />
 
             {/* ── Single fullpage particle canvas — shared by all sections ── */}
             {/* Renders ONE canvas fixed behind everything: 1 RAF loop instead of 7 */}
@@ -70,20 +68,20 @@ const Landing = () => {
                 <div className="container hero-content">
                     <div className="hero-university-logo hero-animate hero-animate-delay-0" style={{ display: 'flex', justifyContent: 'center', marginBottom: '1.5rem', marginTop: '1rem' }}>
                         <img
-                            src="/images/Logo/Charusat logo.png"
+                            src="/images/Logo/charusat-banner-2026.png"
                             alt="CHARUSAT"
                             style={{ height: '80px', width: 'auto', objectFit: 'contain' }}
                         />
                     </div>
 
                     <div className="hero-title-wrapper hero-animate hero-animate-delay-1" style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', marginTop: '0.5rem' }}>
-                        <SummitWordmark variant="hero" tagline as="h1" />
+                        <SummitLogo edition="2.0" variant="hero" as="h1" />
                     </div>
 
                     <div className="hero-info hero-animate hero-animate-delay-3">
                         <div className="hero-info-item">
                             <Calendar size={20} />
-                            <span>March 18-20, 2027</span>
+                            <span>March 17-19, 2026</span>
                         </div>
                         <div className="hero-info-divider" />
                         <div className="hero-info-item">

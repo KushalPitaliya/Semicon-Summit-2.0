@@ -7,11 +7,26 @@ import {
     Copy, Check as CheckIcon
 } from 'lucide-react';
 import api from '../services/api';
+import { useEdition } from '../lib/edition';
+import SlideCommit from '../components/reactbits/SlideCommit';
 import ParticleField from '../components/ParticleField';
 import './Register.css';
 
+// Registration stays closed on the live site. Only the local test environment
+// (npm run test-env, see TESTING.md) sets these, to try the full flow safely.
+const REGISTRATION_OPEN = import.meta.env.VITE_REGISTRATION_OPEN === 'true';
+const TEST_MODE = import.meta.env.VITE_TEST_MODE === 'true';
+// 2.0 is over: its form opens only in the test environment. 3.0 opens with REGISTRATION_OPEN.
+const isRegistrationOpen = (edition) => REGISTRATION_OPEN && (edition.is3 || TEST_MODE);
+
 const REGISTRATION_FEE = 299;
 const PAYMENT_LINK = 'https://rzp.io/rzp/NsZUsMqO';
+
+// Slide-to-pay opens the Razorpay page in a new tab (the slide is the user gesture)
+const openPaymentPage = () => {
+    const tab = window.open(PAYMENT_LINK, '_blank');
+    if (tab) tab.opener = null;
+};
 
 const STEPS = [
     { id: 1, label: 'Your Details' },
@@ -23,17 +38,21 @@ const STEPS = [
 
 const INITIAL_FORM = {
     name: '', studentId: '', email: '', universityEmail: '',
-    phone: '', isCharusat: '', university: '', department: '', yearOfStudy: '',
+    phone: '', isCharusat: '', university: '', department: '', yearOfStudy: '', gender: '',
     day1Workshop: '',
-    panelDiscussion: false,        // Day 1 — Inaugural Talk & Panel Discussion
-    expertInsights: false,         // Day 2 — Expert Insights: VLSI vs Embedded
-    aiInVlsi: false,               // Day 3 — AI-Powered VLSI Talk
+    // Optional Yes/No talks start unanswered (null) so neither option is preselected
+    panelDiscussion: null,         // Day 1 — Inaugural Talk & Panel Discussion
+    expertInsights: null,          // Day 2 — Expert Insights: VLSI vs Embedded
+    aiInVlsi: null,                // Day 3 — AI-Powered VLSI Talk
     sharkTank: '', sharkTankRulesAccepted: false,
     treasureHunt: '', silentGallery: '',
     paymentId: '', pdfFile: null,
 };
 
 const Register = () => {
+    const edition = useEdition();
+    if (isRegistrationOpen(edition)) return <RegisterForm />;
+
     // ── REGISTRATION CLOSED ──────────────────────────────────
     return (
         <div className="register-page" style={{ position: 'relative', overflow: 'hidden' }}>
@@ -42,25 +61,90 @@ const Register = () => {
                 <div className="success-icon" style={{ color: '#f97316' }}>
                     <AlertCircle size={80} />
                 </div>
-                <h1 style={{ color: '#f97316' }}>Registration Closed</h1>
+                <h1 style={{ color: '#f97316' }}>{edition.is3 ? 'Registration Opens Soon' : 'Registration Closed'}</h1>
                 <p className="success-message">
-                    Registration for <strong>Semiconductor Summit 2.0</strong> is now closed.<br />
-                    If you have already registered, please <Link to="/login" style={{ color: '#22c55e' }}>login to your dashboard</Link>.
+                    {edition.is3
+                        ? <>Registration for <strong>{edition.name}</strong> ({edition.datesLong}) opens soon.<br />Already registered? <Link to={edition.to('/login')} style={{ color: '#22c55e' }}>Sign in to your dashboard</Link>.</>
+                        : <>Registration for <strong>{edition.name}</strong> is now closed.<br />If you have already registered, please <Link to={edition.to('/login')} style={{ color: '#22c55e' }}>login to your dashboard</Link>.</>}
                 </p>
                 <p style={{ fontSize: '0.9rem', color: 'rgba(148,163,184,0.7)', marginTop: '0.5rem' }}>
-                    For queries, contact us at the <Link to="/contact" style={{ color: '#22c55e' }}>Contact page</Link>.
+                    For queries, contact us at the <Link to={edition.to('/contact')} style={{ color: '#22c55e' }}>Contact page</Link>.
                 </p>
                 <div style={{ marginTop: '2rem', display: 'flex', gap: '12px', justifyContent: 'center', flexWrap: 'wrap' }}>
-                    <Link to="/login" className="btn btn-primary">Go to Login</Link>
-                    <Link to="/" className="btn btn-secondary"><ArrowLeft size={20} />Back to Home</Link>
+                    <Link to={edition.to('/login')} className="btn btn-primary">Go to Login</Link>
+                    <Link to={edition.to('/')} className="btn btn-secondary"><ArrowLeft size={20} />Back to Home</Link>
                 </div>
             </div>
         </div>
     );
 };
 
-// eslint-disable-next-line no-unused-vars
-const _RegisterFormUnused = () => {
+const WORKSHOPS = { 'rtl-gds': 'RTL & Self-Checking Testbench', fpga: 'FPGA Interfacing', none: 'Not attending' };
+
+/** Payment step: a review of everything chosen, grouped by day, each part editable. */
+const RegistrationSummary = ({ formData, collegeName, isTreasureHuntEligible, onEdit }) => {
+    const attend = (v) => (v ? ['yes', 'Attending'] : ['no', 'Not attending']);
+    const joins = (v) => (v === 'yes' ? ['yes', 'Participant'] : ['no', 'Not participating']);
+    const days = [
+        {
+            step: 2, label: 'Day 1', items: [
+                ['Panel Discussion', ...attend(formData.panelDiscussion)],
+                ['Workshop', formData.day1Workshop && formData.day1Workshop !== 'none' ? 'yes' : 'no', WORKSHOPS[formData.day1Workshop] || 'Not attending'],
+            ],
+        },
+        {
+            step: 3, label: 'Day 2', items: [
+                ['Expert Insights', ...attend(formData.expertInsights)],
+                ['Silicon Shark Tank', formData.sharkTank === 'yes' ? 'yes' : 'info', formData.sharkTank === 'yes' ? 'Participant' : 'Visitor'],
+            ],
+        },
+        {
+            step: 4, label: 'Day 3', items: [
+                ['AI-Powered VLSI', ...attend(formData.aiInVlsi)],
+                ['Treasure Hunt', ...(isTreasureHuntEligible ? joins(formData.treasureHunt) : ['no', 'Not eligible (4th year)'])],
+                ['Silent Gallery', ...joins(formData.silentGallery)],
+            ],
+        },
+    ];
+    const initials = formData.name.trim().split(/\s+/).slice(0, 2).map(w => w[0]?.toUpperCase()).join('');
+
+    return (
+        <section className="reg-summary" aria-label="Registration summary">
+            <div className="reg-summary-person">
+                <div className="reg-summary-avatar" aria-hidden="true">{initials || '?'}</div>
+                <div className="reg-summary-who">
+                    <strong>{formData.name}</strong>
+                    <span>{collegeName}{formData.yearOfStudy ? ` · ${formData.yearOfStudy}` : ''}</span>
+                    <span>{formData.email}</span>
+                </div>
+                <button type="button" className="reg-summary-edit" onClick={() => onEdit(1)}>Edit</button>
+            </div>
+
+            <div className="reg-summary-days">
+                {days.map(day => (
+                    <div key={day.label} className="reg-summary-day">
+                        <div className="reg-summary-day-head">
+                            <span>{day.label}</span>
+                            <button type="button" className="reg-summary-edit" onClick={() => onEdit(day.step)}>Edit</button>
+                        </div>
+                        <ul>
+                            {day.items.map(([name, state, value]) => (
+                                <li key={name} className={`is-${state}`}>
+                                    <span className="reg-summary-dot" aria-hidden="true" />
+                                    <span className="reg-summary-name">{name}</span>
+                                    <span className="reg-summary-value">{value}</span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                ))}
+            </div>
+        </section>
+    );
+};
+
+const RegisterForm = () => {
+    const edition = useEdition();
     const [searchParams] = useSearchParams();
     const [step, setStep] = useState(1);
     const [formData, setFormData] = useState(() => {
@@ -68,9 +152,9 @@ const _RegisterFormUnused = () => {
         if (!ev) return INITIAL_FORM;
         return {
             ...INITIAL_FORM,
-            panelDiscussion: ev === 'panelDiscussion',
-            expertInsights: ev === 'expertInsights',
-            aiInVlsi: ev === 'aiInVlsi',
+            panelDiscussion: ev === 'panelDiscussion' ? true : null,
+            expertInsights: ev === 'expertInsights' ? true : null,
+            aiInVlsi: ev === 'aiInVlsi' ? true : null,
             day1Workshop: ['rtl-gds', 'fpga'].includes(ev) ? ev : '',
         };
     });
@@ -136,6 +220,7 @@ const _RegisterFormUnused = () => {
             if (!/^\d{10}$/.test(formData.phone)) return 'Please enter a valid 10-digit phone number';
             if (!formData.department.trim()) return 'Please enter your department / branch';
             if (!formData.yearOfStudy) return 'Please select your year of study';
+            if (!formData.gender) return 'Please select your gender (or Prefer not to say)';
         }
         if (s === 2) {
             if (!formData.day1Workshop) return 'Please select your Day 1 workshop preference';
@@ -191,14 +276,15 @@ const _RegisterFormUnused = () => {
             data.append('college', formData.isCharusat === 'charusat' ? 'CHARUSAT' : formData.university.trim());
             data.append('department', formData.department.trim());
             data.append('yearOfStudy', formData.yearOfStudy);
+            data.append('gender', formData.gender);
             data.append('paymentId', formData.paymentId.trim());
             data.append('paymentAmount', REGISTRATION_FEE);
             data.append('pdfReceipt', formData.pdfFile);
             data.append('eventChoices', JSON.stringify({
                 day1Workshop: formData.day1Workshop,
-                panelDiscussion: formData.panelDiscussion,
-                expertInsights: formData.expertInsights,
-                aiInVlsi: formData.aiInVlsi,
+                panelDiscussion: formData.panelDiscussion === true, // optional: unanswered = not attending
+                expertInsights: formData.expertInsights === true, // optional: unanswered = not attending
+                aiInVlsi: formData.aiInVlsi === true, // optional: unanswered = not attending
                 sharkTank: formData.sharkTank === 'yes',
                 treasureHunt: formData.treasureHunt === 'yes' && isTreasureHuntEligible,
                 silentGallery: formData.silentGallery === 'yes',
@@ -275,8 +361,8 @@ const _RegisterFormUnused = () => {
                     <div style={{ background: 'rgba(251,191,36,0.1)', padding: '12px', borderRadius: '8px', border: '1px solid rgba(251,191,36,0.3)', marginTop: '20px', marginBottom: '20px' }}>
                         <p style={{ margin: 0, fontSize: '14px', color: '#fbbf24' }}>⚠️ <strong>Important:</strong> Save your password now. You can also use "Forgot Password" on the login page if needed.</p>
                     </div>
-                    <Link to="/login" className="btn btn-primary">Go to Login</Link>
-                    <Link to="/" className="btn btn-secondary" style={{ marginLeft: '12px' }}><ArrowLeft size={20} />Back to Home</Link>
+                    <Link to={edition.to('/login')} className="btn btn-primary">Go to Login</Link>
+                    <Link to={edition.to('/')} className="btn btn-secondary" style={{ marginLeft: '12px' }}><ArrowLeft size={20} />Back to Home</Link>
                 </div>
             </div>
         );
@@ -292,11 +378,14 @@ const _RegisterFormUnused = () => {
                 <ParticleField count={40} />
             </div>
             <div className="register-container" style={{ position: 'relative', zIndex: 1 }}>
-                <Link to="/" className="back-link"><ArrowLeft size={20} />Back to Home</Link>
+                <Link to={edition.to('/')} className="back-link"><ArrowLeft size={20} />Back to Home</Link>
 
                 <div className="register-header">
-                    <h1>Register for <span className="text-gradient">Semiconductor Summit 2.0</span></h1>
-                    <p>CHARUSAT Campus · 17–19 March 2026</p>
+                    <h1>Register for <span className="text-gradient">{edition.name}</span></h1>
+                    <p>CHARUSAT Campus · {edition.datesLong}</p>
+                    <p className="register-signin">
+                        Already have an account? <Link to={edition.to('/login')}>Sign in</Link>
+                    </p>
                 </div>
 
                 {/* Progress Steps */}
@@ -314,7 +403,13 @@ const _RegisterFormUnused = () => {
 
                 {error && (
                     <div className="error-message">
-                        <AlertCircle size={20} />{error}
+                        <AlertCircle size={20} />
+                        <span>
+                            {error}
+                            {/already registered/i.test(error) && (
+                                <> <Link to={edition.to('/login')} className="error-link">Sign in instead</Link></>
+                            )}
+                        </span>
                     </div>
                 )}
 
@@ -403,6 +498,19 @@ const _RegisterFormUnused = () => {
                                         </label>
                                     ))}
                                 </div>
+                            </div>
+
+                            <div className="input-group full-width">
+                                <label>Gender <span className="required">*</span></label>
+                                <div className="option-cards-row">
+                                    {[{ val: 'male', label: 'Male' }, { val: 'female', label: 'Female' }, { val: 'other', label: 'Prefer not to say' }].map(g => (
+                                        <label key={g.val} className={`option-card ${formData.gender === g.val ? 'selected' : ''}`}>
+                                            <input type="radio" name="gender" value={g.val} checked={formData.gender === g.val} onChange={handleChange} className="sr-only" />
+                                            <span>{g.label}</span>
+                                        </label>
+                                    ))}
+                                </div>
+                                <span className="input-hint">Only used to pick your dashboard avatar. You can change the avatar any time.</span>
                             </div>
                         </div>
 
@@ -756,28 +864,23 @@ const _RegisterFormUnused = () => {
                                 <div><h2>Payment &amp; Confirm</h2><p className="step-description">Pay ₹{REGISTRATION_FEE} and upload your receipt to complete registration.</p></div>
                             </div>
 
-                            {/* Summary */}
-                            <div className="summary-card">
-                                <h3>Your Registration Summary</h3>
-                                <div className="summary-grid">
-                                    <div className="summary-row"><span>Name</span><strong>{formData.name}</strong></div>
-                                    <div className="summary-row"><span>University</span><strong>{collegeName}</strong></div>
-                                    <div className="summary-row"><span>Year</span><strong>{formData.yearOfStudy}</strong></div>
-                                    <div className="summary-row"><span>Panel Discussion (Day 1)</span><strong>{formData.panelDiscussion ? '✅ Attending' : '—'}</strong></div>
-                                    <div className="summary-row"><span>Day 1 Workshop</span><strong>
-                                        {formData.day1Workshop === 'rtl-gds' ? 'RTL & Self-Checking Testbench Workshop' :
-                                            formData.day1Workshop === 'fpga' ? 'FPGA Interfacing Workshop' : 'Not attending workshop'}
-                                    </strong></div>
-                                    <div className="summary-row"><span>Expert Insights (Day 2)</span><strong>{formData.expertInsights ? '✅ Attending' : '—'}</strong></div>
-                                    <div className="summary-row"><span>Silicon Shark Tank</span><strong>{formData.sharkTank === 'yes' ? '✅ Participant' : '👁 Visitor'}</strong></div>
-                                    <div className="summary-row"><span>AI-Powered VLSI (Day 3)</span><strong>{formData.aiInVlsi ? '✅ Attending' : '—'}</strong></div>
-                                    <div className="summary-row"><span>Treasure Hunt</span><strong>
-                                        {!isTreasureHuntEligible ? '⛔ Not eligible (4th year — observer only)' :
-                                            formData.treasureHunt === 'yes' ? '✅ Participant' : '❌ Not participating'}
-                                    </strong></div>
-                                    <div className="summary-row"><span>Silent Gallery</span><strong>{formData.silentGallery === 'yes' ? '✅ Participant' : '❌ Not participating'}</strong></div>
+                            {TEST_MODE && (
+                                <div className="test-mode-note" role="note">
+                                    <Info size={18} />
+                                    <p>
+                                        <strong>Test environment.</strong> The slider opens the real Razorpay page so you can see it: don&apos;t pay there.
+                                        Then enter any made-up ID such as <code>pay_TEST001</code> (each ID works once) and upload any screenshot image.
+                                    </p>
                                 </div>
-                            </div>
+                            )}
+
+                            {/* Summary */}
+                            <RegistrationSummary
+                                formData={formData}
+                                collegeName={collegeName}
+                                isTreasureHuntEligible={isTreasureHuntEligible}
+                                onEdit={setStep}
+                            />
 
                             <div className="payment-info-card">
                                 <div className="fee-display">
@@ -804,9 +907,23 @@ const _RegisterFormUnused = () => {
                             </div>
 
                             <div className="payment-actions">
-                                <a href={PAYMENT_LINK} target="_blank" rel="noopener noreferrer" className="btn-pay">
-                                    <CreditCard size={22} />Pay ₹{REGISTRATION_FEE}<ExternalLink size={16} />
-                                </a>
+                                <SlideCommit
+                                    label={`Slide to pay ₹${REGISTRATION_FEE}`}
+                                    doneLabel="Payment page opened"
+                                    errorLabel="Could not open payment"
+                                    onConfirm={openPaymentPage}
+                                    trackColor="#0B2E20"
+                                    handleColor="#F4EFE4"
+                                    successColor="#6DC49E"
+                                    width={300}
+                                    height={58}
+                                    radius={29}
+                                    holdMs={2200}
+                                    className="register-slide-pay"
+                                />
+                                <p className="payment-fallback">
+                                    Didn&apos;t open? <a href={PAYMENT_LINK} target="_blank" rel="noopener noreferrer">Open the payment page <ExternalLink size={13} /></a>
+                                </p>
                             </div>
 
                             <div className="payment-note">

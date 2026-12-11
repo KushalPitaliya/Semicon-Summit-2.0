@@ -14,3 +14,6 @@ uploads/
 
 # OS files
 .DS_Store
+
+# Local test environment: emails saved instead of sent
+dev/outbox/

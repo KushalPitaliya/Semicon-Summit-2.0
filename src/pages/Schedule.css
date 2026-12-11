@@ -1215,3 +1215,9 @@
         font-size: 0.7rem;
     }
 }
+
+/* Day tabs are a gooey nav: centre it and let its droplets travel freely */
+.day-tabs {
+    justify-content: center;
+    overflow: visible;
+}

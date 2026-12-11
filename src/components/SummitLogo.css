@@ -1,0 +1,38 @@
+/* Summit 2.0 logo image — the same sizes the site used before 3.0 */
+
+.summit-logo-h1 {
+    margin: 0;
+    line-height: 0;
+}
+
+.summit-logo-img {
+    display: block;
+    width: auto;
+    object-fit: contain;
+    user-select: none;
+}
+
+.summit-logo-img--navbar {
+    height: 38px;
+    filter: brightness(1.04);
+}
+
+.summit-logo-img--footer { height: 46px; }
+.summit-logo-img--login { height: 54px; }
+
+.summit-logo-img--hero {
+    height: auto;
+    max-width: min(560px, 86vw);
+    filter: drop-shadow(0 8px 28px rgba(2, 12, 8, 0.55));
+}
+
+@media (max-width: 768px) {
+    .summit-logo-img--footer { height: 35px; }
+    .summit-logo-img--login { height: 46px; }
+    .summit-logo-img--hero { max-width: 90vw; }
+}
+
+@media (max-width: 480px) {
+    .summit-logo-img--navbar { height: 32px; }
+    .summit-logo-img--hero { max-width: 94vw; }
+}

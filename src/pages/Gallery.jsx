@@ -1,9 +1,10 @@
-import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { Camera, Calendar, ChevronLeft, ChevronRight, X, Images, Sparkles } from 'lucide-react';
-import Navbar from '../components/Navbar';
+import { useState, useEffect } from 'react';
+import { Camera, Calendar, Sparkles } from 'lucide-react';
 import Footer from '../components/Footer';
+import GooeyTabs from '../components/GooeyTabs';
 import ParticleField from '../components/ParticleField';
 import { scrollToTarget } from '../lib/lenis';
+import CircularGallery from '../components/reactbits/CircularGallery';
 import './Gallery.css';
 
 // ── Data ─────────────────────────────────────────────────────────────────────
@@ -78,7 +79,7 @@ const GALLERY_DAYS = [
     },
 ];
 
-// Flat list for the lightbox so it can move across days
+// Flat list of every photo with its full URL
 const ALL_PHOTOS = GALLERY_DAYS.flatMap((day) =>
     day.photos.map((photo) => ({
         ...photo,
@@ -95,12 +96,21 @@ const DAY_OFFSETS = GALLERY_DAYS.map((_, i) =>
 
 const TOTAL_EVENTS = GALLERY_DAYS.reduce((n, d) => n + d.events.length, 0);
 
+// Gallery items per day: the photo, its title under the card, and its event
+// shown as the caption when the photo is opened
+const DAY_ITEMS = GALLERY_DAYS.map((day, dayIdx) =>
+    day.photos.map((photo, photoIdx) => ({
+        image: ALL_PHOTOS[DAY_OFFSETS[dayIdx] + photoIdx].url,
+        text: photo.title,
+        description: photo.event,
+        alt: photo.title,
+    }))
+);
+
 // ── Component ─────────────────────────────────────────────────────────────────
 
 const Gallery = () => {
     const [activeDay, setActiveDay] = useState(GALLERY_DAYS[0].id);
-    const [lightboxIndex, setLightboxIndex] = useState(null);
-    const touchStartX = useRef(null);
 
     // Highlight the day whose section is on screen
     useEffect(() => {
@@ -124,45 +134,8 @@ const Gallery = () => {
         if (el) scrollToTarget(el, { offset: -150 });
     };
 
-    const closeLightbox = useCallback(() => setLightboxIndex(null), []);
-    const showPrev = useCallback(() => {
-        setLightboxIndex((i) => (i === null ? i : (i - 1 + ALL_PHOTOS.length) % ALL_PHOTOS.length));
-    }, []);
-    const showNext = useCallback(() => {
-        setLightboxIndex((i) => (i === null ? i : (i + 1) % ALL_PHOTOS.length));
-    }, []);
-
-    // Keyboard controls + scroll lock while the lightbox is open
-    useEffect(() => {
-        if (lightboxIndex === null) return;
-        const onKey = (e) => {
-            if (e.key === 'Escape') closeLightbox();
-            else if (e.key === 'ArrowLeft') showPrev();
-            else if (e.key === 'ArrowRight') showNext();
-        };
-        document.addEventListener('keydown', onKey);
-        document.body.style.overflow = 'hidden';
-        return () => {
-            document.removeEventListener('keydown', onKey);
-            document.body.style.overflow = '';
-        };
-    }, [lightboxIndex, closeLightbox, showPrev, showNext]);
-
-    const onTouchStart = (e) => {
-        touchStartX.current = e.touches[0].clientX;
-    };
-    const onTouchEnd = (e) => {
-        if (touchStartX.current === null) return;
-        const dx = e.changedTouches[0].clientX - touchStartX.current;
-        if (Math.abs(dx) > 50) (dx > 0 ? showPrev : showNext)();
-        touchStartX.current = null;
-    };
-
-    const current = lightboxIndex !== null ? ALL_PHOTOS[lightboxIndex] : null;
-
     return (
         <div className="gallery-page">
-            <Navbar />
 
             {/* ── HERO ── */}
             <section className="gallery-hero">
@@ -188,20 +161,17 @@ const Gallery = () => {
             </section>
 
             {/* ── DAY SWITCHER ── */}
-            <nav className="gallery-day-nav" aria-label="Jump to day">
-                {GALLERY_DAYS.map((day) => (
-                    <button
-                        key={day.id}
-                        type="button"
-                        className={`gallery-day-pill ${activeDay === day.id ? 'active' : ''}`}
-                        style={{ '--day-color': day.color }}
-                        onClick={() => scrollToDay(day.id)}
-                    >
-                        {day.label}
-                        <span>{day.date.split(', ')[1]}</span>
-                    </button>
-                ))}
-            </nav>
+            <div className="gallery-day-nav">
+                <GooeyTabs
+                    items={GALLERY_DAYS.map((day) => ({
+                        label: <span className="gt-label">{day.label}<small>{day.date.split(', ')[1]}</small></span>,
+                    }))}
+                    activeIndex={GALLERY_DAYS.findIndex((day) => day.id === activeDay)}
+                    onSelect={(i) => scrollToDay(GALLERY_DAYS[i].id)}
+                    ariaLabel="Jump to day"
+                    size="sm"
+                />
+            </div>
 
             <div className="gallery-container">
                 {GALLERY_DAYS.map((day, dayIdx) => (
@@ -226,75 +196,26 @@ const Gallery = () => {
                             </div>
                         </header>
 
-                        <div className="gallery-grid">
-                            {day.photos.map((photo, photoIdx) => {
-                                const index = DAY_OFFSETS[dayIdx] + photoIdx;
-                                const item = ALL_PHOTOS[index];
-                                return (
-                                    <button
-                                        key={photo.src}
-                                        type="button"
-                                        className={`gallery-item ${photo.size ? `gallery-item--${photo.size}` : ''}`}
-                                        onClick={() => setLightboxIndex(index)}
-                                        aria-label={`Open photo: ${photo.title}`}
-                                    >
-                                        <img src={item.url} alt={photo.title} loading="lazy" decoding="async" />
-                                        <div className="gallery-item-overlay">
-                                            <span className="gallery-item-event">{photo.event}</span>
-                                            <span className="gallery-item-title">{photo.title}</span>
-                                        </div>
-                                    </button>
-                                );
-                            })}
+                        <div className="gallery-carousel">
+                            <CircularGallery
+                                items={DAY_ITEMS[dayIdx]}
+                                bend={0}
+                                wave={0}
+                                textColor="#F4EFE4"
+                                font="600 26px Outfit"
+                                itemAspect={1.3}
+                                gap={0.22}
+                                borderRadius={0.05}
+                                scrollEase={0.08}
+                                fadeEdges={0.18}
+                                shadow={0.3}
+                                autoScroll={0.8}
+                                className="gallery-strip"
+                            />
                         </div>
                     </section>
                 ))}
             </div>
-
-            {/* ── LIGHTBOX ── */}
-            {current && (
-                <div
-                    className="gallery-lightbox"
-                    role="dialog"
-                    aria-modal="true"
-                    aria-label={current.title}
-                    onClick={closeLightbox}
-                    onTouchStart={onTouchStart}
-                    onTouchEnd={onTouchEnd}
-                >
-                    <button type="button" className="glb-btn glb-close" onClick={closeLightbox} aria-label="Close">
-                        <X size={22} />
-                    </button>
-                    <button
-                        type="button"
-                        className="glb-btn glb-prev"
-                        onClick={(e) => { e.stopPropagation(); showPrev(); }}
-                        aria-label="Previous photo"
-                    >
-                        <ChevronLeft size={26} />
-                    </button>
-                    <figure className="glb-figure" onClick={(e) => e.stopPropagation()}>
-                        <img key={current.url} src={current.url} alt={current.title} />
-                        <figcaption>
-                            <span className="glb-day">{current.dayLabel} · {current.dayDate}</span>
-                            <strong>{current.title}</strong>
-                            <span className="glb-event">{current.event}</span>
-                            <span className="glb-count">
-                                <Images size={14} />
-                                {lightboxIndex + 1} / {ALL_PHOTOS.length}
-                            </span>
-                        </figcaption>
-                    </figure>
-                    <button
-                        type="button"
-                        className="glb-btn glb-next"
-                        onClick={(e) => { e.stopPropagation(); showNext(); }}
-                        aria-label="Next photo"
-                    >
-                        <ChevronRight size={26} />
-                    </button>
-                </div>
-            )}
 
             <Footer />
         </div>

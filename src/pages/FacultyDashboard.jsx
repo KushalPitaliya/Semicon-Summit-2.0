@@ -5,10 +5,12 @@ import {
     AlertTriangle, X, Key, Trash2, UserCog, Upload, ImagePlus, Bell, Copy, Check, Menu, UserPlus
 } from 'lucide-react'
 import { useAuth } from '../context/AuthContext'
+import GooeyTabs from '../components/GooeyTabs'
 import api from '../services/api'
 import ExcelJS from 'exceljs'
 import { saveAs } from 'file-saver'
 import './Dashboard.css'
+import { facultyPhotoFor } from '../data/facultyPhotos'
 import RegistrationsTab from '../components/dashboard/RegistrationsTab'
 import UsersTab from '../components/dashboard/UsersTab'
 import GalleryTab from '../components/dashboard/GalleryTab'
@@ -157,6 +159,13 @@ const FacultyDashboard = () => {
 
         setFilteredParticipants(filtered)
     }, [searchTerm, selectedEvent, participants])
+
+    const FACULTY_TABS = [
+        { id: 'registrations', label: 'All Registrations', icon: Users },
+        { id: 'users', label: 'User Management', icon: UserCog },
+        { id: 'announcements', label: 'Announcements', icon: Bell },
+        { id: 'gallery', label: 'Gallery', icon: Image },
+    ]
 
     const switchTab = (tab) => {
         setActiveTab(tab)
@@ -458,36 +467,15 @@ const FacultyDashboard = () => {
                     </div>
                 </div>
 
-                <nav className="sidebar-nav">
-                    <button
-                        className={`nav-item ${activeTab === 'registrations' ? 'active' : ''}`}
-                        onClick={() => switchTab('registrations')}
-                    >
-                        <Users size={20} />
-                        <span>All Registrations</span>
-                    </button>
-                    <button
-                        className={`nav-item ${activeTab === 'users' ? 'active' : ''}`}
-                        onClick={() => switchTab('users')}
-                    >
-                        <UserCog size={20} />
-                        <span>User Management</span>
-                    </button>
-                    <button
-                        className={`nav-item ${activeTab === 'announcements' ? 'active' : ''}`}
-                        onClick={() => switchTab('announcements')}
-                    >
-                        <Bell size={20} />
-                        <span>Announcements</span>
-                    </button>
-                    <button
-                        className={`nav-item ${activeTab === 'gallery' ? 'active' : ''}`}
-                        onClick={() => switchTab('gallery')}
-                    >
-                        <Image size={20} />
-                        <span>Gallery</span>
-                    </button>
-                </nav>
+                <div className="sidebar-nav">
+                    <GooeyTabs
+                        vertical
+                        items={FACULTY_TABS.map(tab => ({ label: tab.label, icon: <tab.icon size={20} /> }))}
+                        activeIndex={FACULTY_TABS.findIndex(tab => tab.id === activeTab)}
+                        onSelect={(i) => switchTab(FACULTY_TABS[i].id)}
+                        ariaLabel="Dashboard sections"
+                    />
+                </div>
 
                 <div className="sidebar-footer">
                     <button onClick={handleLogout} className="logout-btn">
@@ -504,6 +492,13 @@ const FacultyDashboard = () => {
                         <button className="sidebar-mobile-toggle" onClick={() => setSidebarOpen(o => !o)} aria-label="Toggle navigation menu">
                             <Menu size={20} />
                         </button>
+                        {(() => {
+                            const photo = facultyPhotoFor(user?.name)
+                            const initials = (user?.name || 'F').replace(/^(dr|prof|mr|mrs|ms)\.?\s+/i, '').split(/\s+/).slice(0, 2).map(w => w[0]?.toUpperCase()).join('')
+                            return photo
+                                ? <img className="header-photo" src={photo} alt={user?.name || 'Faculty'} />
+                                : <span className="header-photo header-photo--initials" aria-hidden="true">{initials}</span>
+                        })()}
                         <div className="header-content">
                             <h1>Welcome, {user?.name || 'Faculty'}!</h1>
                             <p>Faculty Dashboard - {

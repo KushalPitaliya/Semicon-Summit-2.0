@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Users, User, Star, Monitor, Share2, Palette, ClipboardList, Truck, IdCard, Video, MessageSquare, DollarSign, Award } from 'lucide-react';
-import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
+import GooeyTabs from '../components/GooeyTabs';
 import ParticleField from '../components/ParticleField';
 import './Committee.css';
 
@@ -154,8 +154,36 @@ const TeamMemberCard = ({ member }) => (
     </div>
 );
 
-const Committee = () => {
+// Summit 3.0 committee: same groups, filled in once members are decided
+const COMMITTEE_3 = {
+    CONVENERS: [],
+    COORDINATORS: [],
+    FACULTY_CO_COORDINATORS: [],
+    CORE_LEADS: [],
+    CORE_COMMITTEE: [],
+    STUDENT_COORDINATORS: [],
+};
+
+const COMMITTEE_2 = {
+    CONVENERS,
+    COORDINATORS,
+    FACULTY_CO_COORDINATORS,
+    CORE_LEADS,
+    CORE_COMMITTEE,
+    STUDENT_COORDINATORS,
+};
+
+const ToBeAnnounced = ({ group }) => (
+    <div className="team-tba">
+        <span className="team-tba-dot" />
+        <p><strong>{group}</strong> for Semiconductor Summit 3.0 will be announced soon.</p>
+    </div>
+);
+
+const Committee = ({ edition = '2.0' }) => {
     const [activeTab, setActiveTab] = useState('Conveners');
+    const is3 = edition === '3.0';
+    const team = is3 ? COMMITTEE_3 : COMMITTEE_2;
 
     const tabs = [
         'Conveners',
@@ -167,18 +195,17 @@ const Committee = () => {
 
     const getActiveData = () => {
         switch (activeTab) {
-            case 'Conveners': return CONVENERS;
-            case 'Coordinator': return COORDINATORS;
-            case 'Faculty Co-Coordinators': return FACULTY_CO_COORDINATORS;
-            case 'Core Committee': return CORE_COMMITTEE;
-            case 'Student Coordinators': return STUDENT_COORDINATORS;
+            case 'Conveners': return team.CONVENERS;
+            case 'Coordinator': return team.COORDINATORS;
+            case 'Faculty Co-Coordinators': return team.FACULTY_CO_COORDINATORS;
+            case 'Core Committee': return team.CORE_COMMITTEE;
+            case 'Student Coordinators': return team.STUDENT_COORDINATORS;
             default: return [];
         }
     };
 
     return (
         <div className="team-page">
-            <Navbar />
 
             {/* Hero */}
             <section className="team-hero">
@@ -193,7 +220,9 @@ const Committee = () => {
                         <span className="section-tag">The Organizers</span>
                         <h1>Organizing <span className="text-gradient">Committee</span></h1>
                         <p>
-                            The faculty and students who planned and ran Semiconductor Summit 2.0.
+                            {is3
+                                ? 'The faculty and students organizing Semiconductor Summit 3.0, March 18-20, 2027.'
+                                : 'The faculty and students who planned and ran Semiconductor Summit 2.0.'}
                         </p>
                     </div>
                 </div>
@@ -209,31 +238,27 @@ const Committee = () => {
                 </div>
                 <div className="container">
                     <div className="team-tabs-wrapper">
-                        <div className="team-tabs" role="tablist" aria-label="Committee groups">
-                            {tabs.map((tab) => (
-                                <button
-                                    key={tab}
-                                    type="button"
-                                    role="tab"
-                                    aria-selected={activeTab === tab}
-                                    className={`team-tab ${activeTab === tab ? 'active' : ''}`}
-                                    onClick={() => setActiveTab(tab)}
-                                >
-                                    {tab}
-                                </button>
-                            ))}
+                        <div className="team-tabs">
+                            <GooeyTabs
+                                items={tabs.map((tab) => ({ label: tab }))}
+                                activeIndex={tabs.indexOf(activeTab)}
+                                onSelect={(i) => setActiveTab(tabs[i])}
+                                ariaLabel="Committee groups"
+                            />
                         </div>
                     </div>
 
                     {/* Team Grid */}
                     <div className="team-grid-container" role="tabpanel" aria-label={activeTab}>
-                        {activeTab === 'Core Committee' ? (
+                        {getActiveData().length === 0 && !(activeTab === 'Core Committee' && team.CORE_LEADS.length) ? (
+                            <ToBeAnnounced group={activeTab} />
+                        ) : activeTab === 'Core Committee' ? (
                             <>
                                 {/* Core Leads - Top Tier */}
                                 <div className="core-leads-section">
                                     <div className="core-leads-label">Core Head</div>
                                     <div className="team-grid core-leads-grid">
-                                        {CORE_LEADS.map((member, index) => (
+                                        {team.CORE_LEADS.map((member, index) => (
                                             <div key={`lead-${index}`} className="team-grid-item core-lead-item" style={{ animationDelay: `${index * 0.1}s` }}>
                                                 <TeamMemberCard member={member} />
                                             </div>
@@ -250,7 +275,7 @@ const Committee = () => {
 
                                 {/* Rest of Core Committee */}
                                 <div className="team-grid">
-                                    {CORE_COMMITTEE.map((member, index) => (
+                                    {team.CORE_COMMITTEE.map((member, index) => (
                                         <div key={`core-${index}`} className="team-grid-item" style={{ animationDelay: `${(index + 2) * 0.04}s` }}>
                                             <TeamMemberCard member={member} />
                                         </div>
